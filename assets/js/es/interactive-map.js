@@ -12,6 +12,9 @@ import {
   METRICS,
   CONFIDENCE_META,
   LAYERS,
+  TILE_ANCHORS,
+  MAP_REAL_CATEGORIES,
+  MAP_REAL_STRINGS,
 } from "./map-data.js";
 
 const DEFAULTS = {
@@ -38,6 +41,21 @@ const regionById = (id) => REGIONS.find((r) => r.id === id);
 const districtById = (id) => DISTRICTS.find((d) => d.id === id);
 const profileById = (id) => DISTRICT_PROFILES.find((p) => p.districtId === id);
 const mapById = (id) => MAP_CATALOG.find((m) => m.id === id);
+// ---- real tiled map (Workstream 2) ----
+// Schematic 0-1000 x/y stay in the data file as provenance only; the render
+// path uses gtadb tile anchors (in-game [x, y] -> Leaflet latlng [y, x]).
+REGIONS.forEach((r) => {
+  r.tileAnchor = TILE_ANCHORS[r.id];
+});
+DISTRICTS.forEach((d) => {
+  d.tileAnchor = TILE_ANCHORS[d.id];
+});
+const MAP_APIS = {}; // view ("regions" | "districts") -> TWMapReal api (or null)
+const POI_CATS = new Set(MAP_REAL_CATEGORIES.map((c) => c.id));
+const sizedViews = new Set();
+let showUnconfirmedPois = true;
+const lastDetailTrigger = { regions: null, districts: null };
+
 
 // ---- size helpers (ported from size-compare.ts) ----
 const midpoint = (e) => (e.range ? (e.range[0] + e.range[1]) / 2 : e.km2);
@@ -224,12 +242,21 @@ function applyFilters(view) {
     const show = item ? itemMatches(item, view) : false;
     chip.style.display = show ? "" : "none";
   });
+  const mapApi2 = MAP_APIS[view];
+  if (mapApi2) {
+    const visibleIds = new Set(
+      items.filter((i) => itemMatches(i, view)).map((i) => i.id),
+    );
+    mapApi2.showRegions(visibleIds);
+  }
   const empty = panel.querySelector("[data-map-empty]");
   if (empty) empty.hidden = visible !== 0;
 }
 function renderPins(view) {
   const panel = panelFor(view);
   const sel = selectedId(view);
+  const mapApi = MAP_APIS[view];
+  if (mapApi) mapApi.setSelected(sel);
   panel.querySelectorAll(".map-pin").forEach((pin) => {
     const active = pin.dataset.regionId === sel;
     pin.setAttribute("aria-pressed", String(active));
@@ -251,6 +278,12 @@ function renderPins(view) {
   const detail = panel.querySelector("[data-map-detail]");
   const item = itemsFor(view).find((i) => i.id === sel);
   if (detail && item) detail.innerHTML = detailHtml(item);
+  if (detail && item && item.tileAnchor && item.tileAnchor.nearest) {
+    const note = document.createElement("p");
+    note.className = "mt-3 text-sm text-muted-foreground";
+    note.textContent = MAP_REAL_STRINGS.nearestNote + " (" + item.tileAnchor.name + ", " + item.tileAnchor.area + ")";
+    detail.appendChild(note);
+  }
 }
 function selectItem(view, id, opts = {}) {
   const item = itemsFor(view).find((i) => i.id === id);
@@ -259,7 +292,10 @@ function selectItem(view, id, opts = {}) {
   else state.district = id;
   renderPins(view);
   syncUrl();
+  const mapApi3 = MAP_APIS[view];
+  if (mapApi3 && !opts.fromMap) mapApi3.flyToRegion(item);
   if (opts.announce) {
+    openDetailSheet(view);
     announce(
       `${item.name} seleccionado. ${CONFIDENCE_META[item.confidence].label} ${item.kind}, modelado según ${item.inspiration}.`,
     );
@@ -273,6 +309,15 @@ function renderTabs() {
   });
   document.getElementById("panel-regions").hidden = state.view !== "regions";
   document.getElementById("panel-districts").hidden = state.view !== "districts";
+  const tabApi = MAP_APIS[state.view];
+  if (tabApi) {
+    if (!sizedViews.has(state.view)) {
+      sizedViews.add(state.view);
+      tabApi.fitToItems(itemsFor(state.view));
+    } else {
+      tabApi.invalidateSize();
+    }
+  }
 }
 document.querySelectorAll("[data-map-tab]").forEach((tab) => {
   tab.addEventListener("click", () => {
@@ -305,6 +350,20 @@ document.querySelectorAll("[data-map-search]").forEach((input) => {
   input.addEventListener("input", () => {
     searchText[view] = input.value;
     applyFilters(view);
+    renderPoiResults(view, input.value);
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const api = MAP_APIS[view];
+    if (!api) return;
+    const hits = api.searchPois(input.value, 1);
+    if (hits.length > 0) {
+      e.preventDefault();
+      selectPoi(view, hits[0], { announce: true });
+      const panel = panelFor(view);
+      const list = panel.querySelector("[data-poi-results]");
+      if (list) list.innerHTML = "";
+    }
   });
 });
 document.querySelectorAll("[data-layer-button]").forEach((btn) => {
@@ -329,6 +388,30 @@ document.querySelectorAll("[data-conf-button]").forEach((btn) => {
     applyFilters("regions");
     applyFilters("districts");
     syncUrl();
+  });
+});
+
+
+document.querySelectorAll("[data-poi-cat]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const id = btn.dataset.poiCat;
+    if (POI_CATS.has(id)) POI_CATS.delete(id);
+    else POI_CATS.add(id);
+    btn.classList.toggle("active", POI_CATS.has(id));
+    btn.setAttribute("aria-pressed", String(POI_CATS.has(id)));
+    Object.values(MAP_APIS)
+      .filter(Boolean)
+      .forEach((api) => api.setPoiCategories(POI_CATS));
+  });
+});
+document.querySelectorAll("[data-poi-unconfirmed]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    showUnconfirmedPois = !showUnconfirmedPois;
+    btn.classList.toggle("active", showUnconfirmedPois);
+    btn.setAttribute("aria-pressed", String(showUnconfirmedPois));
+    Object.values(MAP_APIS)
+      .filter(Boolean)
+      .forEach((api) => api.setUnconfirmedVisible(showUnconfirmedPois));
   });
 });
 
@@ -470,7 +553,197 @@ if (invalid.length > 0) {
   if (explorer) explorer.insertBefore(notice, explorer.querySelector(".map-tabs"));
 }
 
+
+// ---- real-map helpers (Workstream 2) ----
+function esc(s) {
+  return String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+function openDetailSheet(view) {
+  if (!window.matchMedia || !window.matchMedia("(max-width: 768px)").matches) return;
+  const panel = panelFor(view);
+  const detail = panel.querySelector("[data-map-detail]");
+  if (!detail) return;
+  lastDetailTrigger[view] = document.activeElement;
+  detail.classList.add("map-sheet-open");
+  let close = detail.querySelector("[data-map-detail-close]");
+  if (!close) {
+    close = document.createElement("button");
+    close.type = "button";
+    close.className = "map-detail-close";
+    close.setAttribute("data-map-detail-close", "");
+    close.setAttribute("aria-label", MAP_REAL_STRINGS.close);
+    close.textContent = "\u00d7";
+    detail.prepend(close);
+    close.addEventListener("click", () => closeDetailSheet(view));
+  }
+}
+function closeDetailSheet(view) {
+  const panel = panelFor(view);
+  const detail = panel.querySelector("[data-map-detail]");
+  if (detail) detail.classList.remove("map-sheet-open");
+  const t = lastDetailTrigger[view];
+  if (t && document.contains(t)) t.focus();
+}
+function poiDetailHtml(view, poi) {
+  const S = MAP_REAL_STRINGS;
+  const cat = MAP_REAL_CATEGORIES.find((c) => c.id === poi.cat);
+  const sel = itemsFor(view).find((i) => i.id === selectedId(view));
+  const mapsUrl = poi.gps
+    ? "https://www.google.com/maps/search/?api=1&query=" + poi.gps[0] + "," + poi.gps[1]
+    : "";
+  return `<p class="eyebrow-muted">${esc(cat ? cat.label : poi.cat)}${poi.unconfirmed ? " \u00b7 " + esc(S.unconfirmed) : ""}${poi.enterable ? " \u00b7 " + esc(S.enterable) : ""}</p>
+      <h3 class="mt-1 text-2xl font-bold text-foreground">${esc(poi.name)}${poi.unconfirmed ? ` <span class="map-poi-badge">${esc(S.unconfirmed)}</span>` : ""}</h3>
+      <p class="mt-1 text-sm text-muted-foreground">${esc(S.area)}: ${esc(poi.area)}</p>
+      ${poi.rl ? `<p class="mt-4 text-sm md:text-base leading-relaxed text-muted-foreground">${esc(S.realWorld)}: ${esc(poi.rl)}${mapsUrl ? ` (<a href="${mapsUrl}" target="_blank" rel="noopener">Google Maps</a>)` : ""}</p>` : ""}
+      <dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-foreground/10 bg-foreground/10 text-sm">
+        <div class="bg-card p-3"><dt class="eyebrow-muted">${esc(S.inGame)}</dt><dd class="mt-1 font-semibold text-foreground">[${poi.xy[0]}, ${poi.xy[1]}]</dd></div>
+        <div class="bg-card p-3"><dt class="eyebrow-muted">${esc(S.category)}</dt><dd class="mt-1 font-semibold text-foreground">${esc(cat ? cat.label : poi.cat)}</dd></div>
+      </dl>
+      <p class="mt-5 text-sm text-muted-foreground">${esc(S.attribution)}</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button type="button" class="map-found-btn" data-found-toggle data-poi-id="${esc(poi.id)}" aria-pressed="false">${esc(S.markFound)}</button>
+        <button type="button" class="map-found-btn" data-back-to-region>${esc(S.backTo.replace("{name}", sel ? sel.name : ""))}</button>
+      </div>`;
+}
+function wirePoiDetail(view, poi, detail) {
+  const S = MAP_REAL_STRINGS;
+  const api = MAP_APIS[view];
+  const foundBtn = detail.querySelector("[data-found-toggle]");
+  const syncFound = () => {
+    const found = api ? api.getFound().has(poi.id) : false;
+    if (foundBtn) {
+      foundBtn.setAttribute("aria-pressed", String(found));
+      foundBtn.textContent = found ? S.found : S.markFound;
+    }
+  };
+  if (foundBtn) {
+    foundBtn.addEventListener("click", () => {
+      if (!api) return;
+      const found = !api.getFound().has(poi.id);
+      api.setFound(poi.id, found);
+      syncFound();
+      announce(poi.name + " " + (found ? S.found : S.markFound) + ".");
+    });
+  }
+  const backBtn = detail.querySelector("[data-back-to-region]");
+  if (backBtn) {
+    backBtn.addEventListener("click", () => {
+      selectItem(view, selectedId(view), { announce: true });
+    });
+  }
+  syncFound();
+}
+function selectPoi(view, poi, opts = {}) {
+  const panel = panelFor(view);
+  // A POI pick must not leave the search filter applied: the search box
+  // also drives the region filter, so a POI name matching zero regions
+  // would keep every region marker hidden. Clear it first.
+  const searchInput = panel.querySelector("[data-map-search]");
+  if (searchInput) searchInput.value = "";
+  searchText[view] = "";
+  applyFilters(view);
+  const detail = panel.querySelector("[data-map-detail]");
+  if (detail) {
+    detail.innerHTML = poiDetailHtml(view, poi);
+    wirePoiDetail(view, poi, detail);
+  }
+  const api = MAP_APIS[view];
+  if (api) {
+    api.setPoiSelected(poi.id);
+    if (!opts.fromMap) api.flyToPoi(poi);
+  }
+  if (opts.announce) {
+    announce(poi.name + ", " + poi.area + ".");
+    openDetailSheet(view);
+  }
+}
+function renderPoiResults(view, q) {
+  const panel = panelFor(view);
+  const list = panel.querySelector("[data-poi-results]");
+  if (!list) return;
+  const api = MAP_APIS[view];
+  if (!api || !q || q.trim().length < 2) {
+    list.innerHTML = "";
+    return;
+  }
+  const hits = api.searchPois(q, 8);
+  if (hits.length === 0) {
+    list.innerHTML = `<li class="mt-2 text-sm text-muted-foreground">${esc(MAP_REAL_STRINGS.noPlaces)}</li>`;
+    return;
+  }
+  list.innerHTML = hits
+    .map((p) => {
+      const cat = MAP_REAL_CATEGORIES.find((c) => c.id === p.cat);
+      return `<li><button type="button" data-poi-result="${esc(p.id)}"><span class="map-poi-dot" style="background:${cat ? cat.color : "#888888"}"></span><span>${esc(p.name)}</span>${p.unconfirmed ? `<span class="map-poi-badge">${esc(MAP_REAL_STRINGS.unconfirmed)}</span>` : ""}<span class="map-poi-area">${esc(p.area)}</span></button></li>`;
+    })
+    .join("");
+  list.querySelectorAll("[data-poi-result]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const poi = api.findPoi(btn.dataset.poiResult);
+      if (poi) {
+        selectPoi(view, poi, { announce: true });
+        list.innerHTML = "";
+      }
+    });
+  });
+}
+function showMapFallback() {
+  if (typeof window.__twShowMapFallback === "function") {
+    window.__twShowMapFallback();
+    return;
+  }
+  const box = document.querySelector("[data-pz-fallback]");
+  if (box) box.hidden = false;
+}
+function initRealMap(view) {
+  if (!window.L || !window.TWMapReal) return null;
+  const container = document.getElementById(
+    view === "regions" ? "map-real-regions" : "map-real-districts",
+  );
+  if (!container) return null;
+  const wrap = container.closest(".map-wrap");
+  const items = itemsFor(view).map((it) => ({
+    ...it,
+    confLabel: CONFIDENCE_META[it.confidence].label,
+  }));
+  const api = window.TWMapReal.createMap(container, {
+    categories: MAP_REAL_CATEGORIES,
+    strings: {
+      unconfirmed: MAP_REAL_STRINGS.unconfirmed,
+      tapToExplore: MAP_REAL_STRINGS.tapToExplore,
+      done: MAP_REAL_STRINGS.done,
+      wheelHint: MAP_REAL_STRINGS.wheelHint,
+    },
+    maxNativeZoom: 5,
+    fitItems: items,
+    onRegionSelect: (id) => selectItem(view, id, { announce: true, fromMap: true }),
+    onPoiSelect: (poi) => selectPoi(view, poi, { announce: true, fromMap: true }),
+    onReady: (ok) => {
+      const hint = wrap && wrap.parentElement
+        ? wrap.parentElement.querySelector(".map-pz-hint")
+        : null;
+      if (hint) hint.hidden = true;
+      if (ok) {
+        if (wrap) wrap.classList.add("map-real-active");
+        window.__twMapRealReady = true;
+      } else {
+        container.classList.add("map-real-failed");
+        showMapFallback();
+      }
+    },
+  });
+  api.setRegionMarkers(items, selectedId(view));
+  return api;
+}
+
 // ---- init ----
+MAP_APIS.regions = initRealMap("regions");
+MAP_APIS.districts = initRealMap("districts");
+window.__twMapRealApis = MAP_APIS; // probe hook (cf. window.__twPanZoom before it)
 renderTabs();
 renderPins("regions");
 renderPins("districts");
