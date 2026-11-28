@@ -988,3 +988,22 @@ html.dark footer.site-footer {
 .site-footer .footer-legal button:hover {
   color: var(--color-accent-text);
 }
+
+/* Overlap-sweep fix (28 Nov 2026) — tables/alignment/orphans; details in overlap-sweep-fix.md. */
+h1, h2 { overflow-wrap: break-word; hyphens: auto; }
+.section-dek { text-wrap: balance; }
+@media (max-width: 768px) {
+  .newsletter-band .nl-inner { padding-left: 0; padding-right: 0; }
+  .newsletter-band .nl-form { margin-left: 16px; margin-right: 16px; }
+  .tool-main #sec-newsletter > .wrap { padding-left: 0; padding-right: 0; }
+}
+
+/* Overlap-sweep fix 2 (28 Nov 2026) — segmented controls must not escape their grid (DE download-time @360: the
+   "Gigabit" button stuck out 1px past the viewport because grid tracks used 1fr, whose
+   minimum is the longest label). minmax(0,1fr) lets tracks shrink; buttons may break words. */
+.segmented { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.segmented.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.segmented.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.segmented.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.segmented.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.segmented button { min-width: 0; overflow-wrap: break-word; hyphens: auto; }

@@ -393,8 +393,12 @@ ul, ol { margin: 0; }
   background: var(--color-surface);
   /* Visible scroll cue at phone widths: inset shadow on the scrollable edge. */
   box-shadow: inset -16px 0 16px -12px rgb(0 0 0 / 0.22);
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  max-height: 70vh;
+  overflow-y: auto;
 }
-.data-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.875rem; }
+.data-table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 0.875rem; }
 .data-table th, .data-table td {
   padding: 12px 16px; text-align: left; vertical-align: top;
   border-bottom: 1px solid var(--color-border); font-size: 0.875rem; line-height: 1.5;
@@ -2552,3 +2556,51 @@ html.dark footer.site-footer {
 section[aria-labelledby="collectibles"] .data-table th span {
   display: block;
 }
+
+/* Overlap-sweep fix (28 Nov 2026) — tables/alignment/orphans; details in overlap-sweep-fix.md. */
+h1, h2 { overflow-wrap: break-word; hyphens: auto; }
+.section-dek { text-wrap: balance; }
+@media (max-width: 768px) {
+  .newsletter-band .nl-inner { padding-left: 0; padding-right: 0; }
+  .newsletter-band .nl-form { margin-left: 16px; margin-right: 16px; }
+  .tool-main #sec-newsletter > .wrap { padding-left: 0; padding-right: 0; }
+}
+.tool-body .data-table thead th { position: sticky; top: 0; z-index: 2; }
+@media (max-width: 768px) {
+  .tool-body .map-canvas-card { padding-left: 0; padding-right: 0; overflow: hidden; }
+  .tool-body .map-wrap { padding-left: 0; padding-right: 0; }
+}
+
+/* Overlap-sweep fix 2 (28 Nov 2026) — strong scroll cue. The fix-1 mask fade was invisible (white table over a
+   near-white page) and faded the gradient itself, so the mask is removed; the cue is the
+   strengthened 4-layer gradient + inset shadow instead (same technique the FPS/hardware
+   files already used, now stronger and on every table). */
+.table-scroll {
+  box-shadow: none; /* cue is the gradient alone: an inset shadow cannot hide at scroll-end and would leave a phantom cue */
+  background-image:
+    linear-gradient(to right, var(--color-surface), var(--color-surface)),
+    linear-gradient(to left, var(--color-surface), var(--color-surface)),
+    linear-gradient(to right, rgba(21, 23, 25, 0.45), rgba(21, 23, 25, 0)),
+    linear-gradient(to left, rgba(21, 23, 25, 0.45), rgba(21, 23, 25, 0));
+  background-position: left center, right center, left center, right center;
+  background-repeat: no-repeat;
+  background-size: 40px 100%, 40px 100%, 28px 100%, 28px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+[data-theme="dark"] .table-scroll, html.dark .table-scroll {
+  background-image:
+    linear-gradient(to right, var(--color-surface), var(--color-surface)),
+    linear-gradient(to left, var(--color-surface), var(--color-surface)),
+    linear-gradient(to right, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0)),
+    linear-gradient(to left, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+}
+
+/* Overlap-sweep fix 2 (28 Nov 2026) — segmented controls must not escape their grid (DE download-time @360: the
+   "Gigabit" button stuck out 1px past the viewport because grid tracks used 1fr, whose
+   minimum is the longest label). minmax(0,1fr) lets tracks shrink; buttons may break words. */
+.segmented { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.segmented.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.segmented.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.segmented.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.segmented.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.segmented button { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
