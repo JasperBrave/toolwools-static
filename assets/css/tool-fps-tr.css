@@ -578,12 +578,11 @@ html.dark .theme-toggle .icon-moon { display: none; }
   max-width: var(--measure-body);
 }
 
-.hero-meta {
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--color-text-secondary);
-  margin: 0;
-}
+/* Byline fix: canonical hero-meta — one rule-set site-wide (flex wrap, CSS separators; uncapped — beats the 68ch prose measure that capped DE/ES/FR/PT at 544px). */
+.hero-meta { margin-top: var(--space-3); font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-secondary); display: flex; flex-wrap: wrap; column-gap: 8px; row-gap: 2px; max-width: none; }
+.tool-body .hero-meta, .page-hero .hero-meta { max-width: none; }
+.hero-meta span:not(:last-child)::after { content: "\00b7"; margin-inline-start: 8px; color: var(--color-border-strong); }
+.hero-meta time { color: var(--color-text-secondary); }
 .hero-meta a { color: var(--color-text-secondary); }
 
 /* ---- Workspace: inputs left, results right, no dead space (A-05) ---- */
@@ -1549,7 +1548,6 @@ footer.site-footer .wordmark .wmark { width: 54px; height: 31px; font-size: 20px
   background: var(--color-accent); color: var(--color-on-accent); border-color: transparent;
 }
 
-
 /* ---------- Footer (redesigned footer-card, no gradients) ---------- */
 .site-footer { padding: 32px 0; }
 .footer-card {
@@ -1691,19 +1689,6 @@ footer.site-footer .wordmark .wmark { width: 54px; height: 31px; font-size: 20px
    as whole fragments, which cost lines (DE 6->9 @375). Inline spans pack
    at word boundaries like the original paragraph, with a 24px
    margin-inline-end between fragments instead of the "·" separators. */
-.tool-body .hero-meta {
-  margin-top: 12px;
-}
-.tool-body .hero-meta span {
-  margin-inline-end: 24px;
-}
-.tool-body .hero-meta span:last-child {
-  margin-inline-end: 0;
-}
-.tool-body .hero-meta span + span::before {
-  content: none;
-  margin: 0;
-}
 
 /* --- Fix 5: gaps by job --------------------------------------------------- */
 /* DE/FR base sets `main { display: flex; flex-direction: column; gap: 96px }`,

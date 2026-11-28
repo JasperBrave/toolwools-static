@@ -260,14 +260,12 @@ ul, ol { margin: 0; }
 @media (max-width: 1023px) { .page-title { font-size: 2rem; } }
 .page-subtitle { margin-top: 10px; color: var(--color-text-secondary); max-width: var(--measure-body); }
 /* Badges + byline compressed to one meta line; separators are CSS, not copy. */
-.hero-meta {
-  margin-top: var(--space-3); font-size: 0.8125rem; line-height: 1.6;
-  color: var(--color-text-secondary);
-}
-.hero-meta span + span::before {
-  content: "·"; margin: 0 8px; color: var(--color-border-strong);
-}
+/* Byline fix: canonical hero-meta — one rule-set site-wide (flex wrap, CSS separators; uncapped — beats the 68ch prose measure that capped DE/ES/FR/PT at 544px). */
+.hero-meta { margin-top: var(--space-3); font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-secondary); display: flex; flex-wrap: wrap; column-gap: 8px; row-gap: 2px; max-width: none; }
+.tool-body .hero-meta, .page-hero .hero-meta { max-width: none; }
+.hero-meta span:not(:last-child)::after { content: "\00b7"; margin-inline-start: 8px; color: var(--color-border-strong); }
 .hero-meta time { color: var(--color-text-secondary); }
+.hero-meta a { color: var(--color-text-secondary); }
 
 /* ---------- Newsletter (homepage component) ---------- */
 #sec-newsletter { margin-top: var(--section-gap); padding-bottom: 10px; }
@@ -880,7 +878,6 @@ html.dark .nl-form input[type="email"] {
 html.dark .nl-form input[type="email"]::placeholder {
   color: #b7babd;
 }
-
 
 /* --- DQ Phase 10: canonical footer (Fix 4 + Fix 12, from tool-fps-pt.css) ---------- */
 /* --- Fix 12: "New" footer badge 11px -> 12px ------------------------------ */

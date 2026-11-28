@@ -4156,20 +4156,12 @@ body:has(#mobile-menu:not([hidden])) {
 }
 
 /* One meta line: hero-badge facts + byline facts, verbatim, · separated. */
-.page-meta {
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--color-text-secondary);
-  margin: 0;
-}
-
-.page-meta a {
-  color: var(--color-text-secondary);
-}
-
-.page-meta .meta-sep {
-  margin: 0 2px;
-}
+/* Byline fix: canonical hero-meta — one rule-set site-wide (flex wrap, CSS separators; uncapped — beats the 68ch prose measure that capped DE/ES/FR/PT at 544px). */
+.hero-meta { margin-top: var(--space-3); font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-secondary); display: flex; flex-wrap: wrap; column-gap: 8px; row-gap: 2px; max-width: none; }
+.tool-body .hero-meta, .page-hero .hero-meta { max-width: none; }
+.hero-meta span:not(:last-child)::after { content: "\00b7"; margin-inline-start: 8px; color: var(--color-border-strong); }
+.hero-meta time { color: var(--color-text-secondary); }
+.hero-meta a { color: var(--color-text-secondary); }
 
 /* --- Section system: one H2 size (D-02), one gap, left-aligned --- */
 .tool-body h2 {
@@ -4233,16 +4225,7 @@ body:has(#mobile-menu:not([hidden])) {
 
 /* Body links are underlined (F15): prose contexts only. Card titles,
    nav, breadcrumbs and buttons keep their own anatomy. */
-.tool-body article p a,
-.section-dek a,
-.methodology-body a,
-.faq-answer a,
-.sources-list a,
-.disclaimer a,
-.assumptions-strip a,
-.field-hint a,
-.tier-read li a,
-.page-meta a {
+.tool-body article p a, .section-dek a, .methodology-body a, .faq-answer a, .sources-list a, .disclaimer a, .assumptions-strip a, .field-hint a, .tier-read li a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -5363,7 +5346,6 @@ section[aria-labelledby="fps-by-gpu"] > .field-hint {
 .page-eyebrow { margin-bottom: 8px; }
 .page-title { margin-bottom: 8px; }
 .page-subtitle { margin-bottom: 8px; }
-.page-hero .page-meta { max-width: none; }
 
 /* ==========================================================================
    Round 3 — EN-family shell (FPS-locale unification, 27 Nov 2026).
@@ -5511,7 +5493,6 @@ section[aria-labelledby="fps-by-gpu"] > .field-hint {
   background: var(--color-accent); color: var(--color-on-accent); border-color: transparent;
 }
 
-
 /* ---------- Footer (redesigned footer-card, no gradients) ---------- */
 .site-footer { padding: 32px 0; }
 .footer-card {
@@ -5653,19 +5634,6 @@ section[aria-labelledby="fps-by-gpu"] > .field-hint {
    as whole fragments, which cost lines (DE 6->9 @375). Inline spans pack
    at word boundaries like the original paragraph, with a 24px
    margin-inline-end between fragments instead of the "·" separators. */
-.tool-body .hero-meta {
-  margin-top: 12px;
-}
-.tool-body .hero-meta span {
-  margin-inline-end: 24px;
-}
-.tool-body .hero-meta span:last-child {
-  margin-inline-end: 0;
-}
-.tool-body .hero-meta span + span::before {
-  content: none;
-  margin: 0;
-}
 
 /* --- Fix 5: gaps by job --------------------------------------------------- */
 /* DE/FR base sets `main { display: flex; flex-direction: column; gap: 96px }`,
