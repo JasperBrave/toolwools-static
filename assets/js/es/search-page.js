@@ -84,7 +84,7 @@
     if (!results.length) {
       var empty = document.createElement("div");
       empty.className = "empty-state";
-      empty.innerHTML = "<p>Nothing matches \"" + esc(trimmed) + "\" todavía. Prueba un término más amplio como <em>vram</em>, <em>fps</em>, o <em>download</em>.</p><p style=\"margin-top:0.75rem\"><a href=\"/search\">Limpiar búsqueda</a></p>";
+      empty.innerHTML = "<p>Nothing matches \"" + esc(trimmed) + "\" todavía. Prueba un término más amplio como <em>vram</em>, <em>fps</em>, o <em>download</em>.</p><p style=\"margin-top:0.75rem\"><a href=\"/es/search\">Limpiar búsqueda</a></p>";
       resultsEl.appendChild(empty);
       if (listbox) { listbox.innerHTML = ""; listbox.hidden = true; }
       return;

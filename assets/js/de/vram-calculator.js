@@ -10,12 +10,12 @@ function presetLabel(p) { return PRESET_LABEL[p] || PRESET_META[p].label; }
 var STATUS_LABEL = { comfortable: "Komfortabel", adequate: "Ausreichend", tight: "Knapp", insufficient: "Unzureichend" };
 function mapTuning(t) {
   var m;
-  if (t === "Turn off the HD texture pack — biggest single VRAM saver.") return "Schalte das HD-Textur-Paket aus, größter einzelner VRAM-Sparer.";
+  if (t === "Turn off the HD texture pack, the biggest single VRAM saver.") return "Schalte das HD-Textur-Paket aus, größter einzelner VRAM-Sparer.";
   if (t.indexOf("Disable ray tracing to reclaim ~") === 0) { m = t.match(/~([\d.]+) GB/); return "Deaktiviere Raytracing, um ~" + (m ? m[1] : "") + " GB zurückzugewinnen."; }
   if (t.indexOf("Drop preset from Ultra") === 0) { m = t.match(/~([\d.]+) GB/); return "Senke das Preset von Ultra auf Sehr hoch (Textur-Pool schrumpft ~" + (m ? m[1] : "") + " GB)."; }
   if (t.indexOf("Drop preset from Very High") === 0) { m = t.match(/~([\d.]+) GB/); return "Senke das Preset von Sehr hoch auf Hoch (Textur-Pool schrumpft ~" + (m ? m[1] : "") + " GB)."; }
   if (t.indexOf("Render at 1440p and upscale") === 0) { m = t.match(/~([\d.]+) GB/); return "Rendere bei 1440p und upscale (DLSS/FSR Quality), schneidet den Framebuffer ~" + (m ? m[1] : "") + " GB."; }
-  if (t === "Enable DLSS/FSR Quality mode — the internal render shrinks, cutting framebuffer use.") return "Aktiviere den DLSS/FSR-Quality-Modus, der interne Render schrumpft und schneidet die Framebuffer-Nutzung.";
+  if (t === "Enable DLSS/FSR Quality mode. The internal render shrinks, cutting framebuffer use.") return "Aktiviere den DLSS/FSR-Quality-Modus, der interne Render schrumpft und schneidet die Framebuffer-Nutzung.";
   if (t === "Disable frame generation to reclaim its extra buffer.") return "Deaktiviere die Frame-Generierung, um ihren extra Buffer zurückzugewinnen.";
   return t;
 }

@@ -143,7 +143,7 @@ export function verdictForCard(cardVramGB, needed, ctx) {
     const veryHighDrop = round1((BASE_GB["very-high"] - BASE_GB.high) * RES_MULT[ctx.res]);
     const fbSave1440 = round1(3.5 - 1.7);
     if (ctx.extras.hdTextures)
-      tuning.push("Turn off the HD texture pack — biggest single VRAM saver.");
+      tuning.push("Turn off the HD texture pack, the biggest single VRAM saver.");
     if (ctx.extras.rayTracing)
       tuning.push(`Disable ray tracing to reclaim ~${RT_OVERHEAD_GB[ctx.res]} GB.`);
     if (ctx.preset === "ultra")
@@ -151,14 +151,14 @@ export function verdictForCard(cardVramGB, needed, ctx) {
     else if (ctx.preset === "very-high")
       tuning.push(`Drop preset from Very High → High (texture pool shrinks ~${veryHighDrop} GB).`);
     if (ctx.res === "4K")
-      tuning.push(`Render at 1440p and upscale (DLSS/FSR Quality) — cuts framebuffer ~${fbSave1440} GB.`);
+      tuning.push(`Render at 1440p and upscale (DLSS/FSR Quality), cutting framebuffer ~${fbSave1440} GB.`);
     else if (ctx.res === "1440p")
-      tuning.push("Enable DLSS/FSR Quality mode — the internal render shrinks, cutting framebuffer use.");
+      tuning.push("Enable DLSS/FSR Quality mode. The internal render shrinks, cutting framebuffer use.");
     if (ctx.extras.frameGen)
       tuning.push("Disable frame generation to reclaim its extra buffer.");
   }
-  const label = status === "comfortable" ? `Comfortable · ${delta > 0 ? `+${delta}` : delta} GB headroom` : status === "adequate" ? `Adequate · meets total, ${headroom} GB shy of recommended` : status === "tight" ? `Tight · ${Math.abs(delta)} GB short of the total pool` : `Insufficient · ${Math.abs(delta)} GB short — expect texture pop / stutter`;
-  const message = status === "comfortable" ? `Your card has enough VRAM for ${PRESET_META[ctx.preset].label} at ${ctx.res}, including the recommended stutter buffer.` : status === "adequate" ? `Your card exactly meets the pool but has no reserve for spikes — expect occasional 1% low dips.` : status === "tight" ? `You're inside the driver's fallback zone. Playable, but the texture streamer will visibly swap in dense scenes.` : `VRAM will spill to system RAM — expect texture pop-in, stutter, and low 1% frame rates. Drop preset or resolution.`;
+  const label = status === "comfortable" ? `Comfortable · ${delta > 0 ? `+${delta}` : delta} GB headroom` : status === "adequate" ? `Adequate · meets total, ${headroom} GB shy of recommended` : status === "tight" ? `Tight · ${Math.abs(delta)} GB short of the total pool` : `Insufficient · ${Math.abs(delta)} GB short, expect texture pop / stutter`;
+  const message = status === "comfortable" ? `Your card has enough VRAM for ${PRESET_META[ctx.preset].label} at ${ctx.res}, including the recommended stutter buffer.` : status === "adequate" ? `Your card exactly meets the pool but has no reserve for spikes, so expect occasional 1% low dips.` : status === "tight" ? `You're inside the driver's fallback zone. Playable, but the texture streamer will visibly swap in dense scenes.` : `VRAM will spill to system RAM, so expect texture pop-in, stutter, and low 1% frame rates. Drop preset or resolution.`;
   return { status, label, message, deltaGB: delta, tuning };
 }
 export function findGpuById(id) {

@@ -6,28 +6,28 @@
 export const REGIONS = [
   {
     id: "na-east",
-    label: "North America — East",
+    label: "North America · East",
     edge: "Ashburn / New York",
     baselinePing: 18,
     note: "Densest peering on the continent. Wired fibre players routinely see sub-20 ms to Rockstar services."
   },
   {
     id: "na-west",
-    label: "North America — West",
+    label: "North America · West",
     edge: "Los Angeles / Seattle",
     baselinePing: 22,
     note: "Good local edges, but cross-country lobbies add 50–70 ms when matchmaking sends you east."
   },
   {
     id: "eu-west",
-    label: "Europe — West",
+    label: "Europe · West",
     edge: "Amsterdam / Paris",
     baselinePing: 16,
     note: "The best-connected region in this table. Anything above 40 ms here is your own line, not distance."
   },
   {
     id: "eu-central",
-    label: "Europe — Central & East",
+    label: "Europe · Central & East",
     edge: "Frankfurt / Warsaw",
     baselinePing: 24,
     note: "Frankfurt carries most traffic; eastern ISPs sometimes route through it rather than peering locally."
@@ -121,7 +121,7 @@ export const DEVICES = [
     steps: [
       "Plug into Ethernet if you can, then close Steam, Rockstar Launcher, browsers and anything syncing.",
       "Run a browser speed test on a server in your own region and write down download, upload and ping.",
-      "Open Command Prompt and run ping -n 50 1.1.1.1 — read the average for latency and the max-minus-min spread as your jitter.",
+      "Open Command Prompt and run ping -n 50 1.1.1.1, then read the average for latency and the max-minus-min spread as your jitter.",
       "In the same output, read the loss percentage. Anything above 0% on a wired line is a fault, not noise.",
       "Repeat once in the evening peak. The peak number is the one that decides whether GTA Online feels good."
     ],
@@ -133,7 +133,7 @@ export const DEVICES = [
     steps: [
       "Settings → Network → Connection Status → Test Internet Connection.",
       "Record download, upload and NAT type. NAT Type 1 or 2 is fine; Type 3 will cause matchmaking failures.",
-      "The console does not report jitter or loss — take those from a PC or phone on the same network.",
+      "The console does not report jitter or loss, so take those from a PC or phone on the same network.",
       "If you are on Wi-Fi, note the band: 5 GHz or 6 GHz only, never 2.4 GHz for online play."
     ],
     caveat: "The PS5 test measures against Sony's servers and consistently reads lower than real-world game throughput."
@@ -143,7 +143,7 @@ export const DEVICES = [
     label: "Xbox Series X|S",
     steps: [
       "Settings → General → Network settings → Test network speed & statistics.",
-      "Read download, upload, latency, packet loss and wireless strength — Xbox reports all of them.",
+      "Read download, upload, latency, packet loss and wireless strength. Xbox reports all of them.",
       "Check the NAT line on the same screen: Open is what you want, Strict will break invites.",
       "Re-run it once with a cable if the wireless figure disappoints. That single test settles most lag arguments."
     ],
@@ -154,7 +154,7 @@ export const DEVICES = [
     label: "Cloud / handheld streaming",
     steps: [
       "Test on the exact device and network you will stream from, not on the desktop next to it.",
-      "Record ping and jitter first — streaming fails on latency long before it fails on bandwidth.",
+      "Record ping and jitter first. Streaming fails on latency long before it fails on bandwidth.",
       "Confirm sustained download of at least 25 Mbps for 1080p60 and 40 Mbps for 4K.",
       "Watch for a rising jitter number over a five-minute stream; that is a Wi-Fi problem, not an ISP problem."
     ],
@@ -220,7 +220,7 @@ export function gradeConnection(input) {
       unit: "ms",
       target: pingTarget,
       status: ping <= 0 ? "fail" : ping <= pingTarget * 1.25 ? "pass" : ping <= pingMarginal ? "marginal" : "fail",
-      detail: ping <= 0 ? `Enter a measured latency. A wired line in ${region.label} to ${region.edge} should reach about ${pingTarget} ms.` : ping <= pingTarget * 1.25 ? `At or near the ${pingTarget} ms floor for ${region.edge} over ${connection.label.toLowerCase()}.` : ping <= pingMarginal ? `Playable, but roughly ${Math.round(ping - pingTarget)} ms above the ${pingTarget} ms floor for ${region.edge}.` : `Well above the ${pingTarget} ms floor for ${region.edge} — expect rubber-banding in busy lobbies.`
+      detail: ping <= 0 ? `Enter a measured latency. A wired line in ${region.label} to ${region.edge} should reach about ${pingTarget} ms.` : ping <= pingTarget * 1.25 ? `At or near the ${pingTarget} ms floor for ${region.edge} over ${connection.label.toLowerCase()}.` : ping <= pingMarginal ? `Playable, but roughly ${Math.round(ping - pingTarget)} ms above the ${pingTarget} ms floor for ${region.edge}.` : `Well above the ${pingTarget} ms floor for ${region.edge}, so expect rubber-banding in busy lobbies.`
     },
     {
       id: "jitter",
@@ -229,7 +229,7 @@ export function gradeConnection(input) {
       unit: "ms",
       target: REQUIREMENTS.jitter.recommended,
       status: jitter <= REQUIREMENTS.jitter.recommended ? "pass" : jitter <= REQUIREMENTS.jitter.max ? "marginal" : "fail",
-      detail: jitter <= REQUIREMENTS.jitter.recommended ? "Stable enough that the netcode can predict your next packet." : jitter <= REQUIREMENTS.jitter.max ? `Above the ${REQUIREMENTS.jitter.recommended} ms target. Typical for ${connection.label.toLowerCase()} — fixable at the router.` : "This is the number that makes shootouts feel unfair. Fix it before chasing raw speed."
+      detail: jitter <= REQUIREMENTS.jitter.recommended ? "Stable enough that the netcode can predict your next packet." : jitter <= REQUIREMENTS.jitter.max ? `Above the ${REQUIREMENTS.jitter.recommended} ms target. Typical for ${connection.label.toLowerCase()}, fixable at the router.` : "This is the number that makes shootouts feel unfair. Fix it before chasing raw speed."
     },
     {
       id: "loss",
@@ -247,7 +247,7 @@ export function gradeConnection(input) {
       unit: "Mbps",
       target: REQUIREMENTS.down.recommended,
       status: down >= REQUIREMENTS.down.recommended ? "pass" : down >= REQUIREMENTS.down.min ? "marginal" : "fail",
-      detail: down >= REQUIREMENTS.down.recommended ? "Comfortable for online play plus background patching." : down >= REQUIREMENTS.down.min ? `Enough to play, tight for patch day. ${REQUIREMENTS.down.recommended} Mbps is the comfortable line.` : `Below the ${REQUIREMENTS.down.min} Mbps floor — asset streaming into a full session will stutter.`
+      detail: down >= REQUIREMENTS.down.recommended ? "Comfortable for online play plus background patching." : down >= REQUIREMENTS.down.min ? `Enough to play, tight for patch day. ${REQUIREMENTS.down.recommended} Mbps is the comfortable line.` : `Below the ${REQUIREMENTS.down.min} Mbps floor, so asset streaming into a full session will stutter.`
     },
     {
       id: "up",
@@ -264,7 +264,7 @@ export function gradeConnection(input) {
   const blocking = axes.some((a) => a.status === "fail");
   const grade = gradeFor(score, blocking);
   const worst = axes.find((a) => a.status === "fail") ?? axes.find((a) => a.status === "marginal") ?? null;
-  const verdict = !worst ? `Your connection clears every target for ${region.label}. Nothing here will hold GTA 6 back.` : blocking ? `${worst.label} is the blocker. Fix that first — the other numbers barely matter until it clears.` : `Playable everywhere, with ${worst.label.toLowerCase()} sitting just outside the comfortable band.`;
+  const verdict = !worst ? `Your connection clears every target for ${region.label}. Nothing here will hold GTA 6 back.` : blocking ? `${worst.label} is the blocker. Fix that first. The other numbers barely matter until it clears.` : `Playable everywhere, with ${worst.label.toLowerCase()} sitting just outside the comfortable band.`;
   const headline = !worst ? "Ready for GTA 6 and GTA Online" : blocking ? "Needs work before launch" : "Good enough, with one weak axis";
   return {
     region,

@@ -132,7 +132,7 @@ var DATA = {
       "maker": "Annis",
       "name": "'90 Annis Elegy",
       "notes": [
-        "Asphalt handling disputed: tracker.gg lists 4.8; PlayDay.One lists 4.9 — shipped as 4.9."
+        "Asphalt handling disputed: tracker.gg lists 4.8; PlayDay.One lists 4.9, shipped as 4.9."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -296,7 +296,7 @@ var DATA = {
       "maker": "Maibatsu",
       "name": "Maibatsu Penumbra",
       "notes": [
-        "Speed disputed: tracker.gg lists 5.3; PlayDay.One lists 5.2 — shipped as 5.2."
+        "Speed disputed: tracker.gg lists 5.3; PlayDay.One lists 5.2, shipped as 5.2."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -336,7 +336,7 @@ var DATA = {
       "maker": "Imponte",
       "name": "'82 Imponte Ruiner",
       "notes": [
-        "Name disputed: PlayDay.One prints '82 Imponte Runner'; tracker.gg prints '82 Ruiner' — shipped as Ruiner with the alternate in aliases."
+        "Name disputed: PlayDay.One prints '82 Imponte Runner'; tracker.gg prints '82 Ruiner', shipped as Ruiner with the alternate in aliases."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -374,7 +374,7 @@ var DATA = {
       "maker": "Declasse",
       "name": "'72 Declasse Tulip",
       "notes": [
-        "Speed and asphalt handling disputed: tracker.gg lists 5.0 / 3.3; PlayDay.One lists 5.1 / 3.4 — shipped as PlayDay.One's figures."
+        "Speed and asphalt handling disputed: tracker.gg lists 5.0 / 3.3; PlayDay.One lists 5.1 / 3.4, shipped as PlayDay.One's figures."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -580,7 +580,7 @@ var DATA = {
       "maker": "Imponte",
       "name": "'77 Imponte Phoenix",
       "notes": [
-        "Asphalt handling disputed: tracker.gg lists 3.3; PlayDay.One lists 3.4 — shipped as 3.4."
+        "Asphalt handling disputed: tracker.gg lists 3.3; PlayDay.One lists 3.4, shipped as 3.4."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -793,7 +793,7 @@ var DATA = {
       "maker": "Albany",
       "name": "Albany DeVanity '59",
       "notes": [
-        "tracker.gg lists this car under Sedans; IGN lists it as Muscle — shipped as Muscle Cars per IGN."
+        "tracker.gg lists this car under Sedans; IGN lists it as Muscle, shipped as Muscle Cars per IGN."
       ],
       "registerCost": 21750,
       "sellValue": 6490,
@@ -1361,7 +1361,7 @@ var DATA = {
       "maker": "Vapid",
       "name": "Vapid Reclaimer",
       "notes": [
-        "Stats disputed on all four figures: tracker.gg lists 4.3 / 5.5 / 3.5 / 5.0; PlayDay.One lists 4.0 / 5.3 / 3.2 / 6.7 — no agreement, shipped as PlayDay.One's figures, flagged."
+        "Stats disputed on all four figures: tracker.gg lists 4.3 / 5.5 / 3.5 / 5.0; PlayDay.One lists 4.0 / 5.3 / 3.2 / 6.7, no agreement, shipped as PlayDay.One's figures, flagged."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -1759,7 +1759,7 @@ var DATA = {
       "maker": "Declasse",
       "name": "'95 Declasse Impaler SZ",
       "notes": [
-        "Speed disputed: tracker.gg lists 4.5; PlayDay.One lists 3.5 — shipped as 3.5."
+        "Speed disputed: tracker.gg lists 4.5; PlayDay.One lists 3.5, shipped as 3.5."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -1797,7 +1797,7 @@ var DATA = {
       "maker": "Ocelot",
       "name": "Ocelot Jugular",
       "notes": [
-        "Speed and off-road handling disputed: tracker.gg lists 6.6 / 3.9; PlayDay.One lists 6.5 / 4.5 — shipped as PlayDay.One's figures.",
+        "Speed and off-road handling disputed: tracker.gg lists 6.6 / 3.9; PlayDay.One lists 6.5 / 4.5, shipped as PlayDay.One's figures.",
         "tracker.gg classes this car as Sports; shipped as Sedans per PlayDay.One."
       ],
       "registerCost": null,
@@ -2159,7 +2159,7 @@ var DATA = {
       "maker": "Pfister",
       "name": "Pfister '88 Comet",
       "notes": [
-        "Strength disputed: IGN lists 3.9; PlayDay.One and tracker.gg list 3.7 — shipped as 3.7."
+        "Strength disputed: IGN lists 3.9; PlayDay.One and tracker.gg list 3.7, shipped as 3.7."
       ],
       "registerCost": 34250,
       "sellValue": 17050,
@@ -2361,7 +2361,7 @@ var DATA = {
       "maker": "Pfister",
       "name": "Pfister Neon",
       "notes": [
-        "Acceleration disputed: tracker.gg lists 7.5; IGN and PlayDay.One list 7.4 — shipped as 7.4."
+        "Acceleration disputed: tracker.gg lists 7.5; IGN and PlayDay.One list 7.4, shipped as 7.4."
       ],
       "registerCost": 24250,
       "sellValue": 7260,
@@ -2417,7 +2417,7 @@ var DATA = {
       "maker": "Benefactor",
       "name": "Benefactor Schafter V12",
       "notes": [
-        "Sell value disputed: IGN lists $3,190; HowToVideoGame's scan showed $1,700 — sell values vary with condition; shipped as IGN's figure."
+        "Sell value disputed: IGN lists $3,190; HowToVideoGame's scan showed $1,700, sell values vary with condition; shipped as IGN's figure."
       ],
       "registerCost": 10650,
       "sellValue": 3190,
@@ -2467,7 +2467,7 @@ var DATA = {
       "maker": "Ubermacht",
       "name": "'85 Ubermacht Sentinel",
       "notes": [
-        "Strength disputed: PlayDay.One lists 3.7; IGN and tracker.gg list 3.0 — shipped as 3.0."
+        "Strength disputed: PlayDay.One lists 3.7; IGN and tracker.gg list 3.0, shipped as 3.0."
       ],
       "registerCost": 6000,
       "sellValue": 1760,
@@ -2517,7 +2517,7 @@ var DATA = {
       "maker": "Emperor",
       "name": "Emperor Sultan",
       "notes": [
-        "The $1,600 figure sometimes attached to this car is Moses's reward for delivery jobs, not a register price — it is not listed as one here."
+        "The $1,600 figure sometimes attached to this car is Moses's reward for delivery jobs, not a register price, it is not listed as one here."
       ],
       "registerCost": 5400,
       "sellValue": 1595,
@@ -2673,7 +2673,7 @@ var DATA = {
       "name": "Progen Emerus",
       "notes": [
         "Listed as 'Cheerus' in-game per FPSGen; shipped as Emerus with the alternate in aliases.",
-        "Post-story cheat car: complete all 10 Vehicle Challenges, then spawn it from the Cheats menu. An active cheat disables saving and achievements (GTA6Info). Not a street find — no spawn location listed."
+        "Post-story cheat car: complete all 10 Vehicle Challenges, then spawn it from the Cheats menu. An active cheat disables saving and achievements (GTA6Info). Not a street find, no spawn location listed."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -2783,7 +2783,7 @@ var DATA = {
       "maker": "Pegassi",
       "name": "Pegassi '96 Infernus",
       "notes": [
-        "Asphalt and off-road handling disputed: tracker.gg lists 6.6 / 3.6; PlayDay.One and Leonipedia list 6.5 / 4.3 — shipped as PlayDay.One's figures.",
+        "Asphalt and off-road handling disputed: tracker.gg lists 6.6 / 3.6; PlayDay.One and Leonipedia list 6.5 / 4.3, shipped as PlayDay.One's figures.",
         "A modded figure of 8.6 speed circulates (MeowDB via GuideDistrict FR); it is an upgraded read, not stock, and is not shipped.",
         "Plan-table correction: the plan's stats table labels this car 'Sports Classics' while its price table calls it a Supercar; shipped as Supercars per the 20-class list (no Sports Classics class exists in it)."
       ],
@@ -2859,7 +2859,7 @@ var DATA = {
       "maker": "Grotti",
       "name": "Grotti Itali RSX",
       "notes": [
-        "Class disputed: ProGameGuides lists it as Sports; Leonipedia lists it under Supercars — shipped as Supercars per Leonipedia and PlayDay.One."
+        "Class disputed: ProGameGuides lists it as Sports; Leonipedia lists it under Supercars, shipped as Supercars per Leonipedia and PlayDay.One."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3051,7 +3051,7 @@ var DATA = {
       "maker": "Truffade",
       "name": "Truffade Thrax",
       "notes": [
-        "Speed rating 8.7 reported by five agreeing sources (GameSpot, Beebom, ShowGamer, Gameta, KhelNow) but still absent from the Dexerto, IGN and GTABase tables; GTA6Info flags it unconfirmed — shipped flagged, not two-source verified.",
+        "Speed rating 8.7 reported by five agreeing sources (GameSpot, Beebom, ShowGamer, Gameta, KhelNow) but still absent from the Dexerto, IGN and GTABase tables; GTA6Info flags it unconfirmed, shipped flagged, not two-source verified.",
         "Highest Speed rating in this dataset; the strip wording stays provisional.",
         "No price published yet. Acceleration, asphalt and off-road figures come from tracker.gg only."
       ],
@@ -3373,7 +3373,7 @@ var DATA = {
       "maker": "Dundreary",
       "name": "Dundreary Landstalker XL",
       "notes": [
-        "Off-road handling is blank in PlayDay.One's table; tracker.gg lists 5.0 — shipped as 5.0, single-source for that figure."
+        "Off-road handling is blank in PlayDay.One's table; tracker.gg lists 5.0, shipped as 5.0, single-source for that figure."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3455,7 +3455,7 @@ var DATA = {
       "maker": "Vapid",
       "name": "Vapid Montagne",
       "notes": [
-        "Acceleration disputed: tracker.gg lists 4.5; PlayDay.One lists 4.6 — shipped as 4.6.",
+        "Acceleration disputed: tracker.gg lists 4.5; PlayDay.One lists 4.6, shipped as 4.6.",
         "Prices from HowToVideoGame's own WAiNK scans only (single source)."
       ],
       "registerCost": 2650,
@@ -3500,7 +3500,7 @@ var DATA = {
       "maker": "Pegassi",
       "name": "Pegassi Toros",
       "notes": [
-        "Asphalt and off-road handling disputed: tracker.gg lists 4.7 / 4.5; PlayDay.One lists 4.6 / 5.1 — shipped as PlayDay.One's figures."
+        "Asphalt and off-road handling disputed: tracker.gg lists 4.7 / 4.5; PlayDay.One lists 4.6 / 5.1, shipped as PlayDay.One's figures."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3538,7 +3538,7 @@ var DATA = {
       "maker": "Brute",
       "name": "Brute Boxville",
       "notes": [
-        "Off-road handling disputed: tracker.gg lists 3.5; PlayDay.One lists 3.4 — shipped as 3.4."
+        "Off-road handling disputed: tracker.gg lists 3.5; PlayDay.One lists 3.4, shipped as 3.4."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3792,7 +3792,7 @@ var DATA = {
       "maker": "LCC",
       "name": "LCC Avarus",
       "notes": [
-        "Acceleration disputed: tracker.gg lists 4.6; PlayDay.One lists 4.7 — shipped as 4.7."
+        "Acceleration disputed: tracker.gg lists 4.6; PlayDay.One lists 4.7, shipped as 4.7."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4384,7 +4384,7 @@ var DATA = {
       "maker": "HVY",
       "name": "HVY Airtug",
       "notes": [
-        "Stats from tracker.gg only; PlayDay.One lists this vehicle with no stats. Strength 7.5 — airport tug, not a road car."
+        "Stats from tracker.gg only; PlayDay.One lists this vehicle with no stats. Strength 7.5, airport tug, not a road car."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4452,7 +4452,7 @@ var DATA = {
       "maker": "Hauners",
       "name": "Hauners Brigade",
       "notes": [
-        "Strength disputed: tracker.gg lists 3.0; PlayDay.One lists 3.4 — shipped as 3.4."
+        "Strength disputed: tracker.gg lists 3.0; PlayDay.One lists 3.4, shipped as 3.4."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4490,7 +4490,7 @@ var DATA = {
       "maker": "Brute",
       "name": "Brute Police Riot",
       "notes": [
-        "Stats from PlayDay.One only. Strength 4.4 — armored police transport."
+        "Stats from PlayDay.One only. Strength 4.4, armored police transport."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4522,7 +4522,7 @@ var DATA = {
       "maker": "Mammoth",
       "name": "Mammoth Patriot '92",
       "notes": [
-        "No register cost published — Sportskeeda and Gurugamer list it as 'Not listed'. Stats from tracker.gg only."
+        "No register cost published, Sportskeeda and Gurugamer list it as 'Not listed'. Stats from tracker.gg only."
       ],
       "registerCost": null,
       "sellValue": 10835,
@@ -4572,7 +4572,7 @@ var DATA = {
       "maker": "Hauners",
       "name": "Hauners Rhino Tank",
       "notes": [
-        "Stats from tracker.gg only; PlayDay.One lists this vehicle with no stats. Strength 8.0 — battle tank."
+        "Stats from tracker.gg only; PlayDay.One lists this vehicle with no stats. Strength 8.0, battle tank."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4744,7 +4744,7 @@ var DATA = {
       "maker": "Brute",
       "name": "Brute Rental Bus",
       "notes": [
-        "Maker disputed: PlayDay.One lists Brute; IGN lists Declasse — shipped as Brute per PlayDay.One."
+        "Maker disputed: PlayDay.One lists Brute; IGN lists Declasse, shipped as Brute per PlayDay.One."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4806,12 +4806,12 @@ function syncStamps() {
 }
 
 function fmtPrice(n) {
-  if (n == null) return "—";
+  if (n == null) return "n/a";
   return "$" + Number(n).toLocaleString("en-US");
 }
 
 function fmtStat(v) {
-  if (v == null) return "—";
+  if (v == null) return "n/a";
   return Number(v).toFixed(1);
 }
 
@@ -4866,7 +4866,7 @@ function renderCompare() {
   var a = byId(selA.dataset.selectedId), b = byId(selB.dataset.selectedId);
   if (!a || !b) return;
   function fmtMoney(n, single) {
-    if (n == null) return "—";
+    if (n == null) return "n/a";
     return fmtPrice(n) + (single ? " *" : "");
   }
   var html = '<div class="verdict-body"><div><p class="verdict-kicker">' + (CLASS_NAMES[a["class"]] || esc(a["class"])) + ' vs ' + (CLASS_NAMES[b["class"]] || esc(b["class"])) + '</p>' +
@@ -4880,10 +4880,10 @@ function renderCompare() {
     '<dl class="stat-grid">' +
     detailRow("Coût d'immatriculation", fmtMoney(a.registerCost, a.verified === "single-source" && a.registerCost != null), fmtMoney(b.registerCost, b.verified === "single-source" && b.registerCost != null)) +
     detailRow("Valeur de revente", fmtMoney(a.sellValue, a.verified === "single-source" && a.sellValue != null), fmtMoney(b.sellValue, b.verified === "single-source" && b.sellValue != null)) +
-    detailRow("Classe", esc(classLabel(a["class"]) || "—"), esc(classLabel(b["class"]) || "—")) +
-    detailRow("Époque", esc(a.era || "—"), esc(b.era || "—")) +
-    detailRow("Tracker", esc(a.tracker || "—"), esc(b.tracker || "—")) +
-    detailRow("Emplacement", esc(a.location || "—"), esc(b.location || "—")) +
+    detailRow("Classe", esc(classLabel(a["class"]) || "n/a"), esc(classLabel(b["class"]) || "n/a")) +
+    detailRow("Époque", esc(a.era || "n/a"), esc(b.era || "n/a")) +
+    detailRow("Tracker", esc(a.tracker || "n/a"), esc(b.tracker || "n/a")) +
+    detailRow("Emplacement", esc(a.location || "n/a"), esc(b.location || "n/a")) +
     '</dl>';
   var notes = [];
   (a.notes || []).forEach(function (n) { notes.push(esc(a.name) + ": " + esc(n)); });
