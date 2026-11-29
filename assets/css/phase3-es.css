@@ -631,3 +631,34 @@ h1,h2,h3,h4{overflow-wrap:break-word;hyphens:auto}
 .site-footer .logo-name{font-family:var(--font-display);font-weight:800;font-size:1.125rem;letter-spacing:.02em}
 .site-footer .logo-tag{font-size:.75rem;white-space:nowrap}
 .site-footer .footer-col-badge{font-size:.75rem;font-weight:700;color:var(--color-accent-text);background:var(--color-accent-soft);border-radius:var(--radius-pill);padding:2px 8px;margin-left:6px}
+
+/* ==========================================================================
+   Forensic Phase 2 (30 Nov 2026) — homepage blocks.
+   F-22: trailer date as a dark chip (pill token pair, mono face) — no bare
+   white text on the photo. Per-locale date strings stay verbatim.
+   F-23: at <=430px all three hero stats stay on one row (numbers 20px,
+   labels 12px) — overrides the later 2-col block that wrapped the middle
+   stat alone onto row 2. Dividers restored for all three items.
+   G-36: at <=767px the tower picture moves below the cards grid (the
+   picture is nested in .popular-intro, so the intro becomes
+   display:contents inside a column flex .popular-layout).
+   ========================================================================== */
+.duration-wrap .duration-date { background: var(--color-text); color: var(--color-text-inverse); padding: 3px 8px; border-radius: var(--radius-sm); font-family: var(--font-mono); text-shadow: none; }
+@media (max-width: 430px) {
+  .hero-d4 .stats-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-d4 .stats-strip li:nth-child(1) { grid-column: auto; grid-row: auto; }
+  .hero-d4 .stats-strip li:nth-child(2) { grid-column: auto; grid-row: auto; }
+  .hero-d4 .stats-strip li:nth-child(2)::before { display: block; }
+  .hero-d4 .stats-strip li:nth-child(3) { grid-column: auto; grid-row: auto; }
+  .hero-d4 .stats-strip li:last-child { grid-column: auto; }
+  .hero-d4 .stats-strip .num { font-size: 20px; }
+  .hero-d4 .stats-strip .lbl { font-size: 12px; min-height: 0; }
+  .stats-strip { grid-template-columns: repeat(3, 1fr); }
+  .stats-strip li:last-child { grid-column: auto; }
+}
+@media (max-width: 767px) {
+  .popular-layout { display: flex; flex-direction: column; }
+  .popular-intro { display: contents; }
+  .popular-intro > picture { order: 2; }
+  #tools-grid { order: 1; }
+}

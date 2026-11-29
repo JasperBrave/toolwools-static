@@ -942,3 +942,33 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 .segmented.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .segmented.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .segmented button { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+
+/* ==========================================================================
+   Forensic Phase 2 F-20 (30 Nov 2026): article/guide H2 28px @1280, 24px
+   @375 — the article no longer ranks below the newsletter heading.
+   Equal specificity to the old `.tool-main.dq-article h2 { 24px }` rule,
+   later in the file, so this wins. Guides hub (.dq-content) untouched.
+   ========================================================================== */
+.tool-main.dq-article h2 { font-size: 28px; }
+@media (max-width: 767px) { .tool-main.dq-article h2 { font-size: 24px; } }
+
+/* ==========================================================================
+   Forensic Phase 2 F-21 (30 Nov 2026): right rail on long-form pages —
+   sticky mini-TOC (page's own H2s) + key-facts box (verbatim page facts).
+   Only .tool-body.has-rail pages get the two-column grid; the rail stacks
+   below the article under 1280px. Body measure stays 62ch/68ch.
+   ========================================================================== */
+.longform-rail { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.longform-rail .rail-toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; border-top: 2px solid var(--color-accent); padding-top: 12px; }
+.longform-rail .rail-toc a { display: block; padding: 6px 0 6px 12px; border-inline-start: 2px solid var(--color-border); font-size: 0.875rem; line-height: 1.5; color: var(--color-text-secondary); text-decoration: none; }
+.longform-rail .rail-toc a:hover { color: var(--color-accent-text); border-inline-start-color: var(--color-accent); }
+.longform-rail .rail-facts { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+.longform-rail .rail-facts-title { font-family: var(--font-display); font-weight: 800; font-size: 0.9375rem; line-height: 1.3; color: var(--color-text); margin: 0 0 12px; text-wrap: balance; }
+.longform-rail .rail-facts ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.longform-rail .rail-facts li { font-size: 0.875rem; line-height: 1.6; color: var(--color-text-secondary); padding-inline-start: 14px; position: relative; }
+.longform-rail .rail-facts li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
+@media (min-width: 1280px) {
+  .tool-body.has-rail { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+  .tool-body.has-rail > article { min-width: 0; }
+  .longform-rail { position: sticky; top: 96px; }
+}
