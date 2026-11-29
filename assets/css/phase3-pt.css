@@ -224,7 +224,6 @@
   .newsletter-band .nl-inner{padding:12px 16px;gap:12px}
   #nl-h2 svg{width:62px;height:46px}
   .nl-form input[type=email]{height:37px;min-height:37px;padding:8px 14px;font-size:13px}
-  #nl-submit{font-size:12px;min-height:37px;height:37px;padding:0 18px}
   /* PT: text col 410px at 1024 too — base 1fr/1fr gives 352px, shortened dek (407px) wraps. */
   .newsletter-band .nl-inner{grid-template-columns:minmax(0,410px) minmax(0,1fr)}
 }
@@ -232,7 +231,6 @@
   .newsletter-band .nl-inner{grid-template-columns:minmax(0,410px) minmax(0,1fr)} /* PT: 410px, see header note */
   #nl-h2 svg{width:74px;height:55px}
   .nl-form input[type=email]{height:44px;min-height:44px;padding:10px 16px;font-size:15px}
-  #nl-submit{font-size:14px;min-height:44px;height:44px;padding:0 24px}
 }
 
 /* ================= W-10 FOOTER ================= */
@@ -628,3 +626,42 @@ h1,h2,h3,h4{overflow-wrap:break-word;hyphens:auto}
 .hero-sub{text-wrap:balance}
 @media (max-width:768px){.newsletter-band .nl-inner{padding-left:0;padding-right:0}.newsletter-band .nl-form{margin-left:16px;margin-right:16px}}
 @media (max-width:767px){.wrap{padding-left:16px;padding-right:16px}}
+
+/* Phase 1 F-01 (29 Nov 2026): canonical footer sizing — the homepage footer
+   (now the canonical 26-link footer) must render the same 542px @1280 as on
+   tool pages. phase3's later rules shrink link rows to 24px (padding:0, ul
+   gap:0); the canonical rows are 32px (padding:4px 0, ul gap:2px). */
+.site-footer .footer-grid{padding-top:32px;padding-bottom:24px}
+.site-footer .footer-col a{min-height:24px;padding:4px 0;font-size:14px;line-height:24px}
+.site-footer .footer-col ul{gap:2px}
+.site-footer .footer-brand p{font-size:15px;line-height:1.6;margin:12px 0 0}
+
+/* Phase 1 F-19 (29 Nov 2026): homepage H2 ladder, narrowed. (a) The
+   visually-hidden media H2 (#news-h2) was 40px via the --text-h2 clamp —
+   28px now (DOM/outline only, zero visual change). (b) At <=767px the
+   clamp flattened all section H2s to 29.255px; section H2s land at 28px
+   here, while the card-title H2 (#browse-h2, 22px ID rule) is untouched.
+   1280 visible sizes unchanged (Popular 36, Hardware 33, Browse 22,
+   Newsletter 29). */
+#news-h2{font-size:28px}
+@media (max-width:767px){h2{font-size:28px}}
+
+/* Phase 1 F-01b (29 Nov 2026): canonical footer brand colours. The footer
+   brand lockup inherited phase3's base link colour (#c2410c) on the dark
+   footer background — axe color-contrast failure in light mode (the 22:28
+   pre-Phase-1 probe-42 run was axe 0; the swap introduced it). Tool pages
+   carry these two explicit rules; copied verbatim here. */
+.site-footer .logo-name{color:#f6f5f2}
+.site-footer .logo-tag{color:#b7babd}
+
+/* Phase 1 F-01c (29 Nov 2026): canonical footer brand lockup layout. The
+   home footer brand rendered image-above + one-line text (phase3 has no
+   .logo/.logo-word rules) vs image-left + two-line text on tool pages;
+   the 'New' badge was plain text (no pill rule). Copied from tool CSS,
+   footer-scoped. */
+.site-footer .logo-link{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.site-footer .logo{display:flex;align-items:center;gap:10px}
+.site-footer .logo-word{display:flex;flex-direction:column;line-height:1.15}
+.site-footer .logo-name{font-family:var(--font-display);font-weight:800;font-size:1.125rem;letter-spacing:.02em}
+.site-footer .logo-tag{font-size:.75rem;white-space:nowrap}
+.site-footer .footer-col-badge{font-size:.75rem;font-weight:700;color:var(--color-accent-text);background:var(--color-accent-soft);border-radius:var(--radius-pill);padding:2px 8px;margin-left:6px}

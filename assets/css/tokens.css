@@ -30,3 +30,19 @@
   --dq-border-strong:#7a8085;
   --dq-accent:#ff681f;
 }
+
+/* Phase 1 F-01 (29 Nov 2026): one header lockup site-wide. .wordmark/.wmark
+   base rules (copied verbatim from phase3) so non-home pages render the
+   orange-W lockup; header sizing mirrors the homepage at >=1280 / 1024-1279.
+   phase3's identical later rules still win on homepages. */
+.wordmark{display:flex;align-items:center;gap:var(--space-2);font-family:var(--font-display);font-weight:800;font-size:1.125rem;letter-spacing:.02em;color:var(--color-text);flex:none;width:11.5rem;text-decoration:none}
+.wordmark:hover{text-decoration:none}
+.wordmark .wmark{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--radius-md);background:var(--color-accent);color:var(--color-on-accent);font-weight:800;font-size:1.125rem;flex:none}
+@media (min-width:1280px){header.site-header .wordmark{font-size:21px;width:auto}header.site-header .wordmark .wmark{width:54px;height:31px;font-size:21px}}
+@media (min-width:1024px) and (max-width:1279px){header.site-header .wordmark{font-size:18px;width:auto}header.site-header .wordmark .wmark{width:45px;height:26px;font-size:18px}}
+
+/* Phase 1 F-03 (29 Nov 2026): newsletter controls, defined once. ID
+   specificity beats the .btn / .nl-form input class rules on every page
+   type (incl. missions' 15px .btn and ES/PT FPS's 48px email rule). */
+#nl-submit{font-size:16px;min-height:45px;height:45px;padding:12px 20px}
+#nl-email{font-size:15px;height:44px;min-height:44px;padding:10px 16px}
