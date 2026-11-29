@@ -159,6 +159,10 @@ if (state.base === "gta-6") {
 // Layers and search are local state, not in the URL (as in the source).
 const activeLayers = new Set(LAYERS.map((l) => l.id));
 const searchText = { regions: "", districts: "" };
+// Phase 4 (G-24): noun for the filter count line ("7 / 10 places").
+// Numerals + slash + this attested word only — a full translated
+// sentence ("Showing 7 of 10 places") still needs a translator (§6 Q5).
+const COUNT_NOUN = "Lugares";
 
 function shareUrl() {
   const q = new URLSearchParams();
@@ -251,6 +255,9 @@ function applyFilters(view) {
   }
   const empty = panel.querySelector("[data-map-empty]");
   if (empty) empty.hidden = visible !== 0;
+  // Phase 4 (G-24): live count line — visible / total items in this view.
+  const countEl = panel.querySelector("[data-map-count]");
+  if (countEl) countEl.textContent = visible + " / " + items.length + " " + COUNT_NOUN;
 }
 function renderPins(view) {
   const panel = panelFor(view);
@@ -301,10 +308,12 @@ function selectItem(view, id, opts = {}) {
     );
   }
 }
+// Phase 4 (G-27): APG tabs — roving tabindex on the map tablists.
 function renderTabs() {
   document.querySelectorAll("[data-map-tab]").forEach((tab) => {
     const active = tab.dataset.mapTab === state.view;
     tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
     tab.classList.toggle("active", active);
   });
   document.getElementById("panel-regions").hidden = state.view !== "regions";
@@ -331,6 +340,27 @@ document.querySelectorAll("[data-map-tab]").forEach((tab) => {
     );
   });
 });
+// Phase 4 (G-27): APG arrow-key navigation for the map tabs. Arrows move
+// focus and activate via click() (activation already announces into the
+// aria-live region); Home/End jump to the first/last tab. Left/Right swap
+// in RTL so the keys follow the reading direction.
+document.querySelectorAll("[data-map-tab]").forEach((tab) => {
+  tab.addEventListener("keydown", (e) => {
+    const tabs = Array.prototype.slice.call(document.querySelectorAll("[data-map-tab]"));
+    const i = tabs.indexOf(tab);
+    if (i === -1) return;
+    const rtl = document.documentElement.dir === "rtl";
+    let target = null;
+    if (e.key === "ArrowRight") target = tabs[(i + (rtl ? -1 : 1) + tabs.length) % tabs.length];
+    else if (e.key === "ArrowLeft") target = tabs[(i + (rtl ? 1 : -1) + tabs.length) % tabs.length];
+    else if (e.key === "Home") target = tabs[0];
+    else if (e.key === "End") target = tabs[tabs.length - 1];
+    else return;
+    e.preventDefault();
+    target.focus();
+    target.click();
+  });
+});
 document.querySelectorAll(".map-pin").forEach((pin) => {
   const view = pin.closest("#panel-districts") ? "districts" : "regions";
   pin.addEventListener("click", () => selectItem(view, pin.dataset.regionId, { announce: true }));
@@ -345,12 +375,35 @@ document.querySelectorAll(".map-chip[data-chip-id]").forEach((chip) => {
   const view = chip.closest("#panel-districts") ? "districts" : "regions";
   chip.addEventListener("click", () => selectItem(view, chip.dataset.chipId, { announce: true }));
 });
+// Phase 4 (G-24): clear (×) button for map search. The button is shown
+// only while its panel's input has text; clicking it clears the query,
+// restores all markers and refocuses the input.
+function syncSearchClear(view) {
+  const panel = panelFor(view);
+  const input = panel.querySelector("[data-map-search]");
+  const btn = panel.querySelector("[data-map-search-clear]");
+  if (input && btn) btn.hidden = !input.value;
+}
+document.querySelectorAll("[data-map-search-clear]").forEach((btn) => {
+  const view = btn.closest("#panel-districts") ? "districts" : "regions";
+  btn.addEventListener("click", () => {
+    const panel = panelFor(view);
+    const input = panel.querySelector("[data-map-search]");
+    if (input) input.value = "";
+    searchText[view] = "";
+    applyFilters(view);
+    renderPoiResults(view, "");
+    syncSearchClear(view);
+    if (input) input.focus();
+  });
+});
 document.querySelectorAll("[data-map-search]").forEach((input) => {
   const view = input.closest("#panel-districts") ? "districts" : "regions";
   input.addEventListener("input", () => {
     searchText[view] = input.value;
     applyFilters(view);
     renderPoiResults(view, input.value);
+    syncSearchClear(view);
   });
   input.addEventListener("keydown", (e) => {
     if (e.key !== "Enter") return;
@@ -646,6 +699,7 @@ function selectPoi(view, poi, opts = {}) {
   if (searchInput) searchInput.value = "";
   searchText[view] = "";
   applyFilters(view);
+  syncSearchClear(view);
   const detail = panel.querySelector("[data-map-detail]");
   if (detail) {
     detail.innerHTML = poiDetailHtml(view, poi);
@@ -749,6 +803,8 @@ renderPins("regions");
 renderPins("districts");
 applyFilters("regions");
 applyFilters("districts");
+syncSearchClear("regions");
+syncSearchClear("districts");
 renderSize();
 renderCompare();
 syncUrl();

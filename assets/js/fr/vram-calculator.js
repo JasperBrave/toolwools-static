@@ -252,6 +252,9 @@ if (gpuSel) gpuSel.addEventListener("change", function () { state.gpu = gpuSel.v
 if (vramInput) vramInput.addEventListener("change", function () {
   var n = Number(vramInput.value);
   state.vram = vramInput.value === "" ? null : (Number.isFinite(n) ? Math.max(3, Math.min(32, n)) : null);
+  // Phase 4 (F-14): the clamp above is silent — write the clamped value
+  // back into the input so what the user sees is what the engine uses.
+  if (state.vram !== null) vramInput.value = String(state.vram);
   render();
 });
 resButtons.forEach(function (b) { b.addEventListener("click", function () { state.res = b.dataset.resButton; render(); }); });

@@ -356,7 +356,7 @@ try {
           </div>
           <a class="btn btn-secondary btn-sm browse-all" href="/tr/tools">Tüm kategorileri gör <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <nav aria-label="Browse by category">
+        <nav aria-labelledby="browse-h2">
           <div class="browse-grid">
         <a class="browse-tile" href="/tr/tools?category=release"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M14 4c3-2 7-2 7-2s0 4-2 7l-7 7-5-5 7-7Z"/><circle cx="15" cy="9" r="2"/></svg><span class="bt-title">Çıkış Araçları</span></a>
         <a class="browse-tile" href="/tr/tools?category=pc"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg><span class="bt-title">PC Araçları</span></a>
@@ -521,6 +521,9 @@ function setMenu(open){
 menuBtn.addEventListener('click',function(){setMenu(menu.hidden);});
 menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){setMenu(false);}});
+/* Phase 4 (G-25): focus trap — while the menu is open, Tab / Shift+Tab
+   cycle within the menu instead of walking into background content. */
+document.addEventListener('keydown',function(e){if(e.key!=='Tab'||menu.hidden)return;var f=[];menu.querySelectorAll('a, input, button').forEach(function(el){if(el.offsetParent!==null&&!el.disabled)f.push(el);});if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
 /* ---- Language menu: close on Escape or outside click ---- */
 document.querySelectorAll('.lang-menu').forEach(function(m){
   var summary=m.querySelector('summary');

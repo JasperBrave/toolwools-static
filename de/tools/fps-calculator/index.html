@@ -561,14 +561,22 @@ try {
         <summary><h2 id="methodology">Im Inneren des Bildraten-Modells</h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="methodology-body">
           <p>GPU-limitierte FPS = (gpu.score / 100) × BASE_FPS[res] × PRESET_MULT[preset] × UPSCALER_MULT. CPU-Cap = (cpu.score / 100) × CPU_CAP_100[res]. Effektive FPS = min(GPU-limitiert, CPU-Cap), reduziert durch eine RAM-Strafe unter 16 GB, weiter reduziert durch eine VRAM-Stotter-Strafe, wenn der Gesamtbedarf die Karte übersteigt. Frame-Generierung multipliziert nur den Ø. 1-%-Low = Ø × 0,72 Basis, enger wenn CPU-limitiert.</p>
-          <pre class="methodology-formula">gpuBound    = (gpuScore / 100) × BASE_FPS[res] × PRESET_MULT[preset] × upscalerMult
-cpuCap      = (cpuScore / 100) × CPU_CAP_100[res]
-avg         = min(gpuBound, cpuCap)
-avg         = ram &lt; 16 ? avg × 0.82 : avg
-if vramNeeded &gt; cardVram: avg × 0.75, low × 0.50, limiter = VRAM
-avg         = avg × frameGenMult             // FG lifts avg only
-low         = avg × (cpuBound ? 0.62 : 0.72)  // 1% low
-band        = [avg × 0.85, avg × 1.15]</pre>
+          <pre class="methodology-formula">gpuBound = (gpuScore / 100)
+  × BASE_FPS[res]
+  × PRESET_MULT[preset]
+  × upscalerMult
+cpuCap = (cpuScore / 100)
+  × CPU_CAP_100[res]
+avg = min(gpuBound, cpuCap)
+avg = ram &lt; 16 ? avg × 0.82 : avg
+if vramNeeded &gt; cardVram:
+  avg × 0.75, low × 0.50
+  limiter = VRAM
+avg = avg × frameGenMult
+  // FG lifts avg only
+low = avg × (cpuBound ? 0.62 : 0.72)
+  // 1% low
+band = [avg × 0.85, avg × 1.15]</pre>
           <ul class="list-disc list-outside"><li>GPU-/CPU-Scores nutzen die gleiche 0–100-Skala wie der Bottleneck-Rechner, RTX 4090 = 100, i9-14900K = 100, Ryzen 7 7800X3D = 98.</li>
 <li>BASE_FPS bei 1440p Hoch für eine Score-100-GPU + Score-100-CPU ist 102 FPS, verankert an gemessenen RDR2-4090-Zahlen und angepasst an GTAs dichteres Vice-City-Streaming.</li>
 <li>Preset-Multiplikatoren (Niedrig ×1,55, Mittel ×1,25, Hoch 1,00, Sehr hoch ×0,82, Ultra ×0,68) entsprechen Cyberpunk-2077- und RDR2-Preset-Skalierungs-Kurven.</li>

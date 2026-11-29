@@ -468,15 +468,20 @@
     }
   }
 
+  // Phase 4 (G-27): APG tabs — roving tabindex (only the active tab is
+  // in the Tab order) and the shared tabpanel is labelled by the active tab.
   function setStyleTabs(s) {
     for (var i = 0; i < tabs.length; i++) {
       var active = tabs[i].getAttribute("data-gen-tab") === s;
       tabs[i].setAttribute("aria-selected", active ? "true" : "false");
+      tabs[i].tabIndex = active ? 0 : -1;
       if (tabs[i].classList) {
         tabs[i].classList.toggle("btn-ultra", active);
         tabs[i].classList.toggle("btn-outline", !active);
       }
     }
+    var panel = root.querySelector("[data-gen-panel]");
+    if (panel) panel.setAttribute("aria-labelledby", "gen-tab-" + s);
   }
 
   function generate(s, forceName, forceCard) {
@@ -519,6 +524,14 @@
     if (GENERATORS[s]) { style = s; }
     setStyleTabs(style);
     generate(style, forceName, forceCard);
+    // Phase 4 (G-27): populate the aria-live announcer on activation —
+    // the tab label + the new result, both already on the page (no new
+    // copy). setStatus clears after 4 s by design; read it at once.
+    var activeTab = null;
+    for (var k = 0; k < tabs.length; k++) {
+      if (tabs[k].getAttribute("data-gen-tab") === style) { activeTab = tabs[k]; break; }
+    }
+    if (activeTab && resultEl) setStatus(activeTab.textContent.trim() + ": " + resultEl.textContent);
   }
 
   // ---- batch: 10 distinct names for the active style ----
@@ -766,6 +779,22 @@
     (function (tab) {
       tab.addEventListener("click", function () {
         setStyle(tab.getAttribute("data-gen-tab"));
+      });
+      // Phase 4 (G-27): APG arrow-key navigation. Arrows move focus and
+      // activate; Home/End jump to the first/last tab. Left/Right swap
+      // in RTL so the keys follow the reading direction.
+      tab.addEventListener("keydown", function (e) {
+        var rtl = document.documentElement.dir === "rtl";
+        var i = tabs.indexOf(tab);
+        var target = null;
+        if (e.key === "ArrowRight") target = tabs[(i + (rtl ? -1 : 1) + tabs.length) % tabs.length];
+        else if (e.key === "ArrowLeft") target = tabs[(i + (rtl ? 1 : -1) + tabs.length) % tabs.length];
+        else if (e.key === "Home") target = tabs[0];
+        else if (e.key === "End") target = tabs[tabs.length - 1];
+        else return;
+        e.preventDefault();
+        target.focus();
+        setStyle(target.getAttribute("data-gen-tab"));
       });
     })(tabs[t]);
   }

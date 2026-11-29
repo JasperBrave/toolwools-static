@@ -552,14 +552,22 @@ try {
         <summary><h2 id="methodology">داخل نموذج معدل الإطارات</h2><svg class="icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="methodology-body">
           <p>معدل الإطارات المقيد بوحدة معالجة الرسومات = (gpu.score / 100) × BASE_FPS[res] × PRESET_MULT[preset] × UPSCALER_MULT. وسقف وحدة المعالجة المركزية = (cpu.score / 100) × CPU_CAP_100[res]. ومعدل الإطارات الفعال = min(المقيد بوحدة معالجة الرسومات، سقف وحدة المعالجة المركزية)، ويُخفض بعقوبة ذاكرة أقل من 16 غيغابايت، ويُخفض أكثر بعقوبة تقطيع ذاكرة الفيديو عندما يتجاوز الإجمالي المطلوب البطاقة. ويضاعف توليد الإطارات المتوسط فقط. وأدنى 1% = المتوسط × 0.72 كأساس، ويُشدَّد عند التقييد بوحدة المعالجة المركزية.</p>
-          <pre class="methodology-formula">gpuBound    = (gpuScore / 100) × BASE_FPS[res] × PRESET_MULT[preset] × upscalerMult
-cpuCap      = (cpuScore / 100) × CPU_CAP_100[res]
-avg         = min(gpuBound, cpuCap)
-avg         = ram < 16 ? avg × 0.82 : avg
-if vramNeeded > cardVram: avg × 0.75, low × 0.50, limiter = VRAM
-avg         = avg × frameGenMult             // FG lifts avg only
-low         = avg × (cpuBound ? 0.62 : 0.72)  // 1% low
-band        = [avg × 0.85, avg × 1.15]</pre>
+          <pre class="methodology-formula">gpuBound = (gpuScore / 100)
+  × BASE_FPS[res]
+  × PRESET_MULT[preset]
+  × upscalerMult
+cpuCap = (cpuScore / 100)
+  × CPU_CAP_100[res]
+avg = min(gpuBound, cpuCap)
+avg = ram < 16 ? avg × 0.82 : avg
+if vramNeeded > cardVram:
+  avg × 0.75, low × 0.50
+  limiter = VRAM
+avg = avg × frameGenMult
+  // FG lifts avg only
+low = avg × (cpuBound ? 0.62 : 0.72)
+  // 1% low
+band = [avg × 0.85, avg × 1.15]</pre>
           <ul class="methodology-list"><li>تستخدم نتائج وحدة معالجة الرسومات / وحدة المعالجة المركزية المقياس نفسه من 0 إلى 100 مثل حاسبة عنق الزجاجة، RTX 4090 = 100 وi9-14900K = 100 وRyzen 7 7800X3D = 98.</li>
 <li>معدل الإطارات الأساسي بدقة 1440p العالية لوحدة معالجة رسومات بنتيجة 100 ووحدة معالجة مركزية بنتيجة 100 هو 102 إطارا في الثانية، مثبت على أرقام RDR2 المقاسة لبطاقة 4090 ومعدل لبث Vice City الأكثر كثافة في GTA 6.</li>
 <li>تطابق مضاعفات الإعداد المسبق (منخفضة ×1.55، ومتوسطة ×1.25، وعالية 1.00، وعالية جدا ×0.82، وفائقة ×0.68) منحنيات قياس الإعداد المسبق في Cyberpunk 2077 و RDR2.</li>

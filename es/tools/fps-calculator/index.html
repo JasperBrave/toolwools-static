@@ -561,14 +561,22 @@ try {
         <summary><h2 id="methodology">Dentro del modelo de tasa de fotogramas</h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="methodology-body">
           <p>FPS limitado por GPU = (gpu.score / 100) × BASE_FPS[res] × PRESET_MULT[preset] × UPSCALER_MULT. Límite de CPU = (cpu.score / 100) × CPU_CAP_100[res]. FPS efectivo = min(limitado por GPU, límite de CPU), reducido por una penalización de RAM por debajo de 16 GB, reducido aún más por una penalización por tirones de VRAM cuando el total necesario supera la tarjeta. La generación de fotogramas multiplica solo el promedio. Mínimo del 1% = promedio × 0,72 de base, ajustado cuando hay límite de CPU.</p>
-          <pre class="methodology-formula">gpuBound    = (gpuScore / 100) × BASE_FPS[res] × PRESET_MULT[preset] × upscalerMult
-cpuCap      = (cpuScore / 100) × CPU_CAP_100[res]
-avg         = min(gpuBound, cpuCap)
-avg         = ram &lt; 16 ? avg × 0.82 : avg
-if vramNeeded &gt; cardVram: avg × 0.75, low × 0.50, limiter = VRAM
-avg         = avg × frameGenMult             // FG lifts avg only
-low         = avg × (cpuBound ? 0.62 : 0.72)  // 1% mínimo
-band        = [avg × 0.85, avg × 1.15]</pre>
+          <pre class="methodology-formula">gpuBound = (gpuScore / 100)
+  × BASE_FPS[res]
+  × PRESET_MULT[preset]
+  × upscalerMult
+cpuCap = (cpuScore / 100)
+  × CPU_CAP_100[res]
+avg = min(gpuBound, cpuCap)
+avg = ram &lt; 16 ? avg × 0.82 : avg
+if vramNeeded &gt; cardVram:
+  avg × 0.75, low × 0.50
+  limiter = VRAM
+avg = avg × frameGenMult
+  // FG lifts avg only
+low = avg × (cpuBound ? 0.62 : 0.72)
+  // 1% mínimo
+band = [avg × 0.85, avg × 1.15]</pre>
           <ul class="list-disc list-outside"><li>Las puntuaciones de GPU/CPU usan la misma escala de 0 a 100 que la calculadora de cuello de botella; RTX 4090 = 100, i9-14900K = 100 y Ryzen 7 7800X3D = 98.</li>
 <li>BASE_FPS a 1440p Alto para una GPU de puntuación 100 + CPU de puntuación 100 es 102 fps, anclado a los números medidos de RDR2 con 4090 y ajustado para el streaming más denso de Vice City en GTA 6.</li>
 <li>Los multiplicadores de ajuste (Bajo ×1,55, Medio ×1,25, Alto 1,00, Muy alto ×0,82, Ultra ×0,68) coinciden con las curvas de escalado de ajustes de Cyberpunk 2077 y RDR2.</li>

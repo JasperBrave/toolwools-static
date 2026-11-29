@@ -554,14 +554,22 @@ try {
         <summary><h2 id="methodology">Kare hızı modelinin içi</h2><svg class="icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="methodology-body">
           <p>GPU sınırlı FPS = (gpu.score / 100) × BASE_FPS[res] × PRESET_MULT[preset] × UPSCALER_MULT. CPU sınırı = (cpu.score / 100) × CPU_CAP_100[res]. Etkili FPS = min(GPU sınırlı, CPU sınırı), 16 GB'ın altında RAM cezası ile azaltılır, toplam ihtiyaç kartı aştığında VRAM takılma cezası ile daha da azaltılır. Kare oluşturma yalnızca ortalamayı çarpar. %1 en düşük = ort × 0,72 taban, CPU sınırlıyken sıkılaştırılır.</p>
-          <pre class="methodology-formula">gpuBound    = (gpuScore / 100) × BASE_FPS[res] × PRESET_MULT[preset] × upscalerMult
-cpuCap      = (cpuScore / 100) × CPU_CAP_100[res]
-avg         = min(gpuBound, cpuCap)
-avg         = ram < 16 ? avg × 0.82 : avg
-if vramNeeded > cardVram: avg × 0.75, low × 0.50, limiter = VRAM
-avg         = avg × frameGenMult             // FG lifts avg only
-low         = avg × (cpuBound ? 0.62 : 0.72)  // 1% low
-band        = [avg × 0.85, avg × 1.15]</pre>
+          <pre class="methodology-formula">gpuBound = (gpuScore / 100)
+  × BASE_FPS[res]
+  × PRESET_MULT[preset]
+  × upscalerMult
+cpuCap = (cpuScore / 100)
+  × CPU_CAP_100[res]
+avg = min(gpuBound, cpuCap)
+avg = ram < 16 ? avg × 0.82 : avg
+if vramNeeded > cardVram:
+  avg × 0.75, low × 0.50
+  limiter = VRAM
+avg = avg × frameGenMult
+  // FG lifts avg only
+low = avg × (cpuBound ? 0.62 : 0.72)
+  // 1% low
+band = [avg × 0.85, avg × 1.15]</pre>
           <ul class="methodology-list"><li>GPU/CPU puanları darboğaz hesaplayıcısıyla aynı 0-100 ölçeğini kullanır; RTX 4090 = 100, i9-14900K = 100, Ryzen 7 7800X3D = 98.</li>
 <li>100 puanlık GPU + 100 puanlık CPU için 1440p Yüksek'te BASE_FPS 102 fps'dir, ölçülen RDR2 4090 sayılarına dayanır ve GTA 6'nın daha yoğun Vice City akışı için ayarlanmıştır.</li>
 <li>Hazır ayar çarpanları (Düşük ×1,55, Orta ×1,25, Yüksek 1,00, Çok Yüksek ×0,82, Ultra ×0,68), Cyberpunk 2077 ve RDR2 hazır ayar ölçekleme eğrileriyle eşleşir.</li>

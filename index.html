@@ -489,6 +489,9 @@ function setMenu(open){
 menuBtn.addEventListener('click',function(){setMenu(menu.hidden);});
 menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){setMenu(false);}});
+/* Phase 4 (G-25): focus trap — while the menu is open, Tab / Shift+Tab
+   cycle within the menu instead of walking into background content. */
+document.addEventListener('keydown',function(e){if(e.key!=='Tab'||menu.hidden)return;var f=[];menu.querySelectorAll('a, input, button').forEach(function(el){if(el.offsetParent!==null&&!el.disabled)f.push(el);});if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
 /* ---- Language menu: close on Escape or outside click ---- */
 document.querySelectorAll('.lang-menu').forEach(function(m){
   var summary=m.querySelector('summary');

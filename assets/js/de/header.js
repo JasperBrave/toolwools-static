@@ -23,6 +23,20 @@
         if (first) first.focus();
       }
     });
+    // Phase 4 (G-25): focus trap — while the menu is open, Tab /
+    // Shift+Tab cycle within the menu instead of walking into the
+    // background content. (Escape + focus-return already worked.)
+    nav.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || nav.hidden) return;
+      var focusables = [];
+      nav.querySelectorAll("a, input, button").forEach(function (el) {
+        if (el.offsetParent !== null && !el.disabled) focusables.push(el);
+      });
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !nav.hidden) {
         nav.hidden = true;

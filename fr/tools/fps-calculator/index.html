@@ -561,14 +561,22 @@ try {
         <summary><h2 id="methodology">Dans le modèle de fréquence d'images</h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="methodology-body">
           <p>FPS limités par le GPU = (gpu.score / 100) × BASE_FPS[rés.] × PRESET_MULT[préréglage] × UPSCALER_MULT. Plafond CPU = (cpu.score / 100) × CPU_CAP_100[rés.]. FPS effectifs = min(limité GPU, plafond CPU), réduits par une pénalité RAM sous 16 Go, encore réduits par une pénalité de saccades VRAM quand le total nécessaire dépasse la carte. La génération d'images multiplie seulement la moyenne. 1 % bas = moy. × 0,72 de base, resserré en cas de limite CPU.</p>
-          <pre class="methodology-formula">gpuBound    = (gpuScore / 100) × BASE_FPS[res] × PRESET_MULT[preset] × upscalerMult
-cpuCap      = (cpuScore / 100) × CPU_CAP_100[res]
-avg         = min(gpuBound, cpuCap)
-avg         = ram &lt; 16 ? avg × 0.82 : avg
-if vramNeeded &gt; cardVram: avg × 0.75, low × 0.50, limiter = VRAM
-avg         = avg × frameGenMult             // FG lifts avg only
-low         = avg × (cpuBound ? 0.62 : 0.72)  // 1% low
-band        = [avg × 0.85, avg × 1.15]</pre>
+          <pre class="methodology-formula">gpuBound = (gpuScore / 100)
+  × BASE_FPS[res]
+  × PRESET_MULT[preset]
+  × upscalerMult
+cpuCap = (cpuScore / 100)
+  × CPU_CAP_100[res]
+avg = min(gpuBound, cpuCap)
+avg = ram &lt; 16 ? avg × 0.82 : avg
+if vramNeeded &gt; cardVram:
+  avg × 0.75, low × 0.50
+  limiter = VRAM
+avg = avg × frameGenMult
+  // FG lifts avg only
+low = avg × (cpuBound ? 0.62 : 0.72)
+  // 1% low
+band = [avg × 0.85, avg × 1.15]</pre>
           <ul class="list-disc list-outside"><li>Les scores GPU/CPU utilisent la même échelle de 0 à 100 que le calculateur de goulot ; RTX 4090 = 100, i9-14900K = 100, Ryzen 7 7800X3D = 98.</li>
 <li>BASE_FPS en 1440p Élevé pour un GPU à 100 + un CPU à 100 est de 102 FPS, ancré aux chiffres mesurés de la 4090 sur RDR2 et ajusté pour le streaming plus dense de Vice City dans GTA 6.</li>
 <li>Multiplicateurs de préréglage (Faible ×1,55, Moyen ×1,25, Élevé 1,00, Très élevé ×0,82, Ultra ×0,68) conformes aux courbes de mise à l'échelle des préréglages de Cyberpunk 2077 et RDR2.</li>

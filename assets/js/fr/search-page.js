@@ -138,14 +138,51 @@
     }
   }
   input.addEventListener("input", function () { render(input.value); });
+  // Phase 4 (G-26): arrow-key roving across the dropdown options and
+  // the rendered result cards. Before, ArrowDown always landed on the
+  // first dropdown option and a second ArrowDown did nothing.
+  function resultCards() { return Array.prototype.slice.call(resultsEl.querySelectorAll("a.result-card")); }
+  function listboxLinks() { return listbox ? Array.prototype.slice.call(listbox.querySelectorAll("a")) : []; }
   input.addEventListener("keydown", function (e) {
-    if (!listbox || listbox.hidden) return;
-    var links = listbox.querySelectorAll("a");
-    if (e.key === "Escape") { listbox.hidden = true; input.setAttribute("aria-expanded", "false"); input.blur(); }
-    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && links.length) {
+    if (e.key === "Escape" && listbox && !listbox.hidden) { listbox.hidden = true; input.setAttribute("aria-expanded", "false"); input.blur(); return; }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    var links = listboxLinks();
+    if (listbox && !listbox.hidden && links.length) {
       e.preventDefault();
-      links[0].focus();
+      (e.key === "ArrowDown" ? links[0] : links[links.length - 1]).focus();
+      return;
     }
+    var cards = resultCards();
+    if (cards.length) {
+      e.preventDefault();
+      (e.key === "ArrowDown" ? cards[0] : cards[cards.length - 1]).focus();
+    }
+  });
+  if (listbox) listbox.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    var links = listboxLinks();
+    var i = links.indexOf(document.activeElement);
+    if (i === -1) return;
+    e.preventDefault();
+    if (e.key === "ArrowDown") {
+      if (i < links.length - 1) links[i + 1].focus();
+      else { var cards = resultCards(); if (cards.length) cards[0].focus(); }
+    } else {
+      if (i > 0) links[i - 1].focus();
+      else input.focus();
+    }
+  });
+  resultsEl.addEventListener("keydown", function (e) {
+    var cards = resultCards();
+    var i = cards.indexOf(document.activeElement);
+    if (i === -1) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (e.key === "ArrowDown") { if (i < cards.length - 1) cards[i + 1].focus(); }
+      else { if (i > 0) cards[i - 1].focus(); else input.focus(); }
+    } else if (e.key === "Home") { e.preventDefault(); cards[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); cards[cards.length - 1].focus(); }
+    else if (e.key === "Escape") { input.focus(); }
   });
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();

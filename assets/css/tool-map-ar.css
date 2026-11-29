@@ -2620,3 +2620,21 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 html:not(.dark) .conf-pill[data-conf="confirmed"] { color: var(--color-text); border-color: color-mix(in oklab, var(--color-text) 55%, transparent); background: transparent; }
 html:not(.dark) .conf-pill[data-conf="implied"] { color: var(--color-accent-text); border-color: color-mix(in oklab, var(--color-accent-text) 55%, transparent); background: transparent; }
 html:not(.dark) .conf-pill[data-conf="community"] { color: var(--color-text-secondary); border-color: var(--color-border-strong); background: transparent; }
+
+/* Phase 4 (G-06): <fieldset> defaults min-inline-size to min-content,
+   which made the row wider than its card at 375 (right edge 395px vs a
+   359px card edge). min-width:0 keeps the row inside the card. The row
+   itself still scrolls horizontally below 768px BY DESIGN (map-real.css:
+   "Search + chips scroll horizontally on phones") — no wrap fix; see
+   phase4-report §G-06. Canvas verified in-viewport (right 358px). */
+.map-chip-row { min-width: 0; }
+
+/* Phase 4 (G-24): map search clear (×) button + live count line. The ×
+   sits inside the search box (logical properties, RTL-safe); the native
+   type=search cancel button is hidden because the custom × replaces it. */
+.map-search-row { position: relative; }
+.map-search { padding-inline-end: 2.5rem; }
+.map-search::-webkit-search-cancel-button { display: none; }
+.map-search-clear { position: absolute; inset-inline-end: 0.5rem; top: 50%; transform: translateY(-50%); width: 1.75rem; height: 1.75rem; padding: 0; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-secondary); font-size: 1rem; line-height: 1; cursor: pointer; }
+.map-search-clear:hover { color: var(--color-text); border-color: var(--color-text-secondary); }
+.map-search-count { margin: 0.5rem 0 0; font-size: 0.8125rem; color: var(--color-text-secondary); }
