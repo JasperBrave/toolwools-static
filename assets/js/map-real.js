@@ -80,8 +80,11 @@
         .then(function (json) {
           return json && json.places ? json.places : [];
         })
-        .catch(function () {
-          return [];
+        .catch(function (err) {
+          if (typeof console !== "undefined" && console.warn) {
+            console.warn("[TWMapReal] POI fetch failed:", err && err.message ? err.message : err);
+          }
+          return null;
         });
     }
     return poiPromise;
@@ -576,7 +579,7 @@
         poiById[p.id] = p;
       });
       rebuildPoiMarkers();
-      if (opts.onPoisLoaded) opts.onPoisLoaded(pois.length);
+      if (opts.onPoisLoaded) opts.onPoisLoaded(pois.length, list !== null);
     });
 
     if (opts.fitItems) fitToItems(opts.fitItems);

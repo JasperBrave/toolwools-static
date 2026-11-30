@@ -161,6 +161,8 @@ const activeLayers = new Set(LAYERS.map((l) => l.id));
 const searchText = { regions: "", districts: "" };
 // F2 (Q5e): full translated count sentence, "{v} von {t} Orten werden angezeigt"
 const COUNT_TEMPLATE = "{v} von {t} Orten werden angezeigt";
+// Phase 1 (1.4): POI-fetch failure notice — regions/districts keep working.
+const POI_FAILED_TEXT = "Places could not be loaded — regions and districts still work.";
 
 function shareUrl() {
   const q = new URLSearchParams();
@@ -744,6 +746,24 @@ function renderPoiResults(view, q) {
     });
   });
 }
+// Phase 1 (1.4): POI fetch failed — say so inline and disable the POI chips
+// (they would promise places that are not there). Regions/districts keep working.
+function showPoiFailed(view) {
+  const panel = panelFor(view);
+  if (!panel || panel.querySelector("[data-poi-failed]")) return;
+  const anchor = panel.querySelector("[data-map-count]");
+  const note = document.createElement("p");
+  note.className = "map-poi-failed";
+  note.setAttribute("data-poi-failed", "");
+  note.setAttribute("role", "status");
+  note.textContent = POI_FAILED_TEXT;
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(note, anchor.nextSibling);
+  else panel.appendChild(note);
+  panel.querySelectorAll(".map-chip[data-poi-cat], .map-chip[data-poi-unconfirmed]").forEach((chip) => {
+    chip.disabled = true;
+    chip.setAttribute("aria-disabled", "true");
+  });
+}
 function showMapFallback() {
   if (typeof window.__twShowMapFallback === "function") {
     window.__twShowMapFallback();
@@ -775,6 +795,9 @@ function initRealMap(view) {
     fitItems: items,
     onRegionSelect: (id) => selectItem(view, id, { announce: true, fromMap: true }),
     onPoiSelect: (poi) => selectPoi(view, poi, { announce: true, fromMap: true }),
+    onPoisLoaded: (count, ok) => {
+      if (!ok) showPoiFailed(view);
+    },
     onReady: (ok) => {
       const hint = wrap && wrap.parentElement
         ? wrap.parentElement.querySelector(".map-pz-hint")
