@@ -132,7 +132,7 @@ var DATA = {
       "maker": "Annis",
       "name": "'90 Annis Elegy",
       "notes": [
-        "Asphalt handling disputed: tracker.gg lists 4.8; PlayDay.One lists 4.9, shipped as 4.9."
+        "Fahrverhalten auf Asphalt umstritten: tracker.gg gibt 4,8 an; PlayDay.One gibt 4,9 an, als 4,9 geführt."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -296,7 +296,7 @@ var DATA = {
       "maker": "Maibatsu",
       "name": "Maibatsu Penumbra",
       "notes": [
-        "Speed disputed: tracker.gg lists 5.3; PlayDay.One lists 5.2, shipped as 5.2."
+        "Tempo umstritten: tracker.gg gibt 5,3 an; PlayDay.One gibt 5,2 an, als 5,2 geführt."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -336,7 +336,7 @@ var DATA = {
       "maker": "Imponte",
       "name": "'82 Imponte Ruiner",
       "notes": [
-        "Name disputed: PlayDay.One prints '82 Imponte Runner'; tracker.gg prints '82 Ruiner', shipped as Ruiner with the alternate in aliases."
+        "Name umstritten: PlayDay.One schreibt „'82 Imponte Runner“; tracker.gg schreibt „'82 Ruiner“, als Ruiner geführt, mit der Alternative in den Aliassen."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -374,7 +374,7 @@ var DATA = {
       "maker": "Declasse",
       "name": "'72 Declasse Tulip",
       "notes": [
-        "Speed and asphalt handling disputed: tracker.gg lists 5.0 / 3.3; PlayDay.One lists 5.1 / 3.4, shipped as PlayDay.One's figures."
+        "Tempo und Fahrverhalten auf Asphalt umstritten: tracker.gg gibt 5,0 / 3,3 an; PlayDay.One gibt 5,1 / 3,4 an, als die Werte von PlayDay.One geführt."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -412,7 +412,7 @@ var DATA = {
       "maker": "Dundreary",
       "name": "'65 Dundreary Chino",
       "notes": [
-        "Sell value $5,335 from OP.GG only (single source, flagged). No register cost published."
+        "Verkaufswert $5,335 nur von OP.GG (einzige Quelle, markiert). Keine Registrierungskosten veröffentlicht."
       ],
       "registerCost": null,
       "sellValue": 5335,
@@ -494,7 +494,7 @@ var DATA = {
       "maker": "Vapid",
       "name": "'70 Vapid Ganado",
       "notes": [
-        "Also published as 'Vapid Ganado' and 'Vapid '70 Ganado'; early promo name 'Creado' is not used."
+        "Auch als „Vapid Ganado“ und „Vapid '70 Ganado“ veröffentlicht; der frühe Promo-Name „Creado“ wird nicht verwendet."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -580,7 +580,7 @@ var DATA = {
       "maker": "Imponte",
       "name": "'77 Imponte Phoenix",
       "notes": [
-        "Asphalt handling disputed: tracker.gg lists 3.3; PlayDay.One lists 3.4, shipped as 3.4."
+        "Fahrverhalten auf Asphalt umstritten: tracker.gg gibt 3,3 an; PlayDay.One gibt 3,4 an, als 3,4 geführt."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -654,8 +654,8 @@ var DATA = {
       "maker": "Declasse",
       "name": "'78 Declasse Tulip M-100",
       "notes": [
-        "Sell value $2,420 from OP.GG only (single source, flagged). No register cost published.",
-        "PlayDay.One prints the name as 'Tuliop M-100' (typo); shipped as Tulip M-100."
+        "Verkaufswert $2,420 nur von OP.GG (einzige Quelle, markiert). Keine Registrierungskosten veröffentlicht.",
+        "PlayDay.One schreibt den Namen als „Tuliop M-100“ (Tippfehler); als Tulip M-100 geführt."
       ],
       "registerCost": null,
       "sellValue": 2420,
@@ -699,7 +699,7 @@ var DATA = {
       "maker": "Invetero",
       "name": "Invetero Coquette '64",
       "notes": [
-        "Stats from tracker.gg only; prices agree across Sportskeeda, Gurugamer and Overgear."
+        "Werte nur von tracker.gg; die Preise stimmen bei Sportskeeda, Gurugamer und Overgear überein."
       ],
       "registerCost": 29150,
       "sellValue": 12320,
@@ -749,7 +749,7 @@ var DATA = {
       "maker": "Bravado",
       "name": "Bravado Gauntlet Custom '69",
       "notes": [
-        "No published stats found in the sources checked; prices agree across Sportskeeda, Gurugamer and Overgear."
+        "Keine veröffentlichten Werte in den geprüften Quellen gefunden; die Preise stimmen bei Sportskeeda, Gurugamer und Overgear überein."
       ],
       "registerCost": 23750,
       "sellValue": 7095,
@@ -793,7 +793,7 @@ var DATA = {
       "maker": "Albany",
       "name": "Albany DeVanity '59",
       "notes": [
-        "tracker.gg lists this car under Sedans; IGN lists it as Muscle, shipped as Muscle Cars per IGN."
+        "tracker.gg führt dieses Auto unter Sedans; IGN führt es als Muscle, als Muscle Cars geführt, laut IGN."
       ],
       "registerCost": 21750,
       "sellValue": 6490,
@@ -903,7 +903,7 @@ var DATA = {
       "maker": "Sirius",
       "name": "Sirius Transgressor '67",
       "notes": [
-        "No published stats found in the sources checked; prices agree across Sportskeeda, Gurugamer and Overgear."
+        "Keine veröffentlichten Werte in den geprüften Quellen gefunden; die Preise stimmen bei Sportskeeda, Gurugamer und Overgear überein."
       ],
       "registerCost": 21500,
       "sellValue": 6060,
@@ -947,7 +947,7 @@ var DATA = {
       "maker": "BF",
       "name": "'77 BF Bandito",
       "notes": [
-        "Plan-table correction: the plan left acceleration blank; PlayDay.One and tracker.gg agree on 6.0, asphalt 3.5, strength 3.5."
+        "Korrektur der Plantabelle: Der Plan ließ die Beschleunigung leer; PlayDay.One und tracker.gg stimmen bei 6,0, Asphalt 3,5, Stärke 3,5 überein."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -985,7 +985,7 @@ var DATA = {
       "maker": "Vapid",
       "name": "'67 Vapid Dominator Buggy",
       "notes": [
-        "A published location exists (Paradise Garage, Ch. 2) but was not re-verified on the build date; location left null."
+        "Es gibt einen veröffentlichten Ort (Paradise Garage, Ch. 2), der aber am Build-Datum nicht erneut verifiziert wurde; der Ort bleibt null."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -1095,7 +1095,7 @@ var DATA = {
       "maker": "Mer-Can",
       "name": "Mer-Can Outlaw",
       "notes": [
-        "Highest off-road handling rating in this dataset (8.4)."
+        "Die höchste Wertung für Fahrverhalten im Gelände in diesem Datensatz (8,4)."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -1133,7 +1133,7 @@ var DATA = {
       "maker": "HVY",
       "name": "HVY Wastelander",
       "notes": [
-        "GTA 5 top-speed figures sometimes attached to this vehicle are not GTA 6 data and are not shipped."
+        "Die GTA-5-Höchstgeschwindigkeitswerte, die diesem Fahrzeug manchmal zugeschrieben werden, sind keine GTA-6-Daten und werden nicht geführt."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -1171,7 +1171,7 @@ var DATA = {
       "maker": "Bravado",
       "name": "Bravado Bison",
       "notes": [
-        "Prices from HowToVideoGame's own WAiNK scans only (single source)."
+        "Preise nur aus HowToVideoGames eigenen WAiNK-Scans (einzige Quelle)."
       ],
       "registerCost": 9000,
       "sellValue": 1450,
@@ -1215,7 +1215,7 @@ var DATA = {
       "maker": "Bravado",
       "name": "'95 Bravado Bison 900",
       "notes": [
-        "tracker.gg lists this model as 'Bison 9000'. OP.GG lists a speed of 4.3 for 'Bison 900' (single source, not shipped)."
+        "tracker.gg führt dieses Modell als „Bison 9000“. OP.GG gibt einen Tempo-Wert von 4,3 für den „Bison 900“ an (einzige Quelle, nicht geführt)."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -1361,7 +1361,7 @@ var DATA = {
       "maker": "Vapid",
       "name": "Vapid Reclaimer",
       "notes": [
-        "Stats disputed on all four figures: tracker.gg lists 4.3 / 5.5 / 3.5 / 5.0; PlayDay.One lists 4.0 / 5.3 / 3.2 / 6.7, no agreement, shipped as PlayDay.One's figures, flagged."
+        "Werte umstritten bei allen vier Werten: tracker.gg gibt 4,3 / 5,5 / 3,5 / 5,0 an; PlayDay.One gibt 4,0 / 5,3 / 3,2 / 6,7 an, keine Einigung, als die Werte von PlayDay.One geführt, markiert."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -1399,7 +1399,7 @@ var DATA = {
       "maker": "Vapid",
       "name": "Vapid Riata",
       "notes": [
-        "Stats from PlayDay.One only; tracker.gg lists a different model, the '70 Riata, not this one."
+        "Werte nur von PlayDay.One; tracker.gg führt ein anderes Modell, den '70 Riata, nicht dieses."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -1467,7 +1467,7 @@ var DATA = {
       "maker": "Declasse",
       "name": "'81 Declasse Walton",
       "notes": [
-        "Prices from HowToVideoGame's own WAiNK scans only (single source)."
+        "Preise nur aus HowToVideoGames eigenen WAiNK-Scans (einzige Quelle)."
       ],
       "registerCost": 3400,
       "sellValue": 550,
@@ -1547,7 +1547,7 @@ var DATA = {
       "maker": "Bravado",
       "name": "'07 Bravado Buffalo",
       "notes": [
-        "IGN's table leaves the tracker blank for this row; tracker left null."
+        "Die Tabelle von IGN lässt den Tracker in dieser Zeile leer; der Tracker bleibt null."
       ],
       "registerCost": 8000,
       "sellValue": 2365,
@@ -1597,7 +1597,7 @@ var DATA = {
       "maker": "Bravado",
       "name": "'19 Bravado Buffalo",
       "notes": [
-        "Stats and prices from IGN's table only."
+        "Werte und Preise nur aus der Tabelle von IGN."
       ],
       "registerCost": 11250,
       "sellValue": 3555,
@@ -1635,7 +1635,7 @@ var DATA = {
       "maker": "Albany",
       "name": "'85 Albany Emperor",
       "notes": [
-        "Prices from HowToVideoGame's own WAiNK scans only (single source)."
+        "Preise nur aus HowToVideoGames eigenen WAiNK-Scans (einzige Quelle)."
       ],
       "registerCost": 5650,
       "sellValue": 450,
@@ -1715,7 +1715,7 @@ var DATA = {
       "maker": "BF",
       "name": "BF Greta",
       "notes": [
-        "Prices from HowToVideoGame's own WAiNK scans only (single source)."
+        "Preise nur aus HowToVideoGames eigenen WAiNK-Scans (einzige Quelle)."
       ],
       "registerCost": 2900,
       "sellValue": 450,
@@ -1759,7 +1759,7 @@ var DATA = {
       "maker": "Declasse",
       "name": "'95 Declasse Impaler SZ",
       "notes": [
-        "Speed disputed: tracker.gg lists 4.5; PlayDay.One lists 3.5, shipped as 3.5."
+        "Tempo umstritten: tracker.gg gibt 4,5 an; PlayDay.One gibt 3,5 an, als 3,5 geführt."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -1797,8 +1797,8 @@ var DATA = {
       "maker": "Ocelot",
       "name": "Ocelot Jugular",
       "notes": [
-        "Speed and off-road handling disputed: tracker.gg lists 6.6 / 3.9; PlayDay.One lists 6.5 / 4.5, shipped as PlayDay.One's figures.",
-        "tracker.gg classes this car as Sports; shipped as Sedans per PlayDay.One."
+        "Tempo und Fahrverhalten im Gelände umstritten: tracker.gg gibt 6,6 / 3,9 an; PlayDay.One gibt 6,5 / 4,5 an, als die Werte von PlayDay.One geführt.",
+        "tracker.gg ordnet dieses Auto als Sports ein; als Sedans geführt, laut PlayDay.One."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -1836,7 +1836,7 @@ var DATA = {
       "maker": "Schyster",
       "name": "Schyster PMP 700",
       "notes": [
-        "Sell value $3,200 from OP.GG only (single source, flagged). No register cost published."
+        "Verkaufswert $3,200 nur von OP.GG (einzige Quelle, markiert). Keine Registrierungskosten veröffentlicht."
       ],
       "registerCost": null,
       "sellValue": 3200,
@@ -2159,7 +2159,7 @@ var DATA = {
       "maker": "Pfister",
       "name": "Pfister '88 Comet",
       "notes": [
-        "Strength disputed: IGN lists 3.9; PlayDay.One and tracker.gg list 3.7, shipped as 3.7."
+        "Stärke umstritten: IGN gibt 3,9 an; PlayDay.One und tracker.gg geben 3,7 an, als 3,7 geführt."
       ],
       "registerCost": 34250,
       "sellValue": 17050,
@@ -2323,7 +2323,7 @@ var DATA = {
       "maker": "Declasse",
       "name": "'64 Declasse Mamba GT",
       "notes": [
-        "tracker.gg lists this car under Sports Classics; shipped as Sports Cars per PlayDay.One."
+        "tracker.gg führt dieses Auto unter Sports Classics; als Sports Cars geführt, laut PlayDay.One."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -2361,7 +2361,7 @@ var DATA = {
       "maker": "Pfister",
       "name": "Pfister Neon",
       "notes": [
-        "Acceleration disputed: tracker.gg lists 7.5; IGN and PlayDay.One list 7.4, shipped as 7.4."
+        "Beschleunigung umstritten: tracker.gg gibt 7,5 an; IGN und PlayDay.One geben 7,4 an, als 7,4 geführt."
       ],
       "registerCost": 24250,
       "sellValue": 7260,
@@ -2417,7 +2417,7 @@ var DATA = {
       "maker": "Benefactor",
       "name": "Benefactor Schafter V12",
       "notes": [
-        "Sell value disputed: IGN lists $3,190; HowToVideoGame's scan showed $1,700, sell values vary with condition; shipped as IGN's figure."
+        "Verkaufswert umstritten: IGN gibt $3,190 an; der Scan von HowToVideoGame zeigte $1,700; die Verkaufswerte variieren je nach Zustand; als der Wert von IGN geführt."
       ],
       "registerCost": 10650,
       "sellValue": 3190,
@@ -2467,7 +2467,7 @@ var DATA = {
       "maker": "Ubermacht",
       "name": "'85 Ubermacht Sentinel",
       "notes": [
-        "Strength disputed: PlayDay.One lists 3.7; IGN and tracker.gg list 3.0, shipped as 3.0."
+        "Stärke umstritten: PlayDay.One gibt 3,7 an; IGN und tracker.gg geben 3,0 an, als 3,0 geführt."
       ],
       "registerCost": 6000,
       "sellValue": 1760,
@@ -2517,7 +2517,7 @@ var DATA = {
       "maker": "Emperor",
       "name": "Emperor Sultan",
       "notes": [
-        "The $1,600 figure sometimes attached to this car is Moses's reward for delivery jobs, not a register price, it is not listed as one here."
+        "Der Betrag von $1,600, der diesem Auto manchmal zugeordnet wird, ist Moses' Belohnung für Lieferaufträge, kein Registrierungspreis; er wird hier nicht als solcher geführt."
       ],
       "registerCost": 5400,
       "sellValue": 1595,
@@ -2611,10 +2611,10 @@ var DATA = {
       "maker": "Grotti",
       "name": "Grotti '95 Cheetah",
       "notes": [
-        "tracker.gg lists this car under Sports Classics; shipped as Supercars per the price tables.",
-        "Some outlets misname this car with a '64 year; the agreeing tables list '95.",
-        "A published location exists (Pegassi Residences underground garage after Ch. 5) but was not re-verified on the build date; location left null.",
-        "Plan-table correction: the plan left acceleration blank; PlayDay.One and tracker.gg agree on 5.9, off-road 4.4."
+        "tracker.gg führt dieses Auto unter Sports Classics; als Supercars geführt, laut den Preistabellen.",
+        "Manche Quellen geben für dieses Auto fälschlich das Baujahr '64 an; die übereinstimmenden Tabellen nennen '95.",
+        "Es gibt einen veröffentlichten Ort (Pegassi Residences underground garage after Ch. 5), der aber am Build-Datum nicht erneut verifiziert wurde; der Ort bleibt null.",
+        "Korrektur der Plantabelle: Der Plan ließ die Beschleunigung leer; PlayDay.One und tracker.gg stimmen bei 5,9, Gelände 4,4 überein."
       ],
       "registerCost": 32750,
       "sellValue": 16775,
@@ -2731,7 +2731,7 @@ var DATA = {
       "maker": "Piccia",
       "name": "Piccia Furia",
       "notes": [
-        "Also published as 'Grotti Furia'; shipped as Piccia Furia with the alternate in aliases."
+        "Auch als „Grotti Furia“ veröffentlicht; als Piccia Furia geführt, mit der Alternative in den Aliassen."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -2783,9 +2783,9 @@ var DATA = {
       "maker": "Pegassi",
       "name": "Pegassi '96 Infernus",
       "notes": [
-        "Asphalt and off-road handling disputed: tracker.gg lists 6.6 / 3.6; PlayDay.One and Leonipedia list 6.5 / 4.3, shipped as PlayDay.One's figures.",
-        "A modded figure of 8.6 speed circulates (MeowDB via GuideDistrict FR); it is an upgraded read, not stock, and is not shipped.",
-        "Plan-table correction: the plan's stats table labels this car 'Sports Classics' while its price table calls it a Supercar; shipped as Supercars per the 20-class list (no Sports Classics class exists in it)."
+        "Fahrverhalten auf Asphalt und im Gelände umstritten: tracker.gg gibt 6,6 / 3,6 an; PlayDay.One und Leonipedia geben 6,5 / 4,3 an, als die Werte von PlayDay.One geführt.",
+        "Es kursiert ein modifizierter Tempo-Wert von 8,6 (MeowDB via GuideDistrict FR); es ist ein verbesserter Messwert, keine Serienversion, und er wird nicht geführt.",
+        "Korrektur der Plantabelle: Die Wertetabelle des Plans bezeichnet dieses Auto als „Sports Classics“, während seine Preistabelle es einen Supercar nennt; als Supercars geführt, laut der 20-Klassen-Liste (in ihr gibt es keine Klasse Sports Classics)."
       ],
       "registerCost": 34750,
       "sellValue": 17160,
@@ -2859,7 +2859,7 @@ var DATA = {
       "maker": "Grotti",
       "name": "Grotti Itali RSX",
       "notes": [
-        "Class disputed: ProGameGuides lists it as Sports; Leonipedia lists it under Supercars, shipped as Supercars per Leonipedia and PlayDay.One."
+        "Klasse umstritten: ProGameGuides führt ihn als Sports; Leonipedia führt ihn unter Supercars, als Supercars geführt, laut Leonipedia und PlayDay.One."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -2957,7 +2957,7 @@ var DATA = {
       "maker": "Pegassi",
       "name": "Pegassi Vitello",
       "notes": [
-        "A published location exists (villa garage on Flamingo Parkway, Waning Sands) but was not re-verified on the build date; location left null."
+        "Es gibt einen veröffentlichten Ort (villa garage on Flamingo Parkway, Waning Sands), der aber am Build-Datum nicht erneut verifiziert wurde; der Ort bleibt null."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3007,7 +3007,7 @@ var DATA = {
       "maker": "Granforma",
       "name": "Granforma Zorrusso",
       "notes": [
-        "PlayDay.One prints the maker as 'Grandforma' (typo); shipped as Granforma."
+        "PlayDay.One schreibt den Hersteller als „Grandforma“ (Tippfehler); als Granforma geführt."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3151,7 +3151,7 @@ var DATA = {
       "maker": "Gallivanter",
       "name": "Gallivanter Baller",
       "notes": [
-        "Stats from PlayDay.One only; tracker.gg lists the Baller ST-D, not this base model."
+        "Werte nur von PlayDay.One; tracker.gg führt den Baller ST-D, nicht dieses Basismodell."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3183,7 +3183,7 @@ var DATA = {
       "maker": "Canis",
       "name": "'82 Canis Crawler",
       "notes": [
-        "tracker.gg lists this vehicle under Off-Road; shipped as SUVs per PlayDay.One."
+        "tracker.gg führt dieses Fahrzeug unter Off-Road; als SUVs geführt, laut PlayDay.One."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3221,7 +3221,7 @@ var DATA = {
       "maker": "Declasse",
       "name": "Declasse Granger",
       "notes": [
-        "Prices from HowToVideoGame's own WAiNK scans only (single source)."
+        "Preise nur aus HowToVideoGames eigenen WAiNK-Scans (einzige Quelle)."
       ],
       "registerCost": 6400,
       "sellValue": 1050,
@@ -3373,7 +3373,7 @@ var DATA = {
       "maker": "Dundreary",
       "name": "Dundreary Landstalker XL",
       "notes": [
-        "Off-road handling is blank in PlayDay.One's table; tracker.gg lists 5.0, shipped as 5.0, single-source for that figure."
+        "Das Fahrverhalten im Gelände ist in der Tabelle von PlayDay.One leer; tracker.gg gibt 5,0 an, als 5,0 geführt, aus einer einzigen Quelle für diesen Wert."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3411,7 +3411,7 @@ var DATA = {
       "maker": "Canis",
       "name": "Canis Mesa",
       "notes": [
-        "Prices from HowToVideoGame's own WAiNK scans only (single source)."
+        "Preise nur aus HowToVideoGames eigenen WAiNK-Scans (einzige Quelle)."
       ],
       "registerCost": 8000,
       "sellValue": 1300,
@@ -3455,8 +3455,8 @@ var DATA = {
       "maker": "Vapid",
       "name": "Vapid Montagne",
       "notes": [
-        "Acceleration disputed: tracker.gg lists 4.5; PlayDay.One lists 4.6, shipped as 4.6.",
-        "Prices from HowToVideoGame's own WAiNK scans only (single source)."
+        "Beschleunigung umstritten: tracker.gg gibt 4,5 an; PlayDay.One gibt 4,6 an, als 4,6 geführt.",
+        "Preise nur aus HowToVideoGames eigenen WAiNK-Scans (einzige Quelle)."
       ],
       "registerCost": 2650,
       "sellValue": 450,
@@ -3500,7 +3500,7 @@ var DATA = {
       "maker": "Pegassi",
       "name": "Pegassi Toros",
       "notes": [
-        "Asphalt and off-road handling disputed: tracker.gg lists 4.7 / 4.5; PlayDay.One lists 4.6 / 5.1, shipped as PlayDay.One's figures."
+        "Fahrverhalten auf Asphalt und im Gelände umstritten: tracker.gg gibt 4,7 / 4,5 an; PlayDay.One gibt 4,6 / 5,1 an, als die Werte von PlayDay.One geführt."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3538,7 +3538,7 @@ var DATA = {
       "maker": "Brute",
       "name": "Brute Boxville",
       "notes": [
-        "Off-road handling disputed: tracker.gg lists 3.5; PlayDay.One lists 3.4, shipped as 3.4."
+        "Fahrverhalten im Gelände umstritten: tracker.gg gibt 3,5 an; PlayDay.One gibt 3,4 an, als 3,4 geführt."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3792,7 +3792,7 @@ var DATA = {
       "maker": "LCC",
       "name": "LCC Avarus",
       "notes": [
-        "Acceleration disputed: tracker.gg lists 4.6; PlayDay.One lists 4.7, shipped as 4.7."
+        "Beschleunigung umstritten: tracker.gg gibt 4,6 an; PlayDay.One gibt 4,7 an, als 4,7 geführt."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3980,7 +3980,7 @@ var DATA = {
       "maker": "Nagasaki",
       "name": "Nagasaki SFB 1000",
       "notes": [
-        "Highest Speed rating of any bike in this dataset (7.1)."
+        "Die höchste Tempo-Wertung aller Motorräder in diesem Datensatz (7,1)."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4030,7 +4030,7 @@ var DATA = {
       "maker": "Western",
       "name": "'72 Western Cliffhanger",
       "notes": [
-        "Stats from tracker.gg only; PlayDay.One's bike page does not list this model."
+        "Werte nur von tracker.gg; die Motorrad-Seite von PlayDay.One führt dieses Modell nicht."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4062,7 +4062,7 @@ var DATA = {
       "maker": "Nagasaki",
       "name": "Nagasaki Street Blazer",
       "notes": [
-        "Quad bike (ATV), classed under Bikes."
+        "Quad (ATV), unter Bikes eingeordnet."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4136,7 +4136,7 @@ var DATA = {
       "maker": "Declasse",
       "name": "Declasse D7700",
       "notes": [
-        "PlayDay.One prints the maker as 'Decalsse' (typo); shipped as Declasse."
+        "PlayDay.One schreibt den Hersteller als „Decalsse“ (Tippfehler); als Declasse geführt."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4318,7 +4318,7 @@ var DATA = {
       "maker": "Interstate",
       "name": "'80 Interstate Yankee",
       "notes": [
-        "Stats from tracker.gg only; PlayDay.One lists this vehicle with no stats."
+        "Werte nur von tracker.gg; PlayDay.One führt dieses Fahrzeug ohne Werte."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4352,7 +4352,7 @@ var DATA = {
       "maker": "Maibatsu",
       "name": "Maibatsu Caddy",
       "notes": [
-        "Stats from tracker.gg only; PlayDay.One lists this vehicle with no stats."
+        "Werte nur von tracker.gg; PlayDay.One führt dieses Fahrzeug ohne Werte."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4384,7 +4384,7 @@ var DATA = {
       "maker": "HVY",
       "name": "HVY Airtug",
       "notes": [
-        "Stats from tracker.gg only; PlayDay.One lists this vehicle with no stats. Strength 7.5, airport tug, not a road car."
+        "Werte nur von tracker.gg; PlayDay.One führt dieses Fahrzeug ohne Werte. Stärke 7,5, Flughafenschlepper, kein Straßenfahrzeug."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4452,7 +4452,7 @@ var DATA = {
       "maker": "Hauners",
       "name": "Hauners Brigade",
       "notes": [
-        "Strength disputed: tracker.gg lists 3.0; PlayDay.One lists 3.4, shipped as 3.4."
+        "Stärke umstritten: tracker.gg gibt 3,0 an; PlayDay.One gibt 3,4 an, als 3,4 geführt."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4490,7 +4490,7 @@ var DATA = {
       "maker": "Brute",
       "name": "Brute Police Riot",
       "notes": [
-        "Stats from PlayDay.One only. Strength 4.4, armored police transport."
+        "Werte nur von PlayDay.One. Stärke 4,4, gepanzerter Polizeitransporter."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4522,7 +4522,7 @@ var DATA = {
       "maker": "Mammoth",
       "name": "Mammoth Patriot '92",
       "notes": [
-        "No register cost published, Sportskeeda and Gurugamer list it as 'Not listed'. Stats from tracker.gg only."
+        "Keine Registrierungskosten veröffentlicht; Sportskeeda und Gurugamer führen es als „Not listed“. Werte nur von tracker.gg."
       ],
       "registerCost": null,
       "sellValue": 10835,
@@ -4572,7 +4572,7 @@ var DATA = {
       "maker": "Hauners",
       "name": "Hauners Rhino Tank",
       "notes": [
-        "Stats from tracker.gg only; PlayDay.One lists this vehicle with no stats. Strength 8.0, battle tank."
+        "Werte nur von tracker.gg; PlayDay.One führt dieses Fahrzeug ohne Werte. Stärke 8,0, Kampfpanzer."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4604,7 +4604,7 @@ var DATA = {
       "maker": "Stanely",
       "name": "Stanely Furrow TC 2350",
       "notes": [
-        "Stats from tracker.gg only; PlayDay.One lists this vehicle with no stats. Maker spelling as published by PlayDay.One."
+        "Werte nur von tracker.gg; PlayDay.One führt dieses Fahrzeug ohne Werte. Schreibweise des Herstellers wie von PlayDay.One veröffentlicht."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -4744,7 +4744,7 @@ var DATA = {
       "maker": "Brute",
       "name": "Brute Rental Bus",
       "notes": [
-        "Maker disputed: PlayDay.One lists Brute; IGN lists Declasse, shipped as Brute per PlayDay.One."
+        "Hersteller umstritten: PlayDay.One gibt Brute an; IGN gibt Declasse an, als Brute geführt, laut PlayDay.One."
       ],
       "registerCost": null,
       "sellValue": null,
