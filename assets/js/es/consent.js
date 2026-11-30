@@ -33,7 +33,7 @@
     // Re-opening from the footer Configuración de cookies button stays instant.
     var shown = false;
     var showSoon = function () { if (!shown) { shown = true; show(); } };
-    window.setTimeout(showSoon, 1800);
+    window.setTimeout(showSoon, 1800); // Phase 5 (F-17) REVERTED by coordinator 30 Nov 2026: 3000 ms timer measured worse no-interaction LCP (banner <p> 37002 > H1 22055, still wins LCP at 3364 ms vs ~2100 ms at 1800 ms); delay only postpones LCP, never changes the element
     window.addEventListener("scroll", showSoon, { once: true, passive: true });
   }
   document.querySelectorAll("[data-consent-accept]").forEach(function (btn) {

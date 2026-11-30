@@ -5157,3 +5157,37 @@ populateSelects();
 var searchInput = document.querySelector("[data-table-search]");
 if (searchInput) searchInput.addEventListener("input", filterTable);
 filterTable();
+
+// Phase 5 (F-06): wire the canonical share panel's Copy button. The panel
+// was added to this page in Phase 5; the page JS previously had no
+// [data-copy-link] wiring. Mirrors fps-calculator.js copyText.
+(function () {
+  var panel = document.querySelector(".share-panel");
+  if (!panel) return;
+  var btn = panel.querySelector("[data-copy-link]");
+  var input = panel.querySelector("[data-share-link-input]");
+  if (!btn || !input) return;
+  var labelEl = btn.querySelector("[data-copy-link-label]");
+  var orig = labelEl ? labelEl.textContent : "";
+  btn.addEventListener("click", function () {
+    var url = input.value;
+    function done(msg) {
+      if (labelEl) labelEl.textContent = msg;
+      window.setTimeout(function () { if (labelEl) labelEl.textContent = orig; }, 1600);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done("Kopiert!"); } catch (e) { done("Kopieren fehlgeschlagen"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done("Kopiert!"); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();

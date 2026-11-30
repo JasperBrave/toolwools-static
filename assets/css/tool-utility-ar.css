@@ -1161,3 +1161,12 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 .segmented.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .segmented.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .segmented button { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+
+/* Phase 5 (G-32): trailers thumb box is fixed 4:3. The <img> carries
+ * width=480 height=360 (4:3) but the onerror fallback is a 3:2 local image,
+ * which shrank the box 400px -> 356px (CLS 0.0033/0.0046). aspect-ratio here
+ * (not `auto`) holds the box; object-fit crops the 3:2 fallback to fill it. */
+section[aria-labelledby="trailers-grid-h2"] img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}

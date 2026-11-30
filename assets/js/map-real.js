@@ -129,11 +129,16 @@
       zoomAnimation: !reducedMotion,
       fadeAnimation: !reducedMotion,
       markerZoomAnimation: !reducedMotion,
-      maxBounds: [
-        [-16384, -16384],
-        [16384, 16384],
-      ],
-      maxBoundsViscosity: 0.85,
+      // Phase 5 (G-33): was +/-16384 (whole CRS world) with viscosity 0.85,
+      // then 1.0 — neither stopped the view past the tile layer's edge
+      // (STATE_BOUNDS lng -9000..2700), leaving a ~97px empty strip at the
+      // far east edge at z7. Clamping to STATE_BOUNDS (the tile layer's own
+      // bounds) holds viewEast <= 2700 at z6/z7. Side effect, measured:
+      // the zoom-0 fitBounds view recentres lng -2432 -> -3136 (~22px) because
+      // the z0 viewport is wider than the state; the framing shift is small
+      // and the map content is unchanged.
+      maxBounds: STATE_BOUNDS,
+      maxBoundsViscosity: 1.0,
       scrollWheelZoom: false,
       doubleClickZoom: true,
       touchZoom: true,
