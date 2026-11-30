@@ -82,7 +82,7 @@ function render() {
   var tldr = $("[data-tldr-text]");
   if (tldr) tldr.textContent = tldrText;
   var verdictEl = $("[data-tldr-verdict]");
-  if (verdictEl) verdictEl.textContent = ranked.length + " GPUs \u2014 " + (ranked.length ? ranked[0].short + " leads" : "no match");
+  if (verdictEl) verdictEl.textContent = ranked.length + " GPUs | " + (ranked.length ? ranked[0].short + " leads" : "no match");
   var count = $("[data-output-count]");
   if (count) count.textContent = ranked.length + " GPUs";
 

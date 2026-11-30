@@ -102,7 +102,7 @@ function render() {
     var verdictEl = $("[data-tldr-verdict]", tldr);
     if (label) label.textContent = "Best channel \u00b7 TL;DR";
     if (text) text.textContent = result.headline + " scores " + result.best.score + " of 100 for a " + result.edition.label + " order in " + result.region.label + ", leading on " + (result.best.strengths.join(" and ").toLowerCase() || "overall balance") + ".";
-    if (verdictEl) verdictEl.textContent = "Best: " + result.best.channel.short + " \u2014 " + result.best.score + "/100";
+    if (verdictEl) verdictEl.textContent = "Best: " + result.best.channel.short + " | " + result.best.score + "/100";
   }
 
   var answer = $("[data-preorder-answer]");

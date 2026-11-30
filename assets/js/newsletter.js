@@ -53,7 +53,7 @@
       headers: { apikey: cfg.key, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify({ email: value.toLowerCase(), source: "homepage", locale: "en" })
     }).then(function (res) {
-      if (res.status === 409) { showSuccess("You are already on the list \u2014 nothing else to do."); return; }
+      if (res.status === 409) { showSuccess("You are already on the list, nothing else to do."); return; }
       if (!res.ok) throw new Error("http " + res.status);
       showSuccess("You are in. Watch your inbox for the next drop.");
     }).catch(function () {

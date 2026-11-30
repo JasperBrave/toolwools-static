@@ -102,7 +102,7 @@ function render() {
     var verdictEl = $("[data-tldr-verdict]", tldr);
     if (label) label.textContent = "أفضل قناة \u00b7 ملخّص";
     if (text) text.textContent = result.headline + " يسجل " + result.best.score + " من 100 لطلب " + result.edition.label + " في " + result.region.label + "، ويتقدم في " + (result.best.strengths.join(" و ").toLowerCase() || "التوازن العام") + ".";
-    if (verdictEl) verdictEl.textContent = "الأفضل: " + result.best.channel.short + " \u2014 " + result.best.score + "/100";
+    if (verdictEl) verdictEl.textContent = "الأفضل: " + result.best.channel.short + " | " + result.best.score + "/100";
   }
 
   var answer = $("[data-preorder-answer]");

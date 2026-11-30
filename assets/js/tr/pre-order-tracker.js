@@ -102,7 +102,7 @@ function render() {
     var verdictEl = $("[data-tldr-verdict]", tldr);
     if (label) label.textContent = "En iyi kanal \u00b7 Özet";
     if (text) text.textContent = result.headline + ", " + result.region.label + " bölgesinde " + result.edition.label + " siparişi için 100 üzerinden " + result.best.score + " puan alıyor; " + (result.best.strengths.join(" ve ").toLowerCase() || "genel denge") + " alanında önde.";
-    if (verdictEl) verdictEl.textContent = "En iyi: " + result.best.channel.short + " \u2014 " + result.best.score + "/100";
+    if (verdictEl) verdictEl.textContent = "En iyi: " + result.best.channel.short + " | " + result.best.score + "/100";
   }
 
   var answer = $("[data-preorder-answer]");

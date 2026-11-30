@@ -82,7 +82,7 @@ function render() {
   var tldr = $("[data-tldr-text]");
   if (tldr) tldr.textContent = tldrText;
   var verdictEl = $("[data-tldr-verdict]");
-  if (verdictEl) verdictEl.textContent = ranked.length + " GPU \u2014 " + (ranked.length ? ranked[0].short + " önde" : "eşleşme yok");
+  if (verdictEl) verdictEl.textContent = ranked.length + " GPU | " + (ranked.length ? ranked[0].short + " önde" : "eşleşme yok");
   var count = $("[data-output-count]");
   if (count) count.textContent = ranked.length + " GPU";
 

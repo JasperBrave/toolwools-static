@@ -421,7 +421,7 @@
   var favListEl = $("[data-gen-favorites]", root);
   var favEmptyEl = $("[data-gen-favorites-empty]", root);
   var tabs = $all("[data-gen-tab]", root);
-  var generateBtn = $("[data-gen-generate]", root);
+  var generateBtns = $all("[data-gen-generate]", root);
   var copyBtn = $("[data-gen-copy]", root);
   var shareBtn = $("[data-gen-share]", root);
   var favBtn = $("[data-gen-favorite]", root);
@@ -798,8 +798,8 @@
       });
     })(tabs[t]);
   }
-  if (generateBtn) {
-    generateBtn.addEventListener("click", function () { generate(style); });
+  for (var g = 0; g < generateBtns.length; g++) {
+    generateBtns[g].addEventListener("click", function () { generate(style); });
   }
   for (var b = 0; b < batchBtns.length; b++) {
     batchBtns[b].addEventListener("click", function () { generateBatch(); });

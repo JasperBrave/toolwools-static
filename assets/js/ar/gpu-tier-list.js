@@ -82,7 +82,7 @@ function render() {
   var tldr = $("[data-tldr-text]");
   if (tldr) tldr.textContent = tldrText;
   var verdictEl = $("[data-tldr-verdict]");
-  if (verdictEl) verdictEl.textContent = ranked.length + " بطاقات رسومات \u2014 " + (ranked.length ? ranked[0].short + " في الصدارة" : "لا تطابق");
+  if (verdictEl) verdictEl.textContent = ranked.length + " بطاقات رسومات | " + (ranked.length ? ranked[0].short + " في الصدارة" : "لا تطابق");
   var count = $("[data-output-count]");
   if (count) count.textContent = ranked.length + " بطاقات رسومات";
 

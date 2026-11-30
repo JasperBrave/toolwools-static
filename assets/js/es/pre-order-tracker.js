@@ -103,7 +103,7 @@ function render() {
     var verdictEl = $("[data-tldr-verdict]", tldr);
     if (label) label.textContent = "Mejor canal \u00b7 TL;DR";
     if (text) text.textContent = result.headline + " obtiene " + result.best.score + " de 100 para un pedido " + result.edition.label + " en " + result.region.label + ", destacando en " + (result.best.strengths.join(" y ").toLowerCase() || "equilibrio general") + ".";
-    if (verdictEl) verdictEl.textContent = "Mejor: " + result.best.channel.short + " \u2014 " + result.best.score + "/100";
+    if (verdictEl) verdictEl.textContent = "Mejor: " + result.best.channel.short + " | " + result.best.score + "/100";
   }
 
   var answer = $("[data-preorder-answer]");
