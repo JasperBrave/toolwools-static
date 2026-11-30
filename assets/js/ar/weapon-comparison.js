@@ -29,7 +29,7 @@ var DATA = {
       "maker": "Scorpio",
       "name": "Scorpio Nipper .38",
       "notes": [
-        "Cheapest gun. Price contested: IGN lists $495 (via gta6everything, checked 20 Nov 2026); GTA6Info, fpsgen and tracker.gg list $550."
+        "أرخص سلاح. السعر متنازع عليه: تعرض IGN مبلغ $495 (عبر gta6everything، تم التحقق منه في 20 نوفمبر 2026)؛ وتعرض GTA6Info وfpsgen وtracker.gg مبلغ $550."
       ],
       "price": 550,
       "provenance": "on-screen",
@@ -145,8 +145,8 @@ var DATA = {
       "maker": "Duke",
       "name": "Duke 1922",
       "notes": [
-        "Price marked disputed (*) in GTA6Info's own price table; fpsgen and vAnother Level (on screen) also list $1,050.",
-        "Extended magazine 8 to 36 rounds: GTA6Direct (via GTABase), single source."
+        "السعر مُعلَّم كمتنازع عليه (*) في جدول أسعار GTA6Info نفسه؛ وتعرض fpsgen وvAnother Level (على الشاشة) أيضًا مبلغ $1,050.",
+        "المخزن الموسَّع من 8 إلى 36 طلقة: GTA6Direct (عبر GTABase)، مصدر واحد."
       ],
       "price": 1050,
       "provenance": "on-screen",
@@ -292,8 +292,8 @@ var DATA = {
       "maker": "Girardi",
       "name": "Girardi ES18",
       "notes": [
-        "Accuracy/handling contested: Dexerto, fpsgen and The Games Wiki list 4.6 / 7.7; GTA6Info (DayOne), IGN, GTABase, guiasgta6 and Mobalytics list 4.4 / 8.2. Published as 4.4 / 8.2 (majority). Note: IGN lists the unique Guardian ES18 variant at 4.6 / 7.7, which may explain the split.",
-        "Price: GTA6Direct lists 'Price not published yet' while Dexerto, GTA6Info, fpsgen and GTABase list $1,550."
+        "الدقة وسرعة التحكم متنازع عليهما: تعرض Dexerto وfpsgen وThe Games Wiki أرقام 4.6 / 7.7؛ وتعرض GTA6Info (DayOne) وIGN وGTABase وguiasgta6 وMobalytics أرقام 4.4 / 8.2. مُدرج باسم 4.4 / 8.2 (الأغلبية). ملاحظة: تعرض IGN النسخة الفريدة Guardian ES18 بقيم 4.6 / 7.7، ما قد يفسّر الانقسام.",
+        "السعر: تعرض GTA6Direct «Price not published yet» بينما تعرض Dexerto وGTA6Info وfpsgen وGTABase مبلغ $1,550."
       ],
       "price": 1550,
       "provenance": "reported",
@@ -354,7 +354,7 @@ var DATA = {
       "maker": "Klose",
       "name": "Klose K17 MCD",
       "notes": [
-        "Handling contested: Dexerto, fpsgen and The Games Wiki list 7.7; GTA6Info (DayOne), IGN, GTABase, guiasgta6 and Mobalytics list 8.0. Published as 8.0 (majority)."
+        "سرعة التحكم متنازع عليها: تعرض Dexerto وfpsgen وThe Games Wiki الرقم 7.7؛ وتعرض GTA6Info (DayOne) وIGN وGTABase وguiasgta6 وMobalytics الرقم 8.0. مُدرج باسم 8.0 (الأغلبية)."
       ],
       "price": 1700,
       "provenance": "reported",
@@ -415,7 +415,7 @@ var DATA = {
       "maker": "Schlamm",
       "name": "Schlamm DRX",
       "notes": [
-        "Named without stats in GTA6Info's Weapons_List; stats from Dexerto, fpsgen, The Games Wiki and IGN, all agreeing 4.0 / 4.2 / 8.2 / 4.2."
+        "مذكور دون إحصاءات في قائمة Weapons_List الخاصة بـ GTA6Info؛ والإحصاءات من Dexerto وfpsgen وThe Games Wiki وIGN، وجميعها متفقة على 4.0 / 4.2 / 8.2 / 4.2."
       ],
       "price": 2100,
       "provenance": "reported",
@@ -476,7 +476,7 @@ var DATA = {
       "maker": "Fairview",
       "name": "Fairview Kalinga .50",
       "notes": [
-        "Joint-hardest-hitting pistol (7.0 damage, shared with the Scorpio Akulus)."
+        "أقوى مسدس من حيث الضرر (ضرر 7.0، مشترك مع Scorpio Akulus)."
       ],
       "price": 3100,
       "provenance": "reported",
@@ -690,7 +690,7 @@ var DATA = {
       "maker": "Scorpio",
       "name": "Scorpio Akulus",
       "notes": [
-        "Joint-hardest-hitting pistol (7.0 damage, shared with the Fairview Kalinga .50)."
+        "أقوى مسدس من حيث الضرر (ضرر 7.0، مشترك مع Fairview Kalinga .50)."
       ],
       "price": 3000,
       "provenance": "reported",
@@ -745,7 +745,7 @@ var DATA = {
       "maker": "Hawk & Little",
       "name": "Hawk & Little Morgan",
       "notes": [
-        "Ultimate Edition revolver (Rockstar-named); not sold at Ammu-Nation, so no standard price."
+        "مسدس دوّار من إصدار Ultimate Edition (بتسمية Rockstar)؛ لا يُباع في Ammu-Nation، لذا لا يوجد سعر قياسي."
       ],
       "price": null,
       "provenance": "reported",
@@ -794,7 +794,7 @@ var DATA = {
       "maker": "Vom Feuer",
       "name": "Vom Feuer VF5",
       "notes": [
-        "All 8 SMGs share Damage 4.2; they differ only on Accuracy / Handling / Range."
+        "تشترك جميع الرشاشات الصغيرة الثمانية في الضرر 4.2؛ وتختلف فقط في الدقة / سرعة التحكم / المدى."
       ],
       "price": 2325,
       "provenance": "reported",
@@ -855,7 +855,7 @@ var DATA = {
       "maker": "Wortham",
       "name": "Wortham W-10",
       "notes": [
-        "Counts as a sidearm (small SMG) for the 2-sidearm carry limit."
+        "يُحتسب سلاحًا جانبيًا (رشاش صغير) ضمن حد حمل سلاحين جانبيين."
       ],
       "price": 825,
       "provenance": "reported",
@@ -910,7 +910,7 @@ var DATA = {
       "maker": "Zhang Wu",
       "name": "Zhang Wu Type 9",
       "notes": [
-        "Counts as a sidearm (machine pistol) for the 2-sidearm carry limit."
+        "يُحتسب سلاحًا جانبيًا (مسدس رشاش) ضمن حد حمل سلاحين جانبيين."
       ],
       "price": 1100,
       "provenance": "reported",
@@ -965,7 +965,7 @@ var DATA = {
       "maker": "Deever Tech",
       "name": "Deever Tech DSG",
       "notes": [
-        "Counts as a sidearm for the 2-sidearm carry limit."
+        "يُحتسب سلاحًا جانبيًا ضمن حد حمل سلاحين جانبيين."
       ],
       "price": 1350,
       "provenance": "reported",
@@ -1020,7 +1020,7 @@ var DATA = {
       "maker": "Vom Feuer",
       "name": "Vom Feuer VF5C",
       "notes": [
-        "Accuracy/handling contested: Dexerto, fpsgen and The Games Wiki list 4.0 / 7.9; GTA6Info (DayOne), IGN, guiasgta6 and Mobalytics list 5.0 / 6.9. Published as 5.0 / 6.9 (majority)."
+        "الدقة وسرعة التحكم متنازع عليهما: تعرض Dexerto وfpsgen وThe Games Wiki أرقام 4.0 / 7.9؛ وتعرض GTA6Info (DayOne) وIGN وguiasgta6 وMobalytics أرقام 5.0 / 6.9. مُدرج باسم 5.0 / 6.9 (الأغلبية)."
       ],
       "price": 2600,
       "provenance": "reported",
@@ -1193,8 +1193,8 @@ var DATA = {
       "maker": "AdB",
       "name": "AdB PD-90",
       "notes": [
-        "GTA6Info's stats table names this gun 'AdB PD-80'; its own price table, Dexerto, fpsgen, The Games Wiki, tracker.gg and Beebom all call it PD-90. Roster uses PD-90.",
-        "Price marked disputed (*) in GTA6Info's price table; Dexerto, fpsgen, tracker.gg, The Games Wiki and Beebom all list $3,350."
+        "يسمّي جدول إحصاءات GTA6Info هذا السلاح «AdB PD-80»؛ أما جدول الأسعار الخاص به وDexerto وfpsgen وThe Games Wiki وtracker.gg وBeebom فتسمّيه جميعًا PD-90. وتستخدم القائمة PD-90.",
+        "السعر مُعلَّم كمتنازع عليه (*) في جدول أسعار GTA6Info؛ وتعرض Dexerto وfpsgen وtracker.gg وThe Games Wiki وBeebom جميعها مبلغ $3,350."
       ],
       "price": 3350,
       "provenance": "reported",
@@ -1331,8 +1331,8 @@ var DATA = {
       "maker": "Fortune & Son",
       "name": "Fortune & Son Moreland 850",
       "notes": [
-        "Sale price $350 is the first-visit / Gear Up mission price; standard price $700 (GamesRadar+; howtovideogame PS5 recording). fpsgen lists it as free in the story (given early in the story). fpsgen lists handling 5.2; vAnother Level read 5.6 on screen (MELOO, Ben-Gun), so 5.6 ships.",
-        "Attachment slots read on screen by vAnother Level (Moreland 850 Modify menu): Barrels, Foregrips, Forends, Iron Sights, Lights, Magazines, Muzzles & Suppressors, Optics, Pistol Grips, Saddles, Stocks."
+        "سعر البيع $350 هو سعر الزيارة الأولى / مهمة Gear Up؛ والسعر القياسي $700 (GamesRadar+؛ تسجيل PS5 الخاص بـ howtovideogame). وتدرج fpsgen السلاح مجانيًا في القصة (يُمنح في بداية القصة). وتعرض fpsgen سرعة التحكم 5.2؛ وقرأ vAnother Level الرقم 5.6 على الشاشة (MELOO, Ben-Gun)، لذا يُدرج 5.6.",
+        "فتحات الملحقات كما قرأها vAnother Level على الشاشة (قائمة Moreland 850 Modify): Barrels, Foregrips, Forends, Iron Sights, Lights, Magazines, Muzzles & Suppressors, Optics, Pistol Grips, Saddles, Stocks."
       ],
       "price": 700,
       "provenance": "on-screen",
@@ -1452,7 +1452,7 @@ var DATA = {
       "maker": "Girardi",
       "name": "Girardi AZ1200",
       "notes": [
-        "vAnother Level read 7.4 / 4.8 / 5.8 / 2.5 on screen, but noted the $3,460 menu price 'includes weapon and mods', the 4.8 accuracy is a modded read. Stock accuracy 4.5 ships (GTA6Info, fpsgen)."
+        "قرأ vAnother Level أرقام 7.4 / 4.8 / 5.8 / 2.5 على الشاشة، لكنه لاحظ أن سعر القائمة $3,460 «يشمل السلاح والتعديلات»، وأن دقة 4.8 هي قراءة معدَّلة. وتُدرج دقة المصنع 4.5 (GTA6Info، fpsgen)."
       ],
       "price": 2300,
       "provenance": "reported",
@@ -1566,7 +1566,7 @@ var DATA = {
       "maker": "Shrewsbury",
       "name": "Shrewsbury Drifter",
       "notes": [
-        "Double-barrel (side-by-side); the plan's earlier note that the Moreland 850 fires 'both barrels at once' is wrong, the Drifter is the double-barrel."
+        "مزدوج السبطانة (جنبًا إلى جنب)؛ ملاحظة الخطة السابقة بأن Moreland 850 يطلق «كلا السبطانتين في آن واحد» خاطئة، فالسلاح مزدوج السبطانة هو Drifter."
       ],
       "price": 1150,
       "provenance": "on-screen",
@@ -1739,7 +1739,7 @@ var DATA = {
       "maker": "Goodwin",
       "name": "Goodwin Comshot 12",
       "notes": [
-        "Highest damage (7.7) of the magazine-fed shotguns."
+        "أعلى ضرر (7.7) بين بنادق الشوزن المزودة بمخزن."
       ],
       "price": 3825,
       "provenance": "reported",
@@ -1847,7 +1847,7 @@ var DATA = {
       "maker": "Kozlov",
       "name": "Kozlov KVGA-12",
       "notes": [
-        "The only full-auto shotgun."
+        "بندقية الشوزن الوحيدة الأوتوماتيكية بالكامل."
       ],
       "price": 3650,
       "provenance": "reported",
@@ -1908,7 +1908,7 @@ var DATA = {
       "maker": "Kozlov",
       "name": "Kozlov KZ-59",
       "notes": [
-        "A unique zombie-artwork KZ-59 is sold only at Rodgers Ranch for $2,630, after gold on all its shooting ranges (GTA6Info), a variant, not this base gun."
+        "يُباع KZ-59 فريد بتصميم الزومبي فقط في Rodgers Ranch مقابل $2,630، بعد الحصول على الذهب في جميع ميادين الرماية الخاصة به (GTA6Info)؛ وهو نسخة خاصة، وليس هذا السلاح الأساسي."
       ],
       "price": 1250,
       "provenance": "reported",
@@ -1969,7 +1969,7 @@ var DATA = {
       "maker": "Hillinger",
       "name": "Hillinger Heathen",
       "notes": [
-        "Magazine size not published: GTA6Info lists '-', vAnother Level lists '?'. Left null, never guessed."
+        "حجم المخزن غير منشور: تعرض GTA6Info «-»، وتعرض vAnother Level «?». يُترك null، ولا يُخمَّن أبدًا."
       ],
       "price": 2450,
       "provenance": "reported",
@@ -2032,7 +2032,7 @@ var DATA = {
       "maker": "Duke",
       "name": "Duke 556",
       "notes": [
-        "Contested figure resolved: Dexerto, GTA6Info, vAnother Level (on screen), Exputer, guiasgta6, Pro Game Guides, gta6heists, The Games Wiki, libertycity, theleonida ('checked in the game on PS5, Nov 19') and MeowDB ('seen in gameplay') all agree 6.0 / 5.8 / 6.2. Beebom alone lists 6.8 / 5.0 / 5.8, the outlier. RetroBroker notes early captures show range 5.5–6.2."
+        "الرَّقم المتنازع عليه حُسم: Dexerto وGTA6Info وvAnother Level (على الشاشة) وExputer وguiasgta6 وPro Game Guides وgta6heists وThe Games Wiki وlibertycity وtheleonida («تم التحقق في اللعبة على PS5، 19 نوفمبر») وMeowDB («شوهد أثناء اللعب») جميعها متفقة على 6.0 / 5.8 / 6.2. وحدها Beebom تعرض 6.8 / 5.0 / 5.8، وهي القيمة الشاذة. ويلاحظ RetroBroker أن اللقطات المبكرة تُظهر مدى يتراوح بين 5.5 و6.2."
       ],
       "price": 1450,
       "provenance": "reported",
@@ -2099,7 +2099,7 @@ var DATA = {
       "maker": "Kozlov",
       "name": "Kozlov Hind",
       "notes": [
-        "Accuracy/handling contested: Dexerto, fpsgen and MeowDB ('seen in gameplay') list 3.5 / 7.1; GTA6Info (DayOne), guiasgta6, Mobalytics, gta6codes and gta6heists list 4.5 / 6.1. Published as 4.5 / 6.1 (majority)."
+        "الدقة وسرعة التحكم متنازع عليهما: تعرض Dexerto وfpsgen وMeowDB («شوهد أثناء اللعب») 3.5 / 7.1؛ وتعرض GTA6Info (DayOne) وguiasgta6 وMobalytics وgta6codes وgta6heists أرقام 4.5 / 6.1. مُدرج باسم 4.5 / 6.1 (الأغلبية)."
       ],
       "price": 1700,
       "provenance": "reported",
@@ -2160,7 +2160,7 @@ var DATA = {
       "maker": "Vom Feuer",
       "name": "Vom Feuer VF-G1",
       "notes": [
-        "Joint-best assault-rifle accuracy (6.2, shared with the Hillinger Heathen) and best assault-rifle range (6.5)."
+        "أفضل دقة لبندقية هجومية (6.2، مشتركة مع Hillinger Heathen) وأفضل مدى لبندقية هجومية (6.5)."
       ],
       "price": 3700,
       "provenance": "reported",
@@ -2215,7 +2215,7 @@ var DATA = {
       "maker": "AdB",
       "name": "AdB FRA",
       "notes": [
-        "Highest assault-rifle damage (5.8) and range (6.9)."
+        "أعلى ضرر لبندقية هجومية (5.8) وأعلى مدى (6.9)."
       ],
       "price": 2900,
       "provenance": "reported",
@@ -2270,9 +2270,9 @@ var DATA = {
       "maker": "Wortham",
       "name": "Wortham W-22",
       "notes": [
-        "Weakest gun in the game (1.5 damage); small-game rifle, not a combat rifle. Some guides class it as a sniper rifle; guiasgta6 classes it as a tactical rifle, shipped as Tactical Rifles.",
-        "Accuracy contested by one source: MeowDB lists a 'modded' read of 8.8 accuracy / 5.0 handling / 7.8 range; GTA6Info, guiasgta6, HeistAtlas, Game8, GTABase and Exputer all list 8.0 / 5.8 / 7.0. Published as 8.0 / 5.8 / 7.0.",
-        "Price left null: Game8 lists $1,100 (single source); GTA6Info's price table omits the W-22 and GTABase lists no price."
+        "أضعف سلاح في اللعبة (ضرر 1.5)؛ بندقية صيد طرائد صغيرة، وليست بندقية قتالية. وتصنّف بعض الأدلة السلاح بندقية قنص؛ بينما تصنّفه guiasgta6 بندقية تكتيكية، ويُدرج باسم بنادق تكتيكية.",
+        "الدقة متنازع عليها من مصدر واحد: تعرض MeowDB قراءة «معدَّلة» بقيم 8.8 دقة / 5.0 سرعة تحكم / 7.8 مدى؛ وتعرض GTA6Info وguiasgta6 وHeistAtlas وGame8 وGTABase وExputer جميعها 8.0 / 5.8 / 7.0. مُدرج باسم 8.0 / 5.8 / 7.0.",
+        "السعر يُترك null: تعرض Game8 مبلغ $1,100 (مصدر واحد)؛ وجدول أسعار GTA6Info يحذف W-22، وGTABase لا تعرض أي سعر."
       ],
       "price": null,
       "provenance": "reported",
@@ -2400,8 +2400,8 @@ var DATA = {
       "maker": "Hawk & Little",
       "name": "Hawk & Little Mediator",
       "notes": [
-        "Sale price $450 is the first-visit / Gear Up mission price; standard price $900 (howtovideogame PS5 recording; Dexerto).",
-        "Magazine contested: GTA6Info, Dexerto and playday.one list 17; vAnother Level's stream read showed 24 on the menu. Ships as 17 with 24 as the extended magazine (24-rd $110, $55 sale; 33-rd $130 also published by RetroBroker)."
+        "سعر البيع $450 هو سعر الزيارة الأولى / مهمة Gear Up؛ والسعر القياسي $900 (تسجيل PS5 الخاص بـ howtovideogame؛ Dexerto).",
+        "المخزن متنازع عليه: تعرض GTA6Info وDexerto وplayday.one الرقم 17؛ وأظهرت قراءة بث vAnother Level الرقم 24 في القائمة. يُدرج باسم 17، مع 24 بوصفه المخزن الموسَّع (24 طلقة بسعر $110، وسعر التخفيضات $55؛ و33 طلقة بسعر $130 نشرها RetroBroker أيضًا)."
       ],
       "price": 900,
       "provenance": "on-screen",
@@ -2580,7 +2580,7 @@ var DATA = {
       "maker": "Fairview",
       "name": "Fairview FF-SR",
       "notes": [
-        "Sniper-set conflict: GTA6Info (DayOne) lists 7.5 accuracy / 3.8 handling / 7.5 range; fpsgen, The Games Wiki and gamex list 8.3 / 2.9 / 8.4. Published as 8.3 / 2.9 / 8.4 (majority + store-screen claims)."
+        "تعارض مجموعة القنص: تعرض GTA6Info (DayOne) 7.5 دقة / 3.8 سرعة تحكم / 7.5 مدى؛ وتعرض fpsgen وThe Games Wiki وgamex أرقام 8.3 / 2.9 / 8.4. مُدرج باسم 8.3 / 2.9 / 8.4 (الأغلبية + ادعاءات شاشة المتجر)."
       ],
       "price": 2950,
       "provenance": "reported",
@@ -2635,7 +2635,7 @@ var DATA = {
       "maker": "Shrewsbury",
       "name": "Shrewsbury SM-69",
       "notes": [
-        "Sniper-set conflict: GTA6Info (DayOne) lists 7.6 accuracy / 4.0 handling / 7.5 range; fpsgen and The Games Wiki list 8.4 / 3.1 / 8.4. Published as 8.4 / 3.1 / 8.4 (majority + store-screen claims). A free unique SM-69 ('Killtelligence SM-69') is given by Bret on his first hunting quest, a variant, not this base gun."
+        "تعارض مجموعة القنص: تعرض GTA6Info (DayOne) 7.6 دقة / 4.0 سرعة تحكم / 7.5 مدى؛ وتعرض fpsgen وThe Games Wiki أرقام 8.4 / 3.1 / 8.4. مُدرج باسم 8.4 / 3.1 / 8.4 (الأغلبية + ادعاءات شاشة المتجر). ويُمنح SM-69 فريد مجاني («Killtelligence SM-69») من Bret في مهمة الصيد الأولى له، وهو نسخة خاصة وليس هذا السلاح الأساسي."
       ],
       "price": 1850,
       "provenance": "reported",
@@ -2690,8 +2690,8 @@ var DATA = {
       "maker": "Shrewsbury",
       "name": "Shrewsbury SMS-01",
       "notes": [
-        "Named without stats in GTA6Info's Weapons_List; stats from fpsgen and The Games Wiki, agreeing 6.8 / 8.6 / 3.3 / 8.4. gta6codes.fr also lists it as the most accurate gun (8.6) with range 8.4.",
-        "Magazine size and calibre not published in the sources checked, left null, never guessed."
+        "مذكور دون إحصاءات في قائمة Weapons_List الخاصة بـ GTA6Info؛ والإحصاءات من fpsgen وThe Games Wiki، وهي متفقة على 6.8 / 8.6 / 3.3 / 8.4. كما تعرض gta6codes.fr السلاح بوصفه أدق سلاح (8.6) بمدى 8.4.",
+        "حجم المخزن والعيار غير منشورين في المصادر التي تم التحقق منها، ويُتركان null، ولا يُخمَّن أبدًا."
       ],
       "price": 2150,
       "provenance": "reported",
@@ -2746,7 +2746,7 @@ var DATA = {
       "maker": "Fortune & Son",
       "name": "Fortune & Son Laird 350",
       "notes": [
-        "Accuracy conflict, RESOLVED toward 8.8 (see addendum (b)): Dexerto, MeowDB ('seen in gameplay'), GrindStat, fpsgen ('every stat comes from the Ammu-Nation screens'), The Games Wiki ('as the store shows them for the stock guns'), libertycity and Power Up Gaming all list 8.8 accuracy / 3.6 handling / 8.4 range. GTA6Info's DayOne table alone lists 8.0 / 4.5 / 7.5 (its own 'Quick picks' section previously said 8.8). Published as 8.8 / 3.6 / 8.4. Cheapest sniper; most accurate gun in the store."
+        "تعارض في الدقة، حُسم لصالح 8.8 (انظر الملحق (ب)): Dexerto وMeowDB («شوهد أثناء اللعب») وGrindStat وfpsgen («كل إحصائية تأتي من شاشات Ammu-Nation») وThe Games Wiki («كما يعرضها المتجر لأسلحة المصنع») وlibertycity وPower Up Gaming جميعها تعرض 8.8 دقة / 3.6 سرعة تحكم / 8.4 مدى. وحده جدول DayOne الخاص بـ GTA6Info يعرض 8.0 / 4.5 / 7.5 (قسم «Quick picks» الخاص به قال سابقًا 8.8). مُدرج باسم 8.8 / 3.6 / 8.4. أرخص بندقية قنص؛ وأدق سلاح في المتجر."
       ],
       "price": 950,
       "provenance": "reported",
@@ -2807,8 +2807,8 @@ var DATA = {
       "maker": "Fairview",
       "name": "Fairview FF-50",
       "notes": [
-        "Highest-damage sniper (8.5). Accuracy contested: GTA6Info (DayOne) lists 7.0; fpsgen and The Games Wiki list 7.8; RetroBroker notes early captures show 7.8-8.5. Published as 7.8 (lower end of the observed range). Handling/range: GTA6Info lists 3.5 / 7.5; fpsgen, The Games Wiki and RetroBroker list 2.5 / 8.5.",
-        "Calibre: GTA6Info's table prints '.50 BFG', read as .50 BMG per RetroBroker."
+        "أعلى بندقية قنص من حيث الضرر (8.5). الدقة متنازع عليها: تعرض GTA6Info (DayOne) الرقم 7.0؛ وتعرض fpsgen وThe Games Wiki الرقم 7.8؛ ويلاحظ RetroBroker أن اللقطات المبكرة تُظهر 7.8-8.5. مُدرج باسم 7.8 (الحد الأدنى للنطاق المرصود). سرعة التحكم/المدى: تعرض GTA6Info 3.5 / 7.5؛ وتعرض fpsgen وThe Games Wiki وRetroBroker أرقام 2.5 / 8.5.",
+        "العيار: يطبع جدول GTA6Info «.50 BFG»، ويُقرأ .50 BMG وفقًا لـ RetroBroker."
       ],
       "price": 3975,
       "provenance": "reported",
@@ -2863,7 +2863,7 @@ var DATA = {
       "maker": "Goodwin",
       "name": "Goodwin LMG 6",
       "notes": [
-        "Price single-source: Dexerto alone lists $15,250 ('price and stats confirmed from in-game shop screen'); GTA6Info's Best Weapons page says 'No published price yet' and its price table omits the LMG 6. Stats (6.8 / 2.8 / 2.8 / 6.5) agree across GTA6Info, IGN, guiasgta6 and Dexerto."
+        "السعر من مصدر واحد: وحدها Dexerto تعرض $15,250 («price and stats confirmed from in-game shop screen»)؛ وتقول صفحة Best Weapons في GTA6Info «No published price yet» وجدول أسعارها يحذف LMG 6. وتتفق الإحصاءات (6.8 / 2.8 / 2.8 / 6.5) بين GTA6Info وIGN وguiasgta6 وDexerto."
       ],
       "price": 15250,
       "provenance": "reported",
@@ -2977,7 +2977,7 @@ var DATA = {
       "maker": "Hillinger",
       "name": "Hillinger Boomer",
       "notes": [
-        "Joint-highest damage with the GLR40 (9.2)."
+        "أعلى ضرر مشترك مع GLR40 (9.2)."
       ],
       "price": 12000,
       "provenance": "reported",
@@ -3032,7 +3032,7 @@ var DATA = {
       "maker": "Deever Tech",
       "name": "Deever Tech GLR40",
       "notes": [
-        "Price marked disputed (*) in GTA6Info's price table; Dexerto, guiasgta6, The Games Wiki and Exputer all list $15,500. One guide says the free GLR40 (Sunrise Motel store room, Tequesta) is not a unique weapon, it is the same base gun, free."
+        "السعر مُعلَّم كمتنازع عليه (*) في جدول أسعار GTA6Info؛ وتعرض Dexerto وguiasgta6 وThe Games Wiki وExputer جميعها مبلغ $15,500. ويقول أحد الأدلة إن GLR40 المجانية (غرفة تخزين Sunrise Motel، Tequesta) ليست سلاحًا فريدًا، بل هي السلاح الأساسي نفسه، مجانًا."
       ],
       "price": 15500,
       "provenance": "reported",
@@ -3093,7 +3093,7 @@ var DATA = {
       "maker": "Hauners",
       "name": "Hauners H-AT",
       "notes": [
-        "Highest damage rating in the game (9.6). Buyability contested: one guide says 'rockets cannot be bought'; Dexerto lists it as sold at Expanded Ammu-Nation stores for $16,000, and several guides report a free H-AT in the Balsero bunker (under an RV near Griffin Shooting Range)."
+        "أعلى تقييم ضرر في اللعبة (9.6). قابلية الشراء متنازع عليها: يقول أحد الأدلة «لا يمكن شراء الصواريخ»؛ وتعرض Dexerto السلاح مباعًا في متاجر Expanded Ammu-Nation مقابل $16,000، وتفيد عدة أدلة بوجود H-AT مجانية في مخبأ Balsero (تحت مركبة ترفيهية قرب Griffin Shooting Range)."
       ],
       "price": 16000,
       "provenance": "reported",
