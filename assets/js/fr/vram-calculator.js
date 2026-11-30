@@ -63,6 +63,9 @@ if (notice && parsed.bad.length) {
 
 var gpuSel = $("[data-gpu-select]");
 var vramInput = $("[data-vram-input]");
+var vramHint = $("[data-vram-hint]");
+var vramHintDefault = vramHint ? vramHint.textContent : "";
+var VRAM_CLAMP_TEMPLATE = "La VRAM doit être comprise entre 3 et 32 Go ; {n} Go utilisés.";
 var resButtons = $all("[data-res-button]");
 var presetButtons = $all("[data-preset-button]");
 var rtBox = $("[data-rt-toggle]");
@@ -248,13 +251,14 @@ function copyText(text, btn, labelSel) {
   }
 }
 
-if (gpuSel) gpuSel.addEventListener("change", function () { state.gpu = gpuSel.value; render(); });
+if (gpuSel) gpuSel.addEventListener("change", function () { state.gpu = gpuSel.value; if (vramHint) vramHint.textContent = vramHintDefault; render(); });
 if (vramInput) vramInput.addEventListener("change", function () {
   var n = Number(vramInput.value);
   state.vram = vramInput.value === "" ? null : (Number.isFinite(n) ? Math.max(3, Math.min(32, n)) : null);
   // Phase 4 (F-14): the clamp above is silent — write the clamped value
   // back into the input so what the user sees is what the engine uses.
   if (state.vram !== null) vramInput.value = String(state.vram);
+  if (vramHint) vramHint.textContent = (Number.isFinite(n) && state.vram !== null && n !== state.vram) ? VRAM_CLAMP_TEMPLATE.replace("{n}", String(state.vram)) : vramHintDefault;
   render();
 });
 resButtons.forEach(function (b) { b.addEventListener("click", function () { state.res = b.dataset.resButton; render(); }); });

@@ -34,6 +34,8 @@ function suggestTweaks(input, result) { return suggestTweaksEn(input, result).ma
 
 var DEFAULTS = { gpu: "rtx-4070", cpu: "r5-7600x", ram: 16, res: "1440p", preset: "high", up: "off", fg: "off", target: 60 };
 var VRAM_HINT_TEMPLATE = "Leer lassen, um das VRAM der gewählten Karte zu nutzen ({v} GB für die {card}).";
+var VRAM_CLAMP_TEMPLATE = "VRAM muss zwischen 3 und 32 GB liegen; {n} GB werden verwendet.";
+var vramClampedTo = null;
 var RES_LIST = ["1080p", "1440p", "ultrawide-1440p", "4K"];
 var PRESET_LIST = ["low", "medium", "high", "very-high", "ultra"];
 var RAM_LIST = [8, 16, 32, 64];
@@ -178,7 +180,7 @@ function render() {
   var gpu = input.gpu;
   var cpu = input.cpu;
   var vramHint = $("[data-vram-hint]");
-  if (vramHint) vramHint.textContent = VRAM_HINT_TEMPLATE.replace("{v}", String(defaultVramForGpu(state.gpu))).replace("{card}", shortPartLabel(gpu.label));
+  if (vramHint) vramHint.textContent = vramClampedTo !== null ? VRAM_CLAMP_TEMPLATE.replace("{n}", String(vramClampedTo)) : VRAM_HINT_TEMPLATE.replace("{v}", String(defaultVramForGpu(state.gpu))).replace("{card}", shortPartLabel(gpu.label));
 
   if (gpuSel) gpuSel.value = state.gpu;
   if (cpuSel) cpuSel.value = state.cpu;
@@ -312,7 +314,7 @@ function copyText(text, btn, labelSel) {
   }
 }
 
-if (gpuSel) gpuSel.addEventListener("change", function () { state.gpu = gpuSel.value; render(); });
+if (gpuSel) gpuSel.addEventListener("change", function () { state.gpu = gpuSel.value; vramClampedTo = null; render(); });
 if (cpuSel) cpuSel.addEventListener("change", function () { state.cpu = cpuSel.value; render(); });
 if (vramInput) vramInput.addEventListener("change", function () {
   var n = Number(vramInput.value);
@@ -320,6 +322,7 @@ if (vramInput) vramInput.addEventListener("change", function () {
   // Phase 4 (F-14): the clamp above is silent — write the clamped value
   // back into the input so what the user sees is what the engine uses.
   if (state.vram !== null) vramInput.value = String(state.vram);
+  vramClampedTo = (Number.isFinite(n) && state.vram !== null && n !== state.vram) ? state.vram : null;
   render();
 });
 resButtons.forEach(function (b) { b.addEventListener("click", function () { state.res = b.dataset.resButton; render(); }); });

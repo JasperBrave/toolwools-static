@@ -84,7 +84,7 @@ var DATA = {
       "maker": "Klose",
       "name": "Klose K17",
       "notes": [
-        "Lucia's pistol (Rockstar-named). Accuracy contested: howtovideogame's own PS5 recording reads 4.5, not 4.2."
+        "Lucia'nın tabancası (Rockstar adıyla). İsabet tartışmalı: howtovideogame'in kendi PS5 kaydı 4,5 okuyor, 4,2 değil."
       ],
       "price": 975,
       "provenance": "on-screen",
@@ -225,7 +225,7 @@ var DATA = {
       "maker": "Girardi",
       "name": "Girardi ES9",
       "notes": [
-        "Jason's pistol (Rockstar-named)."
+        "Jason'ın tabancası (Rockstar adıyla)."
       ],
       "price": 700,
       "provenance": "on-screen",

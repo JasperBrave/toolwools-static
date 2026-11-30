@@ -2672,8 +2672,8 @@ var DATA = {
       "maker": "Progen",
       "name": "Progen Emerus",
       "notes": [
-        "Listed as 'Cheerus' in-game per FPSGen; shipped as Emerus with the alternate in aliases.",
-        "Post-story cheat car: complete all 10 Vehicle Challenges, then spawn it from the Cheats menu. An active cheat disables saving and achievements (GTA6Info). Not a street find, no spawn location listed."
+        "No jogo aparece como “Cheerus” segundo a FPSGen; publicado como Emerus, com a alternativa nos aliases.",
+        "Carro de cheat pós-história: complete os 10 Vehicle Challenges e depois faça-o surgir no menu de cheats. Um cheat ativo desativa os salvamentos e as conquistas (GTA6Info). Não aparece na rua; nenhum local de surgimento listado."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3051,9 +3051,9 @@ var DATA = {
       "maker": "Truffade",
       "name": "Truffade Thrax",
       "notes": [
-        "Speed rating 8.7 reported by five agreeing sources (GameSpot, Beebom, ShowGamer, Gameta, KhelNow) but still absent from the Dexerto, IGN and GTABase tables; GTA6Info flags it unconfirmed, shipped flagged, not two-source verified.",
-        "Highest Speed rating in this dataset; the strip wording stays provisional.",
-        "No price published yet. Acceleration, asphalt and off-road figures come from tracker.gg only."
+        "A pontuação de Velocidade de 8,7 foi relatada por cinco fontes concordantes (GameSpot, Beebom, ShowGamer, Gameta, KhelNow), mas continua ausente das tabelas de Dexerto, IGN e GTABase; a GTA6Info marca-a como não confirmada, publicada com marcação e sem verificação por duas fontes.",
+        "A maior pontuação de Velocidade deste conjunto de dados; o texto da faixa continua provisório.",
+        "Ainda não foi publicado nenhum preço. Os valores de Aceleração, Manuseio no asfalto e Manuseio off-road vêm apenas do tracker.gg."
       ],
       "registerCost": null,
       "sellValue": null,

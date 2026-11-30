@@ -159,10 +159,8 @@ if (state.base === "gta-6") {
 // Layers and search are local state, not in the URL (as in the source).
 const activeLayers = new Set(LAYERS.map((l) => l.id));
 const searchText = { regions: "", districts: "" };
-// Phase 4 (G-24): noun for the filter count line ("7 / 10 places").
-// Numerals + slash + this attested word only — a full translated
-// sentence ("Showing 7 of 10 places") still needs a translator (§6 Q5).
-const COUNT_NOUN = "الأماكن";
+// F2 (Q5e): full translated count sentence, "عرض {v} من {t} أماكن"
+const COUNT_TEMPLATE = "عرض {v} من {t} أماكن";
 
 function shareUrl() {
   const q = new URLSearchParams();
@@ -257,7 +255,7 @@ function applyFilters(view) {
   if (empty) empty.hidden = visible !== 0;
   // Phase 4 (G-24): live count line — visible / total items in this view.
   const countEl = panel.querySelector("[data-map-count]");
-  if (countEl) countEl.textContent = visible + " / " + items.length + " " + COUNT_NOUN;
+  if (countEl) countEl.textContent = COUNT_TEMPLATE.replace("{v}", String(visible)).replace("{t}", String(items.length));
 }
 function renderPins(view) {
   const panel = panelFor(view);

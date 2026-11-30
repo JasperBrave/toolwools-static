@@ -2672,8 +2672,8 @@ var DATA = {
       "maker": "Progen",
       "name": "Progen Emerus",
       "notes": [
-        "Listed as 'Cheerus' in-game per FPSGen; shipped as Emerus with the alternate in aliases.",
-        "Post-story cheat car: complete all 10 Vehicle Challenges, then spawn it from the Cheats menu. An active cheat disables saving and achievements (GTA6Info). Not a street find, no spawn location listed."
+        "Oyunda FPSGen'e göre 'Cheerus' olarak geçiyor; Emerus olarak listeleniyor, alternatif takma adlarda yer alıyor.",
+        "Hikâye sonrası hile arabası: 10 Vehicle Challenges görevinin tamamını bitirin, sonra onu Hile menüsünden çağırın. Etkin bir hile, kaydetmeyi ve başarıları devre dışı bırakır (GTA6Info). Sokakta bulunmaz; listelenmiş bir ortaya çıkma konumu yok."
       ],
       "registerCost": null,
       "sellValue": null,
@@ -3051,9 +3051,9 @@ var DATA = {
       "maker": "Truffade",
       "name": "Truffade Thrax",
       "notes": [
-        "Speed rating 8.7 reported by five agreeing sources (GameSpot, Beebom, ShowGamer, Gameta, KhelNow) but still absent from the Dexerto, IGN and GTABase tables; GTA6Info flags it unconfirmed, shipped flagged, not two-source verified.",
-        "Highest Speed rating in this dataset; the strip wording stays provisional.",
-        "No price published yet. Acceleration, asphalt and off-road figures come from tracker.gg only."
+        "8,7 Hız puanı, aynı fikirde olan beş kaynak (GameSpot, Beebom, ShowGamer, Gameta, KhelNow) tarafından bildirildi, ancak Dexerto, IGN ve GTABase tablolarında hâlâ yok; GTA6Info bunu doğrulanmadı olarak işaretliyor, işaretli olarak listeleniyor ve iki kaynakla doğrulanmadı.",
+        "Bu veri kümesindeki en yüksek Hız puanı; şerit metni geçici kalıyor.",
+        "Henüz yayınlanmış bir fiyat yok. Hızlanma, Asfalt Yol Tutuşu ve Arazi Yol Tutuşu rakamları yalnızca tracker.gg'den geliyor."
       ],
       "registerCost": null,
       "sellValue": null,
