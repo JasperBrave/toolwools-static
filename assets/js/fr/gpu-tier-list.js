@@ -7,6 +7,7 @@ import { filterAndRank, anchorPerTier, TIER_META, TIER_ORDER } from "../engines/
 var DEFAULTS = { tier: "all", vendor: "all", minVram: 0, budget: 0, res: "1440p" };
 var TIER_OPTS = ["all"].concat(TIER_ORDER);
 var VENDOR_OPTS = ["all", "nvidia", "amd", "intel"];
+var VENDOR_LABEL = { nvidia: "Nvidia", amd: "AMD", intel: "Intel" }; // ROLLOUT 2.1 (1 Dec 2026): display labels for the gpu-sub line only. Catalog vendor keys stay lowercase — they are the ?vendor= filter values and engine keys (filterAndRank compares exactly). Unknown future vendors fall back to the raw key.
 var VRAM_OPTS = [0, 8, 12, 16];
 var BUDGET_OPTS = [0, 300, 500, 800, 1500];
 var RES_OPTS = ["1080p", "1440p", "4K"];
@@ -107,7 +108,7 @@ function render() {
       tbody.innerHTML = ranked.map(function (r) {
         return '<tr><td><span class="tier-pill" data-tier="' + r.tier + '">' + r.tier + '</span></td>' +
           '<td><a class="gpu-link" href="/fr/tools/fps-calculator?gpu=' + encodeURIComponent(r.id) + '" aria-label="Ouvrir le calculateur de FPS avec ' + esc(r.label) + ' présélectionné"><div class="gpu-name">' + esc(r.short) + '</div></a>' +
-          '<div class="gpu-sub">' + esc(r.vendor) + ', ' + esc(r.generation) + '</div></td>' +
+          '<div class="gpu-sub">' + esc(VENDOR_LABEL[r.vendor] || r.vendor) + ', ' + esc(r.generation) + '</div></td>' +
           '<td class="num">' + r.vramGB + ' GB</td>' +
           '<td class="num muted">$' + r.msrpUsd + '</td>' +
           '<td class="num"><strong>' + fpsForRes(r, state.res) + ' FPS</strong></td></tr>';
