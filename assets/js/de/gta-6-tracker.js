@@ -74,6 +74,10 @@ function renderLaunchLocal() {
   var local = tz === "UTC"
     ? "19. Nov. 2026, 05:00 Uhr UTC"
     : formatInTz(LAUNCH_UTC, tz);
+  if (local === "19. Nov. 2026, 05:00 Uhr UTC") {
+    el.textContent = "Launch: 19. Nov. 2026, 05:00 Uhr UTC.";
+    return;
+  }
   el.textContent = "Launch: 19. Nov. 2026, 05:00 Uhr UTC, " + local + " in " + regionLabel(tz) + ".";
 }
 

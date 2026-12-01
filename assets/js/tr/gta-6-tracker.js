@@ -68,6 +68,10 @@ function renderLaunchLocal() {
   var local = tz === "UTC"
     ? "19 Kas 2026, 05:00 UTC"
     : formatInTz(LAUNCH_UTC, tz);
+  if (local === "19 Kas 2026, 05:00 UTC") {
+    el.textContent = "Çıkış: 19 Kas 2026, 05:00 UTC.";
+    return;
+  }
   el.textContent = "Çıkış: 19 Kas 2026, 05:00 UTC, " + local + " (" + regionLabel(tz) + " saatine göre).";
 }
 

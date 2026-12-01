@@ -68,6 +68,10 @@ function renderLaunchLocal() {
   var local = tz === "UTC"
     ? "19 نوفمبر 2026، 05:00 UTC"
     : formatInTz(LAUNCH_UTC, tz);
+  if (local === "19 نوفمبر 2026، 05:00 UTC") {
+    el.textContent = "الإطلاق: 19 نوفمبر 2026، 05:00 UTC.";
+    return;
+  }
   el.textContent = "الإطلاق: 19 نوفمبر 2026، 05:00 UTC, " + local + " (بتوقيت " + regionLabel(tz) + ").";
 }
 
