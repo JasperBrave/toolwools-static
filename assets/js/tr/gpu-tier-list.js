@@ -7,7 +7,7 @@ import { filterAndRank, anchorPerTier, TIER_META, TIER_ORDER } from "../engines/
 var DEFAULTS = { tier: "all", vendor: "all", minVram: 0, budget: 0, res: "1440p" };
 var TIER_OPTS = ["all"].concat(TIER_ORDER);
 var VENDOR_OPTS = ["all", "nvidia", "amd", "intel"];
-var VENDOR_LABEL = { nvidia: "Nvidia", amd: "AMD", intel: "Intel" }; // ROLLOUT 2.1 (1 Dec 2026): display labels for the gpu-sub line only. Catalog vendor keys stay lowercase — they are the ?vendor= filter values and engine keys (filterAndRank compares exactly). Unknown future vendors fall back to the raw key.
+var VENDOR_LABEL = { nvidia: "Nvidia", amd: "AMD", intel: "Intel" }; // ROLLOUT 2.1 (1 Dec 2026): display labels for the gpu-sub line and the filter TL;DR. Catalog vendor keys stay lowercase — they are the ?vendor= filter values and engine keys (filterAndRank compares exactly). Unknown future vendors fall back to the raw key.
 var VRAM_OPTS = [0, 8, 12, 16];
 var BUDGET_OPTS = [0, 300, 500, 800, 1500];
 var RES_OPTS = ["1080p", "1440p", "4K"];
@@ -77,7 +77,7 @@ function render() {
   $all("[data-res-button]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.resButton === state.res)); });
 
   var tldrText = ranked.length + " GPU, GTA 6 için " + state.res + " Ultra ayarında S \u2192 F olarak sıralandı" +
-    (state.vendor !== "all" ? ", yalnızca " + state.vendor.toUpperCase() : "") +
+    (state.vendor !== "all" ? ", yalnızca " + (VENDOR_LABEL[state.vendor] || state.vendor) : "") +
     (state.minVram ? ", \u2265 " + state.minVram + " GB VRAM" : "") +
     (state.budget ? ", " + state.budget + "$ altı" : "") + ".";
   var tldr = $("[data-tldr-text]");
