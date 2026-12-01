@@ -76,12 +76,8 @@ function syncUrl() {
 }
 function shareLinks(text, title) {
   var url = shareUrl();
-  var x = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url);
-  var r = "https://www.reddit.com/submit?title=" + encodeURIComponent(title) + "&url=" + encodeURIComponent(url);
   return '<div class="share-row">'
     + '<button type="button" class="btn-chip" data-copy-verdict><span data-copy-verdict-label>Copy verdict</span></button>'
-    + '<a class="btn-chip" target="_blank" rel="noopener noreferrer" href="' + x + '">Share on X</a>'
-    + '<a class="btn-chip" target="_blank" rel="noopener noreferrer" href="' + r + '">Reddit</a>'
     + "</div>";
 }
 function copyText(text, btn, labelSel) {

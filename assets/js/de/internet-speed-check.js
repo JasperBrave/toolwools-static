@@ -252,8 +252,6 @@ function render() {
       "</dl>" +
       '<div class="share-row">' +
       '<button type="button" class="btn-chip" data-copy-verdict><span data-copy-verdict-label>Urteil kopieren</span></button>' +
-      '<a class="btn-chip" target="_blank" rel="noopener noreferrer" aria-label="Urteil auf X teilen" href="' + xUrl(result) + '">Auf X teilen</a>' +
-      '<a class="btn-chip" target="_blank" rel="noopener noreferrer" aria-label="Urteil auf Reddit teilen" href="' + redditUrl(result) + '">Reddit</a>' +
       "</div>";
     var copyBtn = $("[data-copy-verdict]", checkPanel);
     if (copyBtn) copyBtn.addEventListener("click", function () { copyText(shareText(result) + " " + shareUrl(), copyBtn, "[data-copy-verdict-label]"); });
