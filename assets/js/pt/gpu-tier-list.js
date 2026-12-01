@@ -76,10 +76,10 @@ function render() {
   $all("[data-budget-button]").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.dataset.budgetButton) === state.budget)); });
   $all("[data-res-button]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.resButton === state.res)); });
 
-  var tldrText = ranked.length + " GPUs ranked S \u2192 F for GTA 6 at " + state.res + " Ultra" +
-    (state.vendor !== "all" ? ", " + (VENDOR_LABEL[state.vendor] || state.vendor) + " only" : "") +
-    (state.minVram ? ", \u2265 " + state.minVram + " GB VRAM" : "") +
-    (state.budget ? ", under $" + state.budget : "") + ".";
+  var tldrText = ranked.length + " GPUs classificadas de S \u2192 F para GTA 6 em " + state.res + " Ultra" +
+    (state.vendor !== "all" ? ", s\u00f3 " + (VENDOR_LABEL[state.vendor] || state.vendor) : "") +
+    (state.minVram ? ", \u2265 " + state.minVram + " GB de VRAM" : "") +
+    (state.budget ? ", por menos de $" + state.budget : "") + ".";
   var tldr = $("[data-tldr-text]");
   if (tldr) tldr.textContent = tldrText;
   var verdictEl = $("[data-tldr-verdict]");
