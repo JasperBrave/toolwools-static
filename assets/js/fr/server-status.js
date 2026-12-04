@@ -8,7 +8,7 @@
 // status renders "Check unavailable — see official page", never green.
 
 var DATA = {
-  "checkedAt": "2026-12-03T07:30:00Z",
+  "checkedAt": "2026-12-04T07:30:00Z",
   "checkedBy": "ToolWools",
   "services": [
     {
@@ -29,7 +29,7 @@ var DATA = {
       "id": "xbox",
       "name": "Xbox network",
       "status": "operational",
-      "note": "All services up and running on Microsoft's Xbox status page (verified in a live browser on 3 Dec 2026 07:30 UTC; all 11 services normal).",
+      "note": "All services up and running on Microsoft's Xbox status page (verified in a live browser on 4 Dec 2026 07:30 UTC; all 11 services normal).",
       "source": "https://support.xbox.com/en-US/xbox-live-status"
     }
   ],
