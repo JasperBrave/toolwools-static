@@ -186,7 +186,7 @@ function render() {
       : "Short, " + gpu.label + " + " + cpu.label + " reaches about " + result.avgFps + " fps average (" + displayLow + " fps 1% low) at " + RES_META[state.res].short + " " + PRESET_META[state.preset].label + ", " + Math.abs(result.targetGap) + " fps under the " + state.target + " fps target." + fgNote;
     if (label) label.textContent = verdictText + " · TL;DR";
     if (text) text.textContent = tldrText;
-    if (verdictEl) verdictEl.textContent = verdictText + " — " + result.avgFps + " avg fps";
+    if (verdictEl) verdictEl.textContent = verdictText + ", " + result.avgFps + " avg fps";
     if (iconSlot) iconSlot.innerHTML = iconFor(tone);
   }
 
