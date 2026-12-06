@@ -162,7 +162,7 @@ const searchText = { regions: "", districts: "" };
 // F2 (Q5e): full translated count sentence, "Mostrando {v} de {t} lugares"
 const COUNT_TEMPLATE = "Mostrando {v} de {t} lugares";
 // Phase 1 (1.4): POI-fetch failure notice — regions/districts keep working.
-const POI_FAILED_TEXT = "Places could not be loaded, regions and districts still work.";
+const POI_FAILED_TEXT = "No se pudieron cargar los lugares; las regiones y los distritos siguen funcionando.";
 
 function shareUrl() {
   const q = new URLSearchParams();

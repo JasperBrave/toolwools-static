@@ -8,8 +8,8 @@
 (function () {
   var TOOLS = [
     { slug: "system-requirements", title: "GTA 6 Sistem Gereksinimleri Denetleyicisi", desc: "Topluluk tahminli Minimum, Önerilen ve Ultra katmanlarına karşı anında karar. GPU, CPU, RAM ve depolama." },
-    { slug: "download-time", title: "GTA 6 İndirme Süresi Hesaplayıcı", desc: "Bağlantınızda yaklaşık 212 GB'lık temel kurulumun ne kadar süreceğini tahmin edin, ayrıca ilk gün yaması hesabı." },
-    { slug: "storage-planner", title: "GTA 6 Depolama Planlayıcı", desc: "Her gigabaytı bütçeleyin: temel kurulum, ilk gün yaması, mevsimsel DLC ve güncellemeler için güvenli pay." },
+    { slug: "download-time", title: "GTA 6 İndirme Süresi Hesaplayıcı", desc: "Bağlantınızda yaklaşık 212 GB'lık temel kurulumun ne kadar süreceğini tahmin edin, ayrıca lansman öncesi güncelleme hesabı." },
+    { slug: "storage-planner", title: "GTA 6 Depolama Planlayıcı", desc: "Her gigabaytı bütçeleyin: temel kurulum, lansman öncesi güncelleme, mevsimsel DLC ve güncellemeler için güvenli pay." },
     { slug: "add-to-calendar", title: "GTA 6 Çıkış Tarihi Hatırlatıcısı", desc: "GTA 6 çıkışını kendi saat diliminizde takviminize ekleyin." },
     { slug: "readiness-score", title: "GTA 6 Hazırlık Puanı", desc: "Tüm sisteminiz için tek puan: performans, VRAM, depolama ve ağ." },
     { slug: "bottleneck-calculator", title: "GTA 6 Darboğaz Hesaplayıcı", desc: "1080p, 1440p ve 4K'da GTA 6 için CPU ve GPU dengesini kontrol edin. Canlı darboğaz yüzdesi, FPS aralığı ve sisteminizi yeniden dengeleyen en küçük yükseltme." },

@@ -15,15 +15,15 @@ var DATA = {
       "source": "Rockstar Newswire 29 Oct 2026"
     }
   ],
-  "lastChecked": "2026-11-23",
+  "lastChecked": "2026-12-06",
   "launch": {
     "date": "2026-11-19",
     "note": "Midnight local time in each region (Rockstar Support); first unlock New Zealand 11:00 UTC 18 Nov"
   },
   "postLaunchPatch": {
-    "asOf": "2026-11-23",
-    "source": "https://www.videogameschronicle.com/news/grand-theft-auto-6-has-received-a-new-patch-which-fixes-autosaving/",
-    "status": "01.002.002 released 2026-11-23"
+    "asOf": "2026-11-30",
+    "source": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+    "status": "01.003.000 released 2026-11-30"
   },
   "preload": {
     "announced": "2026-11-03",
@@ -81,6 +81,17 @@ var DATA = {
       ],
       "waves": "PS5 three waves over about 6 hours, all by about 16:15 UTC; Xbox all at once",
       "xbox": "~1.6 GB"
+    },
+    {
+      "date": "2026-11-30",
+      "id": "01.003.000",
+      "notes": "Title Update 930.087.001; official notes published by Rockstar: 117 entries (116 fixes and 1 improvement); no new content, no 60 fps mode",
+      "ps5": "1.178 GB",
+      "sources": [
+        "https://www.pushsquare.com/guides/gta-6-patch-notes"
+      ],
+      "waves": "PS5 three waves: 10:00, 13:00 and 16:00 GMT; Xbox all at once",
+      "xbox": "2.34 GB"
     }
   ],
   "version": "1.0.0"

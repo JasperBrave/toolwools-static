@@ -166,7 +166,7 @@ function render() {
       '<h3 class="verdict-title">' + fmt1(r.total) + '<span class="unit"> غيغابايت</span></h3>' +
       '<p class="verdict-desc">' + fmt1(r.subtotal) + ' غيغابايت من المحتوى + ' + r.headroom + ' غيغابايت هامش آمن للتصحيحات المستقبلية.</p>' +
       consoleLine + '</div></div>' +
-      '<div><div class="stack-bar" role="img" aria-label="التكوين: التثبيت الأساسي ' + state.base + ' غيغابايت، تصحيح اليوم الأول ' + state.patch + ' غيغابايت، المحتوى الإضافي والموسمي ' + state.dlc + ' غيغابايت، هامش التحديث ' + r.headroom + ' غيغابايت">' +
+      '<div><div class="stack-bar" role="img" aria-label="التكوين: التثبيت الأساسي ' + state.base + ' غيغابايت، تحديث ما قبل الإطلاق ' + state.patch + ' غيغابايت، المحتوى الإضافي والموسمي ' + state.dlc + ' غيغابايت، هامش التحديث ' + r.headroom + ' غيغابايت">' +
       '<span class="seg-purple" style="width:' + pct(state.base) + '%"></span>' +
       '<span class="seg-pink" style="width:' + pct(state.patch) + '%"></span>' +
       '<span class="seg-blue" style="width:' + pct(state.dlc) + '%"></span>' +
@@ -174,7 +174,7 @@ function render() {
       '</div></div>' +
       '<dl class="stat-grid">' +
       '<div><dt>التثبيت الأساسي</dt><dd>' + state.base + ' غيغابايت</dd></div>' +
-      '<div><dt>تصحيح اليوم الأول</dt><dd>' + state.patch + ' غيغابايت</dd></div>' +
+      '<div><dt>تحديث ما قبل الإطلاق</dt><dd>' + state.patch + ' غيغابايت</dd></div>' +
       '<div><dt>المحتوى الإضافي والموسمي</dt><dd>' + state.dlc + ' غيغابايت</dd></div>' +
       '<div><dt>هامش التحديث</dt><dd>' + r.headroom + ' غيغابايت</dd></div>' +
       '</dl>' +

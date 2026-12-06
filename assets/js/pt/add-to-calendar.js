@@ -7,6 +7,8 @@
 import { LAUNCH_UTC, REGIONS, buildIcs, computeCountdown, formatInTz, googleCalendarUrl, localClock, offsetLabel, outlookUrl, yahooUrl } from "../engines/pt/calendar-engine.js";
 import { L } from "./l10n.js";
 
+var CITY = { "America/Los_Angeles": "Los Angeles", "America/New_York": "Nova Iorque", "America/Sao_Paulo": "São Paulo", "Europe/London": "Londres", "Europe/Berlin": "Berlim", "Europe/Istanbul": "Istambul", "Asia/Dubai": "Dubai", "Asia/Karachi": "Carachi", "Asia/Kolkata": "Nova Deli", "Asia/Jakarta": "Jacarta", "Asia/Singapore": "Singapura", "Asia/Tokyo": "Tóquio", "Australia/Sydney": "Sydney", "Pacific/Auckland": "Auckland" };
+
 function $(sel, root) { return (root || document).querySelector(sel); }
 function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -30,7 +32,7 @@ if (tzSel) {
   REGIONS.forEach(function (r) {
     var opt = document.createElement("option");
     opt.value = r.tz;
-    opt.textContent = r.city + " \u00b7 " + r.tz + " (" + L(offsetLabel(r.offsetMin)) + ")";
+    opt.textContent = (CITY[r.tz] || r.city) + " \u00b7 " + r.tz + " (" + L(offsetLabel(r.offsetMin)) + ")";
     tzSel.appendChild(opt);
   });
   if (!REGIONS.some(function (r) { return r.tz === tz; })) {

@@ -572,15 +572,35 @@
       container.appendChild(wheelHint);
     }
 
-    // ---- boot: load POIs, fit view ----
-    loadPois().then(function (list) {
-      pois = list || [];
-      pois.forEach(function (p) {
-        poiById[p.id] = p;
+    // ---- boot: load POIs lazily (deferred until the map is scrolled into
+    // view or first interacted with), fit view ----
+    var poisStarted = false;
+    function startPois() {
+      if (poisStarted) return;
+      poisStarted = true;
+      loadPois().then(function (list) {
+        pois = list || [];
+        pois.forEach(function (p) {
+          poiById[p.id] = p;
+        });
+        rebuildPoiMarkers();
+        if (opts.onPoisLoaded) opts.onPoisLoaded(pois.length, list !== null);
       });
-      rebuildPoiMarkers();
-      if (opts.onPoisLoaded) opts.onPoisLoaded(pois.length, list !== null);
-    });
+    }
+    var mapEl = (container && container.nodeType === 1) ? container : (typeof container === "string" ? document.getElementById(container) : null);
+    if (mapEl && typeof IntersectionObserver !== "undefined") {
+      var poiObserver = new IntersectionObserver(function (entries) {
+        if (entries && entries[0] && entries[0].isIntersecting) {
+          poiObserver.disconnect();
+          startPois();
+        }
+      });
+      poiObserver.observe(mapEl);
+      mapEl.addEventListener("pointerdown", startPois, { once: true });
+      mapEl.addEventListener("focusin", startPois, { once: true });
+    } else {
+      startPois();
+    }
 
     if (opts.fitItems) fitToItems(opts.fitItems);
     else map.fitBounds(STATE_BOUNDS);

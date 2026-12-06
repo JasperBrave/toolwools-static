@@ -57,11 +57,12 @@ function readState() {
     up: Object.prototype.hasOwnProperty.call(UPSCALER_META, q.get("up")) ? q.get("up") : DEFAULTS.up,
     fg: Object.prototype.hasOwnProperty.call(FRAMEGEN_META, q.get("fg")) ? q.get("fg") : DEFAULTS.fg,
     target: TARGET_LIST.indexOf(Number(q.get("target"))) !== -1 ? Number(q.get("target")) : DEFAULTS.target,
-    vram: vramNum !== null && Number.isFinite(vramNum) && vramNum >= 3 && vramNum <= 32 ? vramNum : null,
+    vram: vramNum !== null && Number.isFinite(vramNum) ? Math.max(3, Math.min(32, vramNum)) : null,
   };
   var bad = [];
   if (!findGpuById(state.gpu)) { bad.push("GPU"); state.gpu = DEFAULTS.gpu; }
   if (!findCpuById(state.cpu)) { bad.push("CPU"); state.cpu = DEFAULTS.cpu; }
+  vramClampedTo = (vramNum !== null && Number.isFinite(vramNum) && (vramNum < 3 || vramNum > 32)) ? state.vram : null;
   return { state: state, bad: bad };
 }
 

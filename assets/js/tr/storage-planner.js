@@ -166,7 +166,7 @@ function render() {
       '<h3 class="verdict-title">' + fmt1(r.total) + '<span class="unit"> GB</span></h3>' +
       '<p class="verdict-desc">' + fmt1(r.subtotal) + ' GB içerik + gelecek yamalar için ' + r.headroom + ' GB güvenli pay.</p>' +
       consoleLine + '</div></div>' +
-      '<div><div class="stack-bar" role="img" aria-label="Dağılım: Temel kurulum ' + state.base + ' GB, İlk gün yaması ' + state.patch + ' GB, DLC ve sezonluk içerik ' + state.dlc + ' GB, Güncelleme payı ' + r.headroom + ' GB">' +
+      '<div><div class="stack-bar" role="img" aria-label="Dağılım: Temel kurulum ' + state.base + ' GB, Lansman öncesi güncelleme ' + state.patch + ' GB, DLC ve sezonluk içerik ' + state.dlc + ' GB, Güncelleme payı ' + r.headroom + ' GB">' +
       '<span class="seg-purple" style="width:' + pct(state.base) + '%"></span>' +
       '<span class="seg-pink" style="width:' + pct(state.patch) + '%"></span>' +
       '<span class="seg-blue" style="width:' + pct(state.dlc) + '%"></span>' +
@@ -174,7 +174,7 @@ function render() {
       '</div></div>' +
       '<dl class="stat-grid">' +
       '<div><dt>Temel kurulum</dt><dd>' + state.base + ' GB</dd></div>' +
-      '<div><dt>İlk gün yaması</dt><dd>' + state.patch + ' GB</dd></div>' +
+      '<div><dt>Lansman öncesi güncelleme</dt><dd>' + state.patch + ' GB</dd></div>' +
       '<div><dt>DLC + sezonluk</dt><dd>' + state.dlc + ' GB</dd></div>' +
       '<div><dt>Güncelleme payı</dt><dd>' + r.headroom + ' GB</dd></div>' +
       '</dl>' +

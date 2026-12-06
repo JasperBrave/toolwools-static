@@ -162,7 +162,7 @@ const searchText = { regions: "", districts: "" };
 // F2 (Q5e): full translated count sentence, "{t} yerden {v}'i gösteriliyor"
 const COUNT_TEMPLATE = "{t} yerden {v}'i gösteriliyor";
 // Phase 1 (1.4): POI-fetch failure notice — regions/districts keep working.
-const POI_FAILED_TEXT = "Places could not be loaded, regions and districts still work.";
+const POI_FAILED_TEXT = "Yerler yüklenemedi, bölgeler ve ilçeler hâlâ çalışıyor.";
 
 function shareUrl() {
   const q = new URLSearchParams();

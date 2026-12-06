@@ -166,7 +166,7 @@ function render() {
       '<h3 class="verdict-title">' + fmt1(r.total) + '<span class="unit"> GB</span></h3>' +
       '<p class="verdict-desc">' + fmt1(r.subtotal) + ' GB de conteúdo + ' + r.headroom + ' GB de margem segura para futuros patches.</p>' +
       consoleLine + '</div></div>' +
-      '<div><div class="stack-bar" role="img" aria-label="Composition: Instalação base ' + state.base + ' GB, Patch do primeiro dia ' + state.patch + ' GB, DLC e conteúdo de temporada ' + state.dlc + ' GB, Margem para atualizações ' + r.headroom + ' GB">' +
+      '<div><div class="stack-bar" role="img" aria-label="Composition: Instalação base ' + state.base + ' GB, Atualização pré-lançamento ' + state.patch + ' GB, DLC e conteúdo de temporada ' + state.dlc + ' GB, Margem para atualizações ' + r.headroom + ' GB">' +
       '<span class="seg-purple" style="width:' + pct(state.base) + '%"></span>' +
       '<span class="seg-pink" style="width:' + pct(state.patch) + '%"></span>' +
       '<span class="seg-blue" style="width:' + pct(state.dlc) + '%"></span>' +
@@ -174,7 +174,7 @@ function render() {
       '</div></div>' +
       '<dl class="stat-grid">' +
       '<div><dt>Instalação base</dt><dd>' + state.base + ' GB</dd></div>' +
-      '<div><dt>Patch do primeiro dia</dt><dd>' + state.patch + ' GB</dd></div>' +
+      '<div><dt>Atualização pré-lançamento</dt><dd>' + state.patch + ' GB</dd></div>' +
       '<div><dt>DLC + temporada</dt><dd>' + state.dlc + ' GB</dd></div>' +
       '<div><dt>Margem para atualizações</dt><dd>' + r.headroom + ' GB</dd></div>' +
       '</dl>' +

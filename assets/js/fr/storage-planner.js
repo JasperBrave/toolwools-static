@@ -166,7 +166,7 @@ function render() {
       '<h3 class="verdict-title">' + fmt1(r.total) + '<span class="unit"> Go</span></h3>' +
       '<p class="verdict-desc">' + fmt1(r.subtotal) + ' Go de contenu + ' + r.headroom + ' Go de tampon de sécurité pour les futurs correctifs.</p>' +
       consoleLine + '</div></div>' +
-      '<div><div class="stack-bar" role="img" aria-label="Composition : installation de base ' + state.base + ' Go, correctif du premier jour ' + state.patch + ' Go, DLC et contenu saisonnier ' + state.dlc + ' Go, marge de mise à jour ' + r.headroom + ' Go">' +
+      '<div><div class="stack-bar" role="img" aria-label="Composition : installation de base ' + state.base + ' Go, mise à jour de pré-lancement ' + state.patch + ' Go, DLC et contenu saisonnier ' + state.dlc + ' Go, marge de mise à jour ' + r.headroom + ' Go">' +
       '<span class="seg-purple" style="width:' + pct(state.base) + '%"></span>' +
       '<span class="seg-pink" style="width:' + pct(state.patch) + '%"></span>' +
       '<span class="seg-blue" style="width:' + pct(state.dlc) + '%"></span>' +
@@ -174,7 +174,7 @@ function render() {
       '</div></div>' +
       '<dl class="stat-grid">' +
       '<div><dt>Installation de base</dt><dd>' + state.base + ' Go</dd></div>' +
-      '<div><dt>Correctif du premier jour</dt><dd>' + state.patch + ' Go</dd></div>' +
+      '<div><dt>Mise à jour de pré-lancement</dt><dd>' + state.patch + ' Go</dd></div>' +
       '<div><dt>DLC + saisonnier</dt><dd>' + state.dlc + ' Go</dd></div>' +
       '<div><dt>Marge de mise à jour</dt><dd>' + r.headroom + ' Go</dd></div>' +
       '</dl>' +

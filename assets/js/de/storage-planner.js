@@ -166,7 +166,7 @@ function render() {
       '<h3 class="verdict-title">' + fmt1(r.total) + '<span class="unit"> GB</span></h3>' +
       '<p class="verdict-desc">' + fmt1(r.subtotal) + ' GB Inhalt + ' + r.headroom + ' GB sicherer Puffer für künftige Patches.</p>' +
       consoleLine + '</div></div>' +
-      '<div><div class="stack-bar" role="img" aria-label="Zusammensetzung: Basis-Installation ' + state.base + ' GB, Day-One-Patch ' + state.patch + ' GB, DLC und saisonale Inhalte ' + state.dlc + ' GB, Update-Reserve ' + r.headroom + ' GB">' +
+      '<div><div class="stack-bar" role="img" aria-label="Zusammensetzung: Basis-Installation ' + state.base + ' GB, Pre-Launch-Update ' + state.patch + ' GB, DLC und saisonale Inhalte ' + state.dlc + ' GB, Update-Reserve ' + r.headroom + ' GB">' +
       '<span class="seg-purple" style="width:' + pct(state.base) + '%"></span>' +
       '<span class="seg-pink" style="width:' + pct(state.patch) + '%"></span>' +
       '<span class="seg-blue" style="width:' + pct(state.dlc) + '%"></span>' +
@@ -174,7 +174,7 @@ function render() {
       '</div></div>' +
       '<dl class="stat-grid">' +
       '<div><dt>Basis-Installation</dt><dd>' + state.base + ' GB</dd></div>' +
-      '<div><dt>Day-One-Patch</dt><dd>' + state.patch + ' GB</dd></div>' +
+      '<div><dt>Pre-Launch-Update</dt><dd>' + state.patch + ' GB</dd></div>' +
       '<div><dt>DLC + saisonal</dt><dd>' + state.dlc + ' GB</dd></div>' +
       '<div><dt>Update-Reserve</dt><dd>' + r.headroom + ' GB</dd></div>' +
       '</dl>' +

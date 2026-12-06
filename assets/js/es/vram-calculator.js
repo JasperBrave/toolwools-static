@@ -13,13 +13,15 @@ var PRESET_LIST = ["low", "medium", "high", "very-high", "ultra"];
 function $(sel, root) { return (root || document).querySelector(sel); }
 function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
+var vramClampedTo = null;
+
 function readState() {
   var q = new URLSearchParams(window.location.search);
   var vramRaw = q.get("vram");
   var vramNum = vramRaw === null ? null : Number(vramRaw);
   var state = {
     gpu: q.get("gpu") || DEFAULTS.gpu,
-    vram: vramNum !== null && Number.isFinite(vramNum) && vramNum >= 3 && vramNum <= 32 ? vramNum : null,
+    vram: vramNum !== null && Number.isFinite(vramNum) ? Math.max(3, Math.min(32, vramNum)) : null,
     res: RES_LIST.indexOf(q.get("res")) !== -1 ? q.get("res") : DEFAULTS.res,
     preset: PRESET_LIST.indexOf(q.get("preset")) !== -1 ? q.get("preset") : DEFAULTS.preset,
     rt: q.get("rt") === "1" || q.get("rt") === "true",
@@ -28,6 +30,7 @@ function readState() {
   };
   var bad = [];
   if (!findGpuById(state.gpu)) { bad.push("GPU"); state.gpu = DEFAULTS.gpu; }
+  vramClampedTo = (vramNum !== null && Number.isFinite(vramNum) && (vramNum < 3 || vramNum > 32)) ? state.vram : null;
   return { state: state, bad: bad };
 }
 
@@ -60,6 +63,7 @@ if (gpuSel) {
   gpuSel.value = state.gpu;
 }
 if (vramInput && state.vram !== null) vramInput.value = String(state.vram);
+if (vramHint && vramClampedTo !== null) vramHint.textContent = VRAM_CLAMP_TEMPLATE.replace("{n}", String(vramClampedTo));
 
 function extras() { return { rayTracing: state.rt, frameGen: state.fg, hdTextures: state.hd }; }
 function effectiveVram() {

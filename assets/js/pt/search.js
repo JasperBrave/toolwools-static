@@ -8,8 +8,8 @@
 (function () {
   var TOOLS = [
     { slug: "system-requirements", title: "Verificador de requisitos do sistema do GTA 6", desc: "Veredito instantâneo em relação aos níveis Mínimo, Recomendado e Ultra estimados pela comunidade. GPU, CPU, RAM e armazenamento." },
-    { slug: "download-time", title: "Calculadora de tempo de download do GTA 6", desc: "Estime quanto tempo a instalação base de ~212 GB vai levar na sua conexão, mais o cálculo do patch do primeiro dia." },
-    { slug: "storage-planner", title: "Planejador de armazenamento do GTA 6", desc: "Orce cada gigabyte: instalação base, patch do primeiro dia, DLC sazonal e margem segura para atualizações." },
+    { slug: "download-time", title: "Calculadora de tempo de download do GTA 6", desc: "Estime quanto tempo a instalação base de ~212 GB vai levar na sua conexão, mais o cálculo da atualização pré-lançamento." },
+    { slug: "storage-planner", title: "Planejador de armazenamento do GTA 6", desc: "Orce cada gigabyte: instalação base, atualização pré-lançamento, DLC sazonal e margem segura para atualizações." },
     { slug: "add-to-calendar", title: "Lembrete de Data de Lançamento do GTA 6", desc: "Adicione o lançamento de GTA 6 ao seu calendário no seu fuso horário." },
     { slug: "readiness-score", title: "Pontuação de prontidão do GTA 6", desc: "Uma pontuação para todo o seu PC: desempenho, VRAM, armazenamento e rede." },
     { slug: "bottleneck-calculator", title: "Calculadora de gargalos do GTA 6", desc: "Verifique o equilíbrio CPU vs GPU para GTA 6 em 1080p, 1440p e 4K. Porcentagem de gargalo ao vivo, faixa de FPS e o menor upgrade que reequilibra sua máquina." },
