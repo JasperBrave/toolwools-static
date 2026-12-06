@@ -871,6 +871,7 @@ band = [avg × 0.85, avg × 1.15]</pre>
   </div>
 </footer>
 
+<button type="button" class="back-to-top" id="back-to-top" data-back-to-top aria-label="Voltar ao topo" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="consent-banner" id="consent-banner" data-consent-banner role="region" aria-label="Consentimento de analytics" hidden>
   <div class="consent-text">
     <p>Usamos o Google Analytics agregado para melhorar o site. Sem perfis, nada vendido.</p>
@@ -1016,6 +1017,42 @@ band = [avg × 0.85, avg × 1.15]</pre>
       });
     });
   }
+
+/* Back-to-top (C-20, 6 Dec 2026). String-free: the label lives in the HTML aria-label. */
+(function () {
+  var btn = document.getElementById("back-to-top");
+  if (!btn) return;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function footerInView() {
+    var ft = document.querySelector("footer.site-footer");
+    return !!(ft && ft.getBoundingClientRect().top < window.innerHeight);
+  }
+  function consentVisible() {
+    var cb = document.querySelector("[data-consent-banner]");
+    return !!(cb && !cb.hidden);
+  }
+  function sync() {
+    var show = window.scrollY > 600 && !footerInView() && !consentVisible();
+    btn.classList.toggle("show", show);
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () { ticking = false; sync(); });
+  }
+  btn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+  var cb0 = document.querySelector("[data-consent-banner]");
+  if (cb0 && window.MutationObserver) {
+    new MutationObserver(sync).observe(cb0, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", sync);
+  btn.hidden = false;
+  sync();
+})();
 })();
 </script>
 </body>

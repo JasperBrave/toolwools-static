@@ -50,3 +50,39 @@
     });
   });
 })();
+
+/* Back-to-top (C-20, 6 Dec 2026). String-free: the label lives in the HTML aria-label. */
+(function () {
+  var btn = document.getElementById("back-to-top");
+  if (!btn) return;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function footerInView() {
+    var ft = document.querySelector("footer.site-footer");
+    return !!(ft && ft.getBoundingClientRect().top < window.innerHeight);
+  }
+  function consentVisible() {
+    var cb = document.querySelector("[data-consent-banner]");
+    return !!(cb && !cb.hidden);
+  }
+  function sync() {
+    var show = window.scrollY > 600 && !footerInView() && !consentVisible();
+    btn.classList.toggle("show", show);
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () { ticking = false; sync(); });
+  }
+  btn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+  var cb0 = document.querySelector("[data-consent-banner]");
+  if (cb0 && window.MutationObserver) {
+    new MutationObserver(sync).observe(cb0, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", sync);
+  btn.hidden = false;
+  sync();
+})();
