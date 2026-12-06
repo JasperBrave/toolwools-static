@@ -38,6 +38,8 @@
   // never matches "isim"; folding first fixes every İ-word query in all locales.
   function norm(s) { return s.replace(/[İI]/g, "i").replace(/ı/g, "i").toLowerCase(); }
 
+  var searchUid = 0;
+
   function setup(input) {
     if (!input) return;
     var box = input.closest(".header-search, .mobile-nav-search");
@@ -45,8 +47,9 @@
     var list = box.querySelector("[data-search-results]");
     if (!list) return;
     var active = -1;
+    var uid = "nav-sr-" + (++searchUid);
 
-    function close() { list.hidden = true; list.innerHTML = ""; active = -1; input.removeAttribute("aria-expanded"); }
+    function close() { list.hidden = true; list.innerHTML = ""; active = -1; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); }
     function render(q) {
       var query = norm(q.trim());
       list.innerHTML = "";
@@ -60,10 +63,11 @@
         empty.textContent = 'Keine Tools passen zu "' + q.trim() + '". Versuche "FPS", "VRAM" oder "Bottleneck".';
         list.appendChild(empty);
       } else {
-        hits.forEach(function (t) {
+        hits.forEach(function (t, i) {
           var a = document.createElement("a");
           a.href = t.url || "/de/tools/" + t.slug;
           a.setAttribute("role", "option");
+          a.id = uid + "-" + i;
           var strong = document.createElement("span");
           strong.textContent = t.title;
           var small = document.createElement("span");
@@ -77,6 +81,7 @@
       list.hidden = false;
       input.setAttribute("aria-expanded", "true");
       active = -1;
+      input.removeAttribute("aria-activedescendant");
     }
     input.addEventListener("input", function () { render(input.value); });
     input.addEventListener("focus", function () { if (input.value.trim().length >= 2) render(input.value); });
@@ -89,7 +94,7 @@
         active = e.key === "ArrowDown" ? (active + 1) % links.length : (active - 1 + links.length) % links.length;
         links.forEach(function (l) { l.classList.remove("active"); });
         links[active].classList.add("active");
-        links[active].focus();
+        input.setAttribute("aria-activedescendant", links[active].id);
         return;
       }
       if (e.key === "Enter" && active >= 0 && links[active]) {

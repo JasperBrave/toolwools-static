@@ -12,17 +12,28 @@
   // Mobile nav: Escape closes and returns focus to the toggle.
   var toggle = document.querySelector("[data-menu-toggle]");
   var nav = document.querySelector("[data-mobile-nav]");
+  // Nav fix N1/N2 (6 Dec 2026): one setMenu for every open/close path.
+  // Locks body + documentElement scroll while the menu is open (mirrors the
+  // homepage inline handler, which locks body only; locking the root too
+  // keeps programmatic scrolls from moving the page behind the menu), and
+  // swaps the toggle icon to an X while open (stores the original first).
+  var menuIcon = toggle ? toggle.innerHTML : "";
+  var closeIcon = '<svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  function setMenu(open) {
+    if (!toggle || !nav) return;
+    nav.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "أغلق القائمة" : "افتح القائمة");
+    toggle.innerHTML = open ? closeIcon : menuIcon;
+    document.body.style.overflow = open ? "hidden" : "";
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open) {
+      var first = nav.querySelector("a, input, button");
+      if (first) first.focus();
+    }
+  }
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.hidden;
-      nav.hidden = !open;
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "أغلق القائمة" : "افتح القائمة");
-      if (open) {
-        var first = nav.querySelector("a, input, button");
-        if (first) first.focus();
-      }
-    });
+    toggle.addEventListener("click", function () { setMenu(nav.hidden); });
     // Phase 4 (G-25): focus trap — while the menu is open, Tab /
     // Shift+Tab cycle within the menu instead of walking into the
     // background content. (Escape + focus-return already worked.)
@@ -39,18 +50,12 @@
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !nav.hidden) {
-        nav.hidden = true;
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "افتح القائمة");
+        setMenu(false);
         toggle.focus();
       }
     });
     nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        nav.hidden = true;
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "افتح القائمة");
-      });
+      link.addEventListener("click", function () { setMenu(false); });
     });
   }
 
@@ -71,14 +76,63 @@
       var target = (navOpen && mobile) ? mobile : (desktop || mobile);
       if (target) {
         e.preventDefault();
-        if (target === mobile && nav && nav.hidden) {
-          nav.hidden = false;
-          if (toggle) { toggle.setAttribute("aria-expanded", "true"); toggle.setAttribute("aria-label", "أغلق القائمة"); }
-        }
+        if (target === mobile && nav && nav.hidden) { setMenu(true); }
         target.focus();
       }
     }
   });
+
+  // Nav fix N4 (6 Dec 2026): desktop dropdowns. Hover and focus-within
+  // open the panel in CSS; JS mirrors the state on aria-expanded and
+  // closes on Escape / outside click. The parent link still navigates
+  // on click; panel links navigate and close.
+  document.querySelectorAll(".nav-has-dropdown").forEach(function (wrap) {
+    var parent = wrap.querySelector("a");
+    var panel = wrap.querySelector(".nav-dropdown");
+    if (!parent || !panel) return;
+    function setOpen(open) {
+      wrap.classList.toggle("is-open", open);
+      parent.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    wrap.addEventListener("mouseenter", function () { setOpen(true); });
+    wrap.addEventListener("mouseleave", function () { setOpen(false); });
+    wrap.addEventListener("focusin", function () { setOpen(true); });
+    wrap.addEventListener("focusout", function (e) {
+      if (!wrap.contains(e.relatedTarget)) setOpen(false);
+    });
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { setOpen(false); parent.focus(); }
+    });
+    panel.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { setOpen(false); });
+    });
+  });
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll(".nav-has-dropdown.is-open").forEach(function (wrap) {
+      if (!wrap.contains(e.target)) {
+        wrap.classList.remove("is-open");
+        var parent = wrap.querySelector("a");
+        if (parent) parent.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  // Nav fix N10 (6 Dec 2026): the search kbd reads Ctrl+K off macOS.
+  (function () {
+    var isMac = false;
+    try {
+      if (navigator.userAgentData && navigator.userAgentData.platform) {
+        isMac = navigator.userAgentData.platform.toLowerCase().indexOf("mac") !== -1;
+      } else if (navigator.platform) {
+        isMac = navigator.platform.toLowerCase().indexOf("mac") !== -1;
+      }
+    } catch (e) {}
+    if (!isMac) {
+      document.querySelectorAll(".header-search-kbd").forEach(function (kbd) {
+        kbd.textContent = "Ctrl+K";
+      });
+    }
+  })();
 
   // Language menu: close on Escape or on an outside click.
   document.querySelectorAll(".lang-menu").forEach(function (menu) {

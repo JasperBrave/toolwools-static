@@ -59,3 +59,49 @@
    entirely. (0,2,0)+ specificity beats the per-page .nl-form base rules. */
 @media (min-width: 1024px) { .newsletter-band .nl-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; } .newsletter-band .nl-form .btn-block { width: auto; } }
 @media (max-width: 767px) { .newsletter-band .nl-art { display: none; } }
+
+/* Nav fix N4 (6 Dec 2026): desktop nav dropdowns. Desktop only, same
+   1280px breakpoint as the nav itself; below that the hamburger owns nav
+   and panels stay hidden. Hover and focus-within open the panel in CSS;
+   header.js mirrors the state on aria-expanded and closes on Escape /
+   outside click. Tokens only, so the rule works on home + tool pages. */
+@media (min-width: 1280px) {
+  .nav-has-dropdown { position: relative; }
+  .main-nav .nav-has-dropdown { display: flex; align-items: center; }
+  .nav-primary .nav-has-dropdown { display: flex; align-items: center; height: 100%; }
+  .nav-has-dropdown > a .nav-chevron { transition: transform 200ms ease; }
+  .nav-has-dropdown:hover > a .nav-chevron,
+  .nav-has-dropdown:focus-within > a .nav-chevron,
+  .nav-has-dropdown.is-open > a .nav-chevron { transform: rotate(180deg); }
+  .nav-dropdown {
+    display: none; position: absolute; top: 100%; inset-inline-start: 0;
+    min-width: 15rem; max-width: 19rem; padding: 0.375rem;
+    background: var(--color-surface); color: var(--color-text);
+    border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg); z-index: var(--z-dropdown);
+  }
+  .nav-has-dropdown:hover .nav-dropdown,
+  .nav-has-dropdown:focus-within .nav-dropdown,
+  .nav-has-dropdown.is-open .nav-dropdown { display: block; }
+  /* Specificity (0,2,1) on purpose: phase3's .main-nav ul is display:flex
+     and .main-nav a carries nav padding, and both load AFTER tokens.css;
+     a (0,1,1) rule would lose to them on the homepage and lay the panel
+     out as a horizontal row. The tool-page .nav-primary a rule (0,1,1)
+     loses the same way. */
+  .main-nav .nav-dropdown ul, .nav-primary .nav-dropdown ul { display: block; margin: 0; padding: 0; list-style: none; }
+  .main-nav .nav-dropdown li, .nav-primary .nav-dropdown li { display: block; margin: 0; }
+  .main-nav .nav-dropdown a, .nav-primary .nav-dropdown a {
+    display: block; height: auto; padding: 0.5625rem 0.75rem;
+    font-size: 0.9375rem; font-weight: 600; letter-spacing: normal;
+    text-transform: none; color: var(--color-text); text-decoration: none;
+    border-radius: var(--radius-md); white-space: normal; line-height: 1.35;
+  }
+  .main-nav .nav-dropdown a:hover, .nav-primary .nav-dropdown a:hover { background: var(--color-bg-secondary); text-decoration: none; }
+  .main-nav .nav-dropdown a:focus-visible, .nav-primary .nav-dropdown a:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: 0; }
+  .nav-primary .nav-dropdown a::after { content: none; }
+  .main-nav .nav-dropdown .nav-dropdown-all, .nav-primary .nav-dropdown .nav-dropdown-all { border-top: 1px solid var(--color-border); margin-top: 0.375rem; padding-top: 0.375rem; }
+  .main-nav .nav-dropdown .nav-dropdown-all a, .nav-primary .nav-dropdown .nav-dropdown-all a { font-weight: 700; color: var(--color-accent-text); }
+}
+@media (max-width: 1279px) {
+  .nav-dropdown { display: none; }
+}
