@@ -41,6 +41,13 @@
       card.hidden = !show;
       if (show) { shown++; if (card.getAttribute("data-status") === "live") liveShown++; }
     });
+    // D-P1-4 (7 Dec 2026): hide a job group whose cards are all filtered
+    // out, so filtering never leaves an empty heading on screen.
+    document.querySelectorAll("[data-tools-group]").forEach(function (g) {
+      var anyVisible = false;
+      g.querySelectorAll("[data-tool-card]").forEach(function (c) { if (!c.hidden) anyVisible = true; });
+      g.hidden = !anyVisible;
+    });
     if (countEl) countEl.textContent = shown + " / 24 araç · " + liveShown + " yayında";
     if (emptyEl) emptyEl.hidden = shown !== 0;
     if (headingEl) headingEl.textContent = q ? 'Sonuçlar: "' + q + '"' : platform === "coming-soon" ? "Çok yakında" : platform === "live" ? "Canlı araçlar" : "Tüm araçlar";

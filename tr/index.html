@@ -285,7 +285,6 @@ try {
   <div class="wrap">
     <div class="popular-layout">
       <div class="popular-intro">
-        <p class="eyebrow">Popüler Araçlar</p>
         <h2 id="popular-h2">GTA 6 İçin<br>Üretilmiş Araçlar.</h2>
         <p>En yeni araçları ve hesaplayıcıları bul.</p>
         <picture><source type="image/webp" srcset="/assets/img/design4/popular-desk-400.webp 400w, /assets/img/design4/popular-desk-800.webp 800w, /assets/img/design4/popular-desk.webp 1200w" sizes="(max-width:1023px) 100vw, 206px"><img class="popular-tower" srcset="/assets/img/design4/popular-desk-400.jpg 400w, /assets/img/design4/popular-desk-800.jpg 800w, /assets/img/design4/popular-desk.jpg 1200w" sizes="(max-width:1023px) 100vw, 206px" src="/assets/img/design4/popular-desk.jpg" alt="RGB kasalı oyun kurulumu: Vice City gün batımlı monitör, kulaklık, klavye ve fare" width="1200" height="800" loading="lazy"></picture>
@@ -341,7 +340,6 @@ try {
   <div class="wrap">
     <div class="hw-browse-row">
       <article class="hw-card-outer">
-        <p class="eyebrow"><span>PC</span> ve Donanım Merkezi</p>
         <h2 id="hw-h2">Sistem Gereksinimleri ve Donanım Karşılaştırması</h2>
         <p class="hw-dek">PC'nin GTA 6 için hazır olduğundan emin ol.</p>
         <div class="hw-teaser-img"><picture><source type="image/webp" srcset="/assets/img/design4/pc-setup-400.webp 400w, /assets/img/design4/pc-setup-800.webp 800w, /assets/img/design4/pc-setup.webp 1200w" sizes="(max-width:1023px) 100vw, (max-width:1279px) 369px, 170px"><img src="/assets/img/design4/pc-setup.jpg" srcset="/assets/img/design4/pc-setup-400.jpg 400w, /assets/img/design4/pc-setup-800.jpg 800w, /assets/img/design4/pc-setup.jpg 1200w" sizes="(max-width:1023px) 100vw, (max-width:1279px) 369px, 170px" alt="PC kurulumu: RGB kasa ve klavye" width="1200" height="800" loading="lazy"></picture></div>
@@ -547,6 +545,13 @@ document.addEventListener('click',function(e){
     if(!wrap.contains(e.target)){wrap.classList.remove('is-open');var p=wrap.querySelector('a');if(p)p.setAttribute('aria-expanded','false');}
   });
 });
+/* F-4 (7 Dec 2026): Escape closes a hover-opened dropdown (focus on BODY). Mirrors the document-level outside-click handler above. */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  document.querySelectorAll('.nav-has-dropdown.is-open').forEach(function(wrap){
+    wrap.classList.remove('is-open');var p=wrap.querySelector('a');if(p)p.setAttribute('aria-expanded','false');
+  });
+});
 /* ---- Search kbd (N10, 6 Dec 2026): Ctrl+K off macOS. ---- */
 (function(){var isMac=false;try{if(navigator.userAgentData&&navigator.userAgentData.platform){isMac=navigator.userAgentData.platform.toLowerCase().indexOf('mac')!==-1;}else if(navigator.platform){isMac=navigator.platform.toLowerCase().indexOf('mac')!==-1;}}catch(e){}if(!isMac){document.querySelectorAll('.search-box kbd').forEach(function(k){k.textContent='Ctrl+K';});}})();
 /* ---- Language menu: close on Escape or outside click ---- */
@@ -595,7 +600,9 @@ function filterTools(q){
   var empty=document.getElementById('tools-empty');
   empty.hidden=shown>0;document.getElementById('tools-empty-q').textContent=q;
   if(n.length<2)return [];
-  return TOOLS.filter(function(t){return fold(t.title+' '+t.desc+' '+(t.tags||'')).indexOf(n)>-1;}).slice(0,6);
+  function wordStart(hay,q){var i=hay.indexOf(q);while(i!==-1){if(i===0||/[^a-z0-9]/.test(hay.charAt(i-1)))return true;i=hay.indexOf(q,i+1);}return false;}
+  function rank(t){var ti=fold(t.title);if(ti.indexOf(n)!==-1)return wordStart(ti,n)?0:1;if(fold(t.tags||'').indexOf(n)!==-1)return 2;return 3;}
+  return TOOLS.filter(function(t){return fold(t.title+' '+t.desc+' '+(t.tags||'')).indexOf(n)>-1;}).map(function(t,i){return{t:t,s:rank(t),i:i};}).sort(function(a,b){return(a.s-b.s)||(a.i-b.i);}).map(function(x){return x.t;}).slice(0,6);
 }
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 document.querySelectorAll('[data-header-search-input]').forEach(function(inp){

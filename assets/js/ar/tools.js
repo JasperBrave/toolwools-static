@@ -36,6 +36,13 @@
       card.hidden = !show;
       if (show) { shown++; if (card.getAttribute("data-status") === "live") liveShown++; }
     });
+    // D-P1-4 (7 Dec 2026): hide a job group whose cards are all filtered
+    // out, so filtering never leaves an empty heading on screen.
+    document.querySelectorAll("[data-tools-group]").forEach(function (g) {
+      var anyVisible = false;
+      g.querySelectorAll("[data-tool-card]").forEach(function (c) { if (!c.hidden) anyVisible = true; });
+      g.hidden = !anyVisible;
+    });
     if (countEl) countEl.textContent = shown + " من أصل 24 أداة · " + liveShown + " مباشرة";
     if (emptyEl) emptyEl.hidden = shown !== 0;
     if (headingEl) headingEl.textContent = q ? 'نتائج لـ "' + q + '"' : platform === "coming-soon" ? "قريبًا" : platform === "live" ? "الأدوات المباشرة" : "كل الأدوات";

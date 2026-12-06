@@ -1633,3 +1633,35 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
   #error-codes-table th:nth-child(1), #error-codes-table td:nth-child(1) { white-space: nowrap; }
   #error-codes-table td:nth-child(3) { min-width: 150px; }
 }
+
+/* --- D-P1-2 status board (Anthropic skills fix pass, 7 Dec 2026) -------- */
+/* Replaces the pale-blue .hub-note callout + three .usecase-card cards with
+   three signal rows: a status light, the service name, the hand-check stamp
+   as a prominent line, and the official-page link. The light follows the
+   [data-status] the page JS writes on the status word (operational /
+   degraded / stale / unknown), so a future status change re-colours the
+   board without an HTML edit. Colours are tokens only. RTL-safe: grid with
+   logical properties; no absolute positioning, no directional margins. */
+.status-board .status-answer { font-size: 1.125rem; line-height: 1.6; max-width: 68ch; }
+.status-board .status-rows { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--color-border); }
+.status-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(0, 19rem); gap: 0.25rem 1.25rem; align-items: start; padding: 1.25rem 0; border-bottom: 1px solid var(--color-border); }
+.status-light { width: 20px; height: 20px; margin-top: 0.3rem; border-radius: 50%; background: var(--color-success-fill); box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-success-fill) 18%, transparent); }
+.status-row:has([data-status="degraded"]) .status-light { background: var(--color-warning-fill); box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-warning-fill) 18%, transparent); }
+.status-row:has([data-status="stale"]) .status-light, .status-row:has([data-status="unknown"]) .status-light { background: var(--color-border-strong); box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-border-strong) 18%, transparent); }
+.status-row-main h3 { margin: 0; font-size: 1.125rem; line-height: 1.4; }
+.status-row-main p { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.6; }
+.status-row-side .status-word { margin: 0; font-size: 1rem; }
+.status-row-side .status-word strong { font-size: 1.125rem; color: var(--color-success-text); }
+.status-row-side .status-word strong[data-status="degraded"] { color: var(--color-warning-text); }
+.status-row-side .status-word strong[data-status="stale"], .status-row-side .status-word strong[data-status="unknown"] { color: var(--color-text-secondary); }
+.status-row-side .status-checked { font-size: 0.8125rem; color: var(--color-text-secondary); }
+.status-row-side .status-note { margin-top: 0.5rem; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55; }
+.status-row-side .status-link { margin-top: 0.5rem; }
+.status-row-side .status-link a { font-weight: 700; font-size: 0.9375rem; }
+.status-row-side .status-stamp { margin-top: 0.75rem; font-size: 0.9375rem; font-weight: 700; color: var(--color-text); }
+.status-row-side .status-stamp time { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+.status-board-note { margin-top: 1.25rem; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6; max-width: 68ch; }
+@media (max-width: 639px) {
+  .status-row { grid-template-columns: 20px minmax(0, 1fr); }
+  .status-row-side { grid-column: 2; margin-top: 0.75rem; }
+}

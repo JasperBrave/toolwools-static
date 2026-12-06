@@ -507,6 +507,10 @@ ul, ol { margin: 0; }
   width: 40px; height: 40px; padding: 8px; margin-bottom: 12px;
   border-radius: var(--radius-lg); background: var(--color-accent-soft); color: var(--color-accent-text);
 }
+/* Second-accent hub cards: pink icon tile from the token (D-P1-3).
+   data-accent had no CSS consumer before this fix (all 24 tiles rendered
+   orange); this rule makes the attribute do what it claims. */
+.tool-card[data-accent="accent-2"] > svg { background: var(--color-accent-2-soft); color: var(--color-accent-2-text); }
 .tool-card h3 { font-size: 1.25rem; margin-bottom: var(--space-2); }
 .tool-card p { font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: var(--space-4); flex: 1; }
 .guide-tag {
@@ -735,9 +739,9 @@ ul, ol { margin: 0; }
    G1–G7 as they apply to /tools/). Appended unminified source, never
    minified, never clean-css -O1. Tokens: --dq-* from tokens.css (Phase 1).
    NOTES / decisions (see design-quality-phase-6.md):
-   - data-accent: tokens carry only the blue (info) tint system; purple and
-     pink have no token, so their tints are defined here, scoped to the hub
-     cards (100/800/500 steps of the standard scale, light + dark).
+   - data-accent: the second accent is tokenised (--color-accent-2, sampled
+     from the hero photograph); hub cards with data-accent="accent-2" take
+     the pink tile below. Blue stays the tokenised info tint.
    - The "All tools" H2 is deleted in the HTML (tools.js headingEl is
      null-guarded); the count line is the grid head row. tools.js itself is
      untouched — its count text and filter behaviour are unchanged.
@@ -1064,3 +1068,17 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 @media (min-width: 768px) { .data-table br.br-m { display: none; } }
 .data-table .date-note { overflow-wrap: break-word; }
 .data-table thead th { overflow-wrap: break-word; }
+
+/* D-P1-4 (7 Dec 2026), Anthropic skills fix: hub cards grouped by job.
+   Group headings + a job-specific top element on each card; the redundant
+   "Open" link-cta was removed with the rebuild (the whole card is a link).
+   Tokens only; no new colours. */
+.tools-group + .tools-group { margin-top: var(--space-8); }
+.tools-group-title { font-size: 1.375rem; margin: 0 0 var(--space-4); }
+.tool-card .tool-top { flex: none; display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); margin: 0 0 var(--space-2); min-height: 0; -webkit-line-clamp: unset; }
+/* NOTE: the top line is a <p>, so without min-height: 0 it inherits the
+   description clamp's min-height: 72px (.tool-card p, 3-line clamp) and
+   leaves a 57px dead gap above the title. */
+.tool-card .tool-top--num { display: flex; align-items: baseline; gap: var(--space-2); letter-spacing: normal; text-transform: none; }
+.tool-card .tool-top-num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; line-height: 1; color: var(--color-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tool-card .tool-top-lbl { font-size: 0.8125rem; font-weight: 600; color: var(--color-text-secondary); letter-spacing: normal; text-transform: none; }

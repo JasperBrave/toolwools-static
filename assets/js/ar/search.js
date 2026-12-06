@@ -54,9 +54,29 @@
       var query = norm(q.trim());
       list.innerHTML = "";
       if (query.length < 2) { close(); return; }
+      // F-3 (7 Dec 2026): rank by relevance, not catalogue order. Title
+      // matches outrank description matches; a match at the start of a
+      // title word outranks a mid-title match. Stable sort keeps catalogue
+      // order inside each tier; the result SET is unchanged, only the order.
+      function wordStart(hay, q) {
+        var i = hay.indexOf(q);
+        while (i !== -1) {
+          if (i === 0 || /[^a-z0-9]/.test(hay.charAt(i - 1))) return true;
+          i = hay.indexOf(q, i + 1);
+        }
+        return false;
+      }
+      function rank(t) {
+        var title = norm(t.title);
+        if (title.indexOf(query) !== -1) return wordStart(title, query) ? 0 : 1;
+        if (norm(t.tags || "").indexOf(query) !== -1) return 2;
+        return 3;
+      }
       var hits = TOOLS.filter(function (t) {
         return norm(t.title + " " + t.desc + " " + (t.tags || "")).indexOf(query) !== -1;
-      }).slice(0, 6);
+      }).map(function (t, i) { return { t: t, score: rank(t), i: i }; })
+        .sort(function (a, b) { return (a.score - b.score) || (a.i - b.i); })
+        .map(function (x) { return x.t; }).slice(0, 6);
       if (!hits.length) {
         var empty = document.createElement("div");
         empty.className = "search-results-empty";

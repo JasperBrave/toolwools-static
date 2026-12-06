@@ -119,6 +119,21 @@
     });
   });
 
+  // F-4 (7 Dec 2026): Escape closes a hover-opened dropdown too. The
+  // wrap-level keydown above only fires when focus is inside the panel;
+  // a mouse user hovering the menu open has focus on BODY, so Escape did
+  // nothing. Mirrors the document-level outside-click handler above it.
+  // Moves no focus; the mobile-nav and lang-menu Escape handlers are
+  // separate and unaffected.
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll(".nav-has-dropdown.is-open").forEach(function (wrap) {
+      wrap.classList.remove("is-open");
+      var parent = wrap.querySelector("a");
+      if (parent) parent.setAttribute("aria-expanded", "false");
+    });
+  });
+
   // Nav fix N10 (6 Dec 2026): the search kbd reads Ctrl+K off macOS.
   (function () {
     var isMac = false;
