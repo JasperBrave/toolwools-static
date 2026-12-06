@@ -519,15 +519,15 @@ function setMenu(open){
   menuBtn.querySelector('.icon-menu').style.display=open?'none':'';
   menuBtn.querySelector('.icon-close').style.display=open?'':'none';
   document.body.style.overflow=open?'hidden':'';document.documentElement.style.overflow=open?'hidden':'';
-  if(open){var first=menu.querySelector('a, input, button');if(first)first.focus();}
-  else{menuBtn.focus();}
+  if(open){var first=menu.querySelector('a, input, button');if(first)first.focus({ preventScroll: true });}
+  else{menuBtn.focus({ preventScroll: true });}
 }
 menuBtn.addEventListener('click',function(){setMenu(menu.hidden);});
 menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){setMenu(false);}});
 /* Phase 4 (G-25): focus trap — while the menu is open, Tab / Shift+Tab
    cycle within the menu instead of walking into background content. */
-document.addEventListener('keydown',function(e){if(e.key!=='Tab'||menu.hidden)return;var f=[];menu.querySelectorAll('a, input, button').forEach(function(el){if(el.offsetParent!==null&&!el.disabled)f.push(el);});if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
+document.addEventListener('keydown',function(e){if(e.key!=='Tab'||menu.hidden)return;var f=[];menu.querySelectorAll('a, input, button').forEach(function(el){if(el.offsetParent!==null&&!el.disabled)f.push(el);});if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus({ preventScroll: true });}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus({ preventScroll: true });}});
 /* ---- Desktop nav dropdowns (N4, 6 Dec 2026): hover and focus-within
    open the panel in CSS; this mirrors the state on aria-expanded and
    closes on Escape / outside click. Parent links still navigate. ---- */
@@ -539,7 +539,7 @@ document.querySelectorAll('.nav-has-dropdown').forEach(function(wrap){
   wrap.addEventListener('mouseleave',function(){setOpen(false);});
   wrap.addEventListener('focusin',function(){setOpen(true);});
   wrap.addEventListener('focusout',function(e){if(!wrap.contains(e.relatedTarget))setOpen(false);});
-  wrap.addEventListener('keydown',function(e){if(e.key==='Escape'){setOpen(false);parent.focus();}});
+  wrap.addEventListener('keydown',function(e){if(e.key==='Escape'){setOpen(false);parent.focus({ preventScroll: true });}});
   panel.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){setOpen(false);});});
 });
 document.addEventListener('click',function(e){
@@ -553,7 +553,7 @@ document.addEventListener('click',function(e){
 document.querySelectorAll('.lang-menu').forEach(function(m){
   var summary=m.querySelector('summary');
   document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false;});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;if(summary)summary.focus();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;if(summary)summary.focus({ preventScroll: true });}});
 });
 /* ---- Search combobox — REAL 24-item index from the live AR tree
    (~/workspace/toolwools-static/assets/js/ar/search.js, titles/descs/tags
@@ -645,7 +645,7 @@ document.addEventListener('keydown',function(e){
     e.preventDefault();
     var vis=window.innerWidth>=1280?document.getElementById('header-search'):document.querySelector('.mobile-menu [data-header-search-input]');
     if(!menu.hidden&&window.innerWidth<1280){vis=document.querySelector('.mobile-menu [data-header-search-input]');}
-    if(vis){if(window.innerWidth<1280&&menu.hidden)setMenu(true);vis.focus();}
+    if(vis){if(window.innerWidth<1280&&menu.hidden)setMenu(true);vis.focus({ preventScroll: true });}
   }
 });
 /* ---- Trailer dialog (embed loads only on play; no autoplay) ---- */
@@ -657,13 +657,13 @@ function openTrailer(trigger){
   frame.src='https://www.youtube-nocookie.com/embed/VQRLujxTm3c?autoplay=1&rel=0';
   if(typeof dlg.showModal==='function'){dlg.showModal();}
   else{dlg.setAttribute('open','');}
-  var closeBtn=dlg.querySelector('[data-trailer-close]');if(closeBtn)closeBtn.focus();
+  var closeBtn=dlg.querySelector('[data-trailer-close]');if(closeBtn)closeBtn.focus({ preventScroll: true });
 }
 function closeTrailer(){
   frame.src='about:blank';
   if(typeof dlg.showModal==='function'){if(dlg.open)dlg.close();}
   else{dlg.removeAttribute('open');}
-  if(lastTrigger&&lastTrigger.focus)lastTrigger.focus();
+  if(lastTrigger&&lastTrigger.focus)lastTrigger.focus({ preventScroll: true });
 }
 document.querySelectorAll('[data-trailer-open]').forEach(function(b){
   b.addEventListener('click',function(){openTrailer(b);});
@@ -686,12 +686,12 @@ dlg.addEventListener('keydown',function(e){
   for(i=0;i<f.length;i++){if(!f[i].disabled&&f[i].getClientRects().length)els.push(f[i]);}
   if(!els.length)return;
   var first=els[0],last=els[els.length-1];
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus({ preventScroll: true });}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus({ preventScroll: true });}
 });
 dlg.addEventListener('close',function(){
   frame.src='about:blank';
-  if(lastTrigger&&lastTrigger.focus)lastTrigger.focus();
+  if(lastTrigger&&lastTrigger.focus)lastTrigger.focus({ preventScroll: true });
 });
 })();
 </script>
@@ -736,14 +736,14 @@ dlg.addEventListener('close',function(){
     function nlShowSuccess(msg) {
       nlForm.hidden = true; nlOk.hidden = false;
       if (nlOkMsg) nlOkMsg.textContent = msg;
-      nlOk.focus();
+      nlOk.focus({ preventScroll: true });
     }
     nlForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var value = nlEmail.value.trim();
       if (!EMAIL_RE.test(value)) {
         nlShowError("يرجى إدخال عنوان بريد إلكتروني صالح.");
-        nlEmail.focus();
+        nlEmail.focus({ preventScroll: true });
         return;
       }
       nlEmail.removeAttribute("aria-invalid"); nlErr.hidden = true;
@@ -761,7 +761,7 @@ dlg.addEventListener('close',function(){
       if (!cfg.url || !cfg.key) {
         nlBtn.disabled = false; nlBtn.textContent = "اشترك";
         nlShowError("التسجيل في النشرة البريدية غير متصل حاليا، لذا لم يتم إرسال أي شيء. يرجى المحاولة لاحقا.");
-        nlEmail.focus();
+        nlEmail.focus({ preventScroll: true });
         return;
       }
       fetch(cfg.url + "/rest/v1/newsletter_subscribers", {
@@ -776,7 +776,7 @@ dlg.addEventListener('close',function(){
       }).catch(function () {
         nlBtn.disabled = false; nlBtn.textContent = "اشترك";
         nlShowError("تعذر علينا الحفظ الآن، لذا لم يتم إرسال أي شيء. يرجى المحاولة بعد لحظات.");
-        nlEmail.focus();
+        nlEmail.focus({ preventScroll: true });
       });
     });
   }
@@ -820,7 +820,7 @@ dlg.addEventListener('close',function(){
       b.addEventListener("click", function () {
         consentShow();
         var f = banner.querySelector("[data-consent-accept]");
-        if (f) f.focus();
+        if (f) f.focus({ preventScroll: true });
       });
     });
   }

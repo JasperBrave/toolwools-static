@@ -13,6 +13,8 @@
   var toggle = document.querySelector("[data-menu-toggle]");
   var nav = document.querySelector("[data-mobile-nav]");
   // Nav fix N1/N2 (6 Dec 2026): one setMenu for every open/close path.
+  // Audit #5 F-P1-3 (7 Dec 2026): every focus call here uses preventScroll —
+  // focusing the first nav element scrolled the page to the top on open.
   // Locks body + documentElement scroll while the menu is open (mirrors the
   // homepage inline handler, which locks body only; locking the root too
   // keeps programmatic scrolls from moving the page behind the menu), and
@@ -29,7 +31,7 @@
     document.documentElement.style.overflow = open ? "hidden" : "";
     if (open) {
       var first = nav.querySelector("a, input, button");
-      if (first) first.focus();
+      if (first) first.focus({ preventScroll: true });
     }
   }
   if (toggle && nav) {
@@ -45,13 +47,13 @@
       });
       if (!focusables.length) return;
       var first = focusables[0], last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus({ preventScroll: true }); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus({ preventScroll: true }); }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !nav.hidden) {
         setMenu(false);
-        toggle.focus();
+        toggle.focus({ preventScroll: true });
       }
     });
     nav.querySelectorAll("a").forEach(function (link) {
@@ -77,7 +79,7 @@
       if (target) {
         e.preventDefault();
         if (target === mobile && nav && nav.hidden) { setMenu(true); }
-        target.focus();
+        target.focus({ preventScroll: true });
       }
     }
   });
@@ -101,7 +103,7 @@
       if (!wrap.contains(e.relatedTarget)) setOpen(false);
     });
     wrap.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { setOpen(false); parent.focus(); }
+      if (e.key === "Escape") { setOpen(false); parent.focus({ preventScroll: true }); }
     });
     panel.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () { setOpen(false); });
@@ -141,7 +143,7 @@
       if (menu.open && !menu.contains(e.target)) menu.open = false;
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && menu.open) { menu.open = false; if (summary) summary.focus(); }
+      if (e.key === "Escape" && menu.open) { menu.open = false; if (summary) summary.focus({ preventScroll: true }); }
     });
   });
 })();
