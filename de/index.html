@@ -516,6 +516,8 @@ function setMenu(open){
   menuBtn.querySelector('.icon-menu').style.display=open?'none':'';
   menuBtn.querySelector('.icon-close').style.display=open?'':'none';
   document.body.style.overflow=open?'hidden':'';document.documentElement.style.overflow=open?'hidden':'';
+  /* Audit #6 F6-P1-2 (7 Dec 2026): pin the header while the menu is open — the scroll lock breaks sticky and hides the header + X toggle off-screen. */
+  if(bar)bar.classList.toggle('menu-open',open);
   if(open){var first=menu.querySelector('a, input, button');if(first)first.focus({ preventScroll: true });}
   else{menuBtn.focus({ preventScroll: true });}
 }
@@ -531,12 +533,13 @@ document.addEventListener('keydown',function(e){if(e.key!=='Tab'||menu.hidden)re
 document.querySelectorAll('.nav-has-dropdown').forEach(function(wrap){
   var parent=wrap.querySelector('a'),panel=wrap.querySelector('.nav-dropdown');
   if(!parent||!panel)return;
-  function setOpen(open){wrap.classList.toggle('is-open',open);parent.setAttribute('aria-expanded',open?'true':'false');}
+  /* Audit #6 F6-P2-1 (7 Dec 2026): Escape also suppresses the :hover display — flipping aria-expanded alone left the panel visible while the mouse still hovered. .esc-suppressed beats :hover in tokens.css; cleared on mouseleave / re-enter / focusout. */
+  function setOpen(open){wrap.classList.toggle('is-open',open);parent.setAttribute('aria-expanded',open?'true':'false');if(open)wrap.classList.remove('esc-suppressed');}
   wrap.addEventListener('mouseenter',function(){setOpen(true);});
-  wrap.addEventListener('mouseleave',function(){setOpen(false);});
-  wrap.addEventListener('focusin',function(){setOpen(true);});
-  wrap.addEventListener('focusout',function(e){if(!wrap.contains(e.relatedTarget))setOpen(false);});
-  wrap.addEventListener('keydown',function(e){if(e.key==='Escape'){setOpen(false);parent.focus({ preventScroll: true });}});
+  wrap.addEventListener('mouseleave',function(){setOpen(false);wrap.classList.remove('esc-suppressed');});
+  wrap.addEventListener('focusin',function(){if(!wrap.classList.contains('esc-suppressed'))setOpen(true);});
+  wrap.addEventListener('focusout',function(e){if(!wrap.contains(e.relatedTarget)){setOpen(false);wrap.classList.remove('esc-suppressed');}});
+  wrap.addEventListener('keydown',function(e){if(e.key==='Escape'){setOpen(false);wrap.classList.add('esc-suppressed');parent.focus({ preventScroll: true });}});
   panel.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){setOpen(false);});});
 });
 document.addEventListener('click',function(e){
@@ -548,7 +551,7 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
   document.querySelectorAll('.nav-has-dropdown.is-open').forEach(function(wrap){
-    wrap.classList.remove('is-open');var p=wrap.querySelector('a');if(p)p.setAttribute('aria-expanded','false');
+    wrap.classList.remove('is-open');wrap.classList.add('esc-suppressed');var p=wrap.querySelector('a');if(p)p.setAttribute('aria-expanded','false');
   });
 });
 /* ---- Search kbd (N10, 6 Dec 2026): Ctrl+K off macOS. ---- */

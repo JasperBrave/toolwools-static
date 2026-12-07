@@ -83,6 +83,13 @@
   .nav-has-dropdown:hover .nav-dropdown,
   .nav-has-dropdown:focus-within .nav-dropdown,
   .nav-has-dropdown.is-open .nav-dropdown { display: block; }
+  /* Audit #6 F6-P2-1 (7 Dec 2026): Escape must hide a hover-opened panel,
+     not just flip aria-expanded — :hover keeps display:block otherwise.
+     .esc-suppressed (added by the Escape handler, cleared on mouseleave /
+     re-enter / focusout) beats :hover / :focus-within / .is-open. */
+  .nav-has-dropdown.esc-suppressed:hover .nav-dropdown,
+  .nav-has-dropdown.esc-suppressed:focus-within .nav-dropdown,
+  .nav-has-dropdown.esc-suppressed.is-open .nav-dropdown { display: none; }
   /* Specificity (0,2,1) on purpose: phase3's .main-nav ul is display:flex
      and .main-nav a carries nav padding, and both load AFTER tokens.css;
      a (0,1,1) rule would lose to them on the homepage and lay the panel
@@ -105,3 +112,10 @@
 @media (max-width: 1279px) {
   .nav-dropdown { display: none; }
 }
+/* Audit #6 F6-P1-2 (7 Dec 2026): while the mobile menu is open the scroll
+   lock (overflow:hidden on body+html) breaks the sticky header, hiding it
+   — and the X close toggle — off-screen when opened from a scrolled
+   position. JS toggles .menu-open on .site-header for the open duration;
+   this pins it. (0,2,0) beats the (0,1,0) .site-header rules in phase3 /
+   tool CSS regardless of load order. */
+.site-header.menu-open { position: fixed; top: 0; left: 0; right: 0; }

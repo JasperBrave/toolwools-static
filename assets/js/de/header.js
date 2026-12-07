@@ -3,6 +3,9 @@
 (function () {
   // Scroll elevation.
   var bar = document.querySelector("[data-header-bar]");
+  // Audit #6 F6-P1-2 (7 Dec 2026): the header element the menu-open class
+  // pins while the menu is open (bar itself is the inner div on tool pages).
+  var headerEl = bar ? bar.closest(".site-header") : null;
   function onScroll() {
     if (bar) bar.classList.toggle("scrolled", window.scrollY > 4);
   }
@@ -29,6 +32,9 @@
     toggle.innerHTML = open ? closeIcon : menuIcon;
     document.body.style.overflow = open ? "hidden" : "";
     document.documentElement.style.overflow = open ? "hidden" : "";
+    // Audit #6 F6-P1-2: pin the header while the menu is open — the scroll
+    // lock breaks sticky and hides the header + X toggle off-screen.
+    if (headerEl) headerEl.classList.toggle("menu-open", open);
     if (open) {
       var first = nav.querySelector("a, input, button");
       if (first) first.focus({ preventScroll: true });
@@ -92,18 +98,24 @@
     var parent = wrap.querySelector("a");
     var panel = wrap.querySelector(".nav-dropdown");
     if (!parent || !panel) return;
+    // Audit #6 F6-P2-1 (7 Dec 2026): Escape also suppresses the :hover
+    // display — flipping aria-expanded alone left the panel visible while
+    // the mouse still hovered. .esc-suppressed beats :hover in tokens.css
+    // and is cleared on mouseleave / re-enter / focusout, so the panel
+    // reopens normally afterwards.
     function setOpen(open) {
       wrap.classList.toggle("is-open", open);
       parent.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) wrap.classList.remove("esc-suppressed");
     }
     wrap.addEventListener("mouseenter", function () { setOpen(true); });
-    wrap.addEventListener("mouseleave", function () { setOpen(false); });
-    wrap.addEventListener("focusin", function () { setOpen(true); });
+    wrap.addEventListener("mouseleave", function () { setOpen(false); wrap.classList.remove("esc-suppressed"); });
+    wrap.addEventListener("focusin", function () { if (!wrap.classList.contains("esc-suppressed")) setOpen(true); });
     wrap.addEventListener("focusout", function (e) {
-      if (!wrap.contains(e.relatedTarget)) setOpen(false);
+      if (!wrap.contains(e.relatedTarget)) { setOpen(false); wrap.classList.remove("esc-suppressed"); }
     });
     wrap.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { setOpen(false); parent.focus({ preventScroll: true }); }
+      if (e.key === "Escape") { setOpen(false); wrap.classList.add("esc-suppressed"); parent.focus({ preventScroll: true }); }
     });
     panel.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () { setOpen(false); });
@@ -129,6 +141,7 @@
     if (e.key !== "Escape") return;
     document.querySelectorAll(".nav-has-dropdown.is-open").forEach(function (wrap) {
       wrap.classList.remove("is-open");
+      wrap.classList.add("esc-suppressed");
       var parent = wrap.querySelector("a");
       if (parent) parent.setAttribute("aria-expanded", "false");
     });
