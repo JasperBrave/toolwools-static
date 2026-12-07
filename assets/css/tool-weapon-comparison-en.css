@@ -521,6 +521,22 @@ ul, ol { margin: 0; }
   font-size: 1rem; line-height: 1.6; color: var(--color-text-secondary);
   max-width: var(--measure-body); padding-bottom: 20px;
 }
+/* Details/summary FAQ variant (A-P1-2, audit #7): pages whose FAQ uses
+   <details><summary> with no class had no summary rule — native disclosure
+   triangle showed and the chevron wrapped. Mirrors the styled
+   .faq-list details > summary rule in tool-guides-*.css. */
+.faq-list details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  min-height: 56px; padding: var(--space-4) 0; cursor: pointer; list-style: none;
+}
+.faq-list details > summary::-webkit-details-marker { display: none; }
+.faq-list details > summary::marker { display: none; }
+.faq-list details > summary h3,
+.faq-list details > summary > span:first-child {
+  font-size: 1rem; font-weight: 600; color: var(--color-text); line-height: 1.4; text-align: left; flex: 1;
+}
+.faq-list details > summary svg { width: 20px; height: 20px; flex: none; color: var(--color-text-secondary); transition: transform var(--duration-fast) var(--ease-out); }
+.faq-list details[open] > summary svg { transform: rotate(180deg); }
 
 /* ---------- Glossary ---------- */
 .glossary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin: 0; }

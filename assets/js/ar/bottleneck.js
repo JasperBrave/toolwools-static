@@ -1,12 +1,12 @@
 // bottleneck.js — GTA 6 Bottleneck Calculator page logic.
 // Uses the ported engine (assets/js/engines/bottleneck-engine.js) with the
 // same defaults as the source route (src/routes/tools.bottleneck-calculator.tsx):
-// RTX 4070 + Ryzen 5 5600X at 1440p, GTA Online. Compare rig defaults to
+// RTX 4070 + Ryzen 5 5600X at 1440p, Story Mode. Compare rig defaults to
 // RTX 4080 + Ryzen 7 7700X. State lives in the URL (?gpu=&cpu=&res=&mode=,
 // plus &compare=1&gpu2=&cpu2=) so results are shareable and reload-safe.
 import { GPUS, CPUS, WORKLOAD_META, computeBalance, suggestUpgrade, verdictLabelOf } from "../engines/ar/bottleneck-engine.js";
 
-var DEFAULTS = { gpu: "rtx-4070", cpu: "r5-5600x", res: "1440p", mode: "online", gpu2: "rtx-4080", cpu2: "r7-7700x" };
+var DEFAULTS = { gpu: "rtx-4070", cpu: "r5-5600x", res: "1440p", mode: "story", gpu2: "rtx-4080", cpu2: "r7-7700x" };
 var RES_LIST = ["1080p", "1440p", "4K"];
 var MODE_LIST = ["story", "online", "stream"];
 
