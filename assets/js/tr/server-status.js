@@ -8,7 +8,7 @@
 // durumu "Check unavailable — see official page" gösterir, asla yeşil değil.
 
 var DATA = {
-  "checkedAt": "2026-12-08T07:30:00Z",
+  "checkedAt": "2026-12-09T07:30:00Z",
   "checkedBy": "ToolWools",
   "services": [
     {
