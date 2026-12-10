@@ -11,7 +11,7 @@ var DATA = {
     "rosterBase": 53,
     "weapons": 53
   },
-  "lastChecked": "2026-11-24",
+  "lastChecked": "2026-12-10",
   "version": "1.0.0",
   "weapons": [
     {

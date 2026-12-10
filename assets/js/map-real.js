@@ -260,8 +260,8 @@
           '" style="--mc:' +
           color +
           '"><span class="map-real-region-dot"></span></span>',
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
+        iconSize: [40, 40],
+        iconAnchor: [20, 20],
       });
     }
 
@@ -290,15 +290,17 @@
         // anchors; see real-map-build.md). Default "top"; "right"/"left"
         // put the label east/west of the marker, "bottom" below it.
         // Offsets keep the label clear of the ring.
+        // G9-P3-3 (10 Dec 2026): marker 28px -> 40px, so each offset grows
+        // by the 6px radius delta to keep the same clearance.
         var labelDir = item.labelDir || "top";
         var labelOffset =
           labelDir === "right"
-            ? [12, 0]
+            ? [18, 0]
             : labelDir === "bottom"
-              ? [0, 12]
+              ? [0, 18]
               : labelDir === "left"
-                ? [-12, 0]
-                : [0, -14];
+                ? [-18, 0]
+                : [0, -20];
         marker.bindTooltip(item.name, {
           permanent: true,
           direction: labelDir,

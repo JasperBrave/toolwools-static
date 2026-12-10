@@ -11,7 +11,7 @@ var DATA = {
     "rosterBase": 277,
     "vehicles": 115
   },
-  "lastChecked": "2026-11-24",
+  "lastChecked": "2026-12-10",
   "vehicles": [
     {
       "aliases": [],
