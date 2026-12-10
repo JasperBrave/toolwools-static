@@ -8,7 +8,7 @@
 // "Check unavailable — see official page"، وليس اللون الأخضر أبدًا.
 
 var DATA = {
-  "checkedAt": "2026-12-09T07:30:00Z",
+  "checkedAt": "2026-12-10T07:30:00Z",
   "checkedBy": "ToolWools",
   "services": [
     {
