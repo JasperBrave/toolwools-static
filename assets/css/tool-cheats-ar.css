@@ -1,0 +1,23 @@
+/*! ToolWools - GTA 6 cheats pages, AR locale overlay (12 Dec 2026).
+   Shares the EN shell and tool-cheats-en.css; this file holds only
+   locale-only rules. RTL mirroring for the absolutely positioned /
+   directional pieces (copied from the RTL block in
+   assets/css/tool-fps-ar.css, adapted to what the cheats base actually
+   uses — see notes). Most mirroring comes free from dir=rtl flex
+   flipping plus the logical properties already in the base.
+   NOT copied from the FPS AR RTL block, deliberately:
+   - consent-banner: the cheats base positions it symmetric (left AND
+     right) at every width, so no RTL override is needed; the FPS AR
+     rule (right:auto; left:var(--space-6) at >=768px) was written
+     against a different base and would un-stretch the banner.
+   - table-scroll / .table-wrap::after: the cheats base uses the Fix 3
+     symmetric 4-layer gradient cue, which mirrors automatically in
+     RTL (verified in EN and AR at 375px); the FPS AR box-shadow rule
+     predates Fix 3 and would conflict. .table-wrap is not used by
+     cheats pages at all. */
+[dir="rtl"] .lang-menu-list { right: auto; left: 0; }
+[dir="rtl"] .skip-link { left: auto; right: var(--space-4); }
+[dir="rtl"] .footer-col-badge { margin-left: 0; margin-right: 6px; }
+@media (min-width: 1280px) {
+  [dir="rtl"] .tool-body .steps-grid.cols-3 .step-number { margin-left: 0; margin-right: -6px; }
+}

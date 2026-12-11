@@ -1,10 +1,11 @@
 // add-to-calendar.js — Lembrete de Data de Lançamento do GTA 6 page logic.
 // Uses the ported calendar engine (assets/js/engines/calendar-engine.js).
-// Launch instant comes from the shared constant (window.TOOLWOOLS_LAUNCH_UTC,
-// set by assets/js/launch.js); the engine default is the same instant (M10).
+// Launch instant is per-timezone (midnight local 19 Nov 2026; US/Canada
+// store region: midnight Eastern) via launchInstantIsoForTz(tz) from the
+// engine. Calendar links are regenerated whenever the timezone changes.
 // Static HTML ships precomputed countdown numbers so the first paint never
 // shows "--" (AUDIT FIX H6); this script then ticks the timer live.
-import { LAUNCH_UTC, REGIONS, buildIcs, computeCountdown, formatInTz, googleCalendarUrl, localClock, offsetLabel, outlookUrl, yahooUrl } from "../engines/pt/calendar-engine.js";
+import { launchInstantIsoForTz, REGIONS, buildIcs, computeCountdown, formatInTz, googleCalendarUrl, localClock, offsetLabel, outlookUrl, yahooUrl } from "../engines/pt/calendar-engine.js";
 import { L } from "./l10n.js";
 
 var CITY = { "America/Los_Angeles": "Los Angeles", "America/New_York": "Nova Iorque", "America/Sao_Paulo": "São Paulo", "Europe/London": "Londres", "Europe/Berlin": "Berlim", "Europe/Istanbul": "Istambul", "Asia/Dubai": "Dubai", "Asia/Karachi": "Carachi", "Asia/Kolkata": "Nova Deli", "Asia/Jakarta": "Jacarta", "Asia/Singapore": "Singapura", "Asia/Tokyo": "Tóquio", "Australia/Sydney": "Sydney", "Pacific/Auckland": "Auckland" };
@@ -55,8 +56,8 @@ function syncUrl() {
 function renderLocal() {
   var local = $("[data-local-launch]");
   if (local) {
-    try { local.textContent = formatInTz(LAUNCH_UTC, tz); }
-    catch (e) { local.textContent = formatInTz(LAUNCH_UTC, DEFAULT_TZ); }
+    try { local.textContent = formatInTz(launchInstantIsoForTz(tz), tz); }
+    catch (e) { local.textContent = formatInTz(launchInstantIsoForTz(DEFAULT_TZ), DEFAULT_TZ); }
   }
   $all("[data-tz-row]").forEach(function (row) {
     if (row.dataset.tzRow === tz) { row.classList.add("hl-row"); row.setAttribute("aria-current", "true"); }
@@ -66,16 +67,17 @@ function renderLocal() {
   if (linkInput) linkInput.value = shareUrl();
   var live = $("[data-live-region]");
   if (live) {
-    var cd = computeCountdown(new Date(), LAUNCH_UTC);
+    var cd = computeCountdown(new Date(), launchInstantIsoForTz(tz));
     live.textContent = cd.passed
       ? "GTA 6 já está disponível. A janela de lançamento foi aberta."
       : "GTA 6 launches in " + cd.days + " dias, " + cd.hours + " horas, " + cd.minutes + " minutos. No seu fuso horário, isso é " + (local ? local.textContent : "") + ".";
   }
+  syncCalendarLinks();
   syncUrl();
 }
 
 function tick() {
-  var cd = computeCountdown(new Date(), LAUNCH_UTC);
+  var cd = computeCountdown(new Date(), launchInstantIsoForTz(tz));
   var block = $("[data-countdown]");
   if (!block) return;
   var days = $("[data-countdown-days]", block);
@@ -104,13 +106,18 @@ function tick() {
 }
 
 var gcal = $("[data-gcal-link]");
-if (gcal) gcal.href = googleCalendarUrl();
 var outlook = $("[data-outlook-link]");
-if (outlook) outlook.href = outlookUrl();
 var yahoo = $("[data-yahoo-link]");
-if (yahoo) yahoo.href = yahooUrl();
 var apple = $("[data-apple-link]");
-if (apple) apple.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(buildIcs());
+// Calendar links follow the selected timezone: the launch is local
+// midnight 19 Nov 2026 in that timezone (US/Canada: midnight Eastern).
+function syncCalendarLinks() {
+  var iso = launchInstantIsoForTz(tz);
+  if (gcal) gcal.href = googleCalendarUrl(iso);
+  if (outlook) outlook.href = outlookUrl(iso);
+  if (yahoo) yahoo.href = yahooUrl(iso);
+  if (apple) apple.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(buildIcs(iso, undefined, tz));
+}
 
 if (tzSel) tzSel.addEventListener("change", function () { tz = tzSel.value; renderLocal(); });
 

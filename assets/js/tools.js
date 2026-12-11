@@ -1,5 +1,5 @@
-// Tools index: client-side filter over the full catalogue (24 tools:
-// 24 live + 0 coming-soon). The full list is rendered in the HTML, so the
+// Tools index: client-side filter over the full catalogue (25 tools:
+// 25 live + 0 coming-soon). The full list is rendered in the HTML, so the
 // page works with JavaScript off; this script only filters it. Stagger is
 // rendered inline at build time (L7), never gated on hydration.
 (function () {
@@ -43,7 +43,7 @@
       g.querySelectorAll("[data-tool-card]").forEach(function (c) { if (!c.hidden) anyVisible = true; });
       g.hidden = !anyVisible;
     });
-    if (countEl) countEl.textContent = shown + " of 24 tools \u00b7 " + liveShown + " live";
+    if (countEl) countEl.textContent = shown + " of 25 tools \u00b7 " + liveShown + " live";
     if (emptyEl) emptyEl.hidden = shown !== 0;
     if (headingEl) headingEl.textContent = q ? 'Results for "' + q + '"' : platform === "coming-soon" ? "Coming soon" : platform === "live" ? "Live tools" : "All tools";
     var url = new URL(window.location.href);

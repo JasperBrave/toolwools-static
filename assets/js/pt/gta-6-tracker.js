@@ -1,11 +1,11 @@
 // gta-6-tracker.js — Rastreador de Lançamento do GTA 6 page logic.
-// The launch instant (19 de nov de 2026 05:00 UTC) has passed, so the countdown
+// The launch instant (19 de nov de 2026 midnight local time) has passed, so the countdown
 // renders once in its launched state; there is no ticking timer anymore. The timezone picker (?tz=) shows the launch
 // moment in local time; the choice is stored in the URL so a shared link opens
 // with the same timezone. There is no live feed behind this page: the status
 // card tracks the confirmed milestones listed in the page, and every
 // unconfirmed date on the page is labelled expected.
-import { LAUNCH_UTC, REGIONS, computeCountdown, formatInTz } from "/assets/js/engines/pt/calendar-engine.js";
+import { launchInstantIsoForTz, REGIONS, computeCountdown, formatInTz } from "/assets/js/engines/pt/calendar-engine.js";
 
 function $(sel, root) { return (root || document).querySelector(sel); }
 function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -65,20 +65,18 @@ function regionLabel(value) {
 function renderLaunchLocal() {
   var el = $("[data-launch-local]");
   if (!el) return;
-  var local = tz === "UTC"
-    ? "19 de nov de 2026, 05:00 UTC"
-    : formatInTz(LAUNCH_UTC, tz);
-  if (local === "19 de nov de 2026, 05:00 UTC") {
-    el.textContent = "Launch: 19 de nov de 2026, 05:00 UTC.";
+  var local = formatInTz(launchInstantIsoForTz(tz), tz);
+  if (tz === "UTC") {
+    el.textContent = "Launch: " + local + ".";
     return;
   }
-  el.textContent = "Launch: 19 de nov de 2026, 05:00 UTC, " + local + " in " + regionLabel(tz) + ".";
+  el.textContent = "Launch: " + local + " in " + regionLabel(tz) + ".";
 }
 
 var lastAnnouncedMinute = null;
 
 function renderCountdown() {
-  var c = computeCountdown(new Date(), LAUNCH_UTC);
+  var c = computeCountdown(new Date(), launchInstantIsoForTz(tz));
   var daysEl = $("[data-cd-days]");
   var hoursEl = $("[data-cd-hours]");
   var minsEl = $("[data-cd-minutes]");
@@ -95,13 +93,13 @@ function renderCountdown() {
   if (lastAnnouncedMinute !== c.minutes || c.passed) {
     lastAnnouncedMinute = c.minutes;
     var sentence = c.passed
-      ? "GTA 6 foi lançado. 19 de nov de 2026 às 05:00 UTC já passou."
+      ? "GTA 6 foi lançado. 19 de nov de 2026 à meia-noite hora local já passou."
       : "Faltam " + c.days + " dias, " + c.hours + " horas, " + c.minutes + " minutos para o lançamento do GTA 6.";
     var live = $("[data-live-region]");
     if (live) live.textContent = sentence;
     var tldrText = $("[data-tldr-text]");
     if (tldrText && !c.passed) {
-      tldrText.textContent = "O GTA 6 lançou em 19 nov 2026 às 05:00 UTC. O pré-carregamento ocorreu 48-72 horas antes do lançamento.";
+      tldrText.textContent = "O GTA 6 lançou em 19 nov 2026 à meia-noite hora local. O pré-carregamento ocorreu 48-72 horas antes do lançamento.";
     }
     var tldrLabel = $("[data-tldr-label]");
     if (tldrLabel) {
@@ -146,7 +144,7 @@ function refreshShareLinks() {
   var xLink = $("[data-share-x]");
   if (xLink) {
     xLink.href = "https://twitter.com/intent/tweet?text=" +
-      encodeURIComponent("O GTA 6 lançou em 19 de nov de 2026 às 05:00 UTC. Marcos de lançamento e janelas de pré-carregamento concluídas no ToolWools.") +
+      encodeURIComponent("GTA 6 foi lançado em 19 de novembro de 2026 às meia-noite hora local. Marcos de lançamento e janelas de pré-carregamento concluídas no ToolWools.") +
       "&url=" + encodeURIComponent(url);
   }
   var redditLink = $("[data-share-reddit]");

@@ -11,7 +11,12 @@
 // (Standard only; Ultimate digital-only). Disc channels removed, a
 // "Retailer code-in-a-box" channel added, resale preference removed.
 
-export const LAUNCH_UTC = "2026-11-19T05:00:00Z";
+// The US store-region launch instant (midnight Eastern, 19 Nov 2026).
+// NOT a global instant: GTA 6 unlocked at midnight LOCAL time in each
+// region; the US and Canada unlocked as one store region at midnight
+// Eastern (verified 11 Dec 2026). The JS timeline below is region-aware,
+// so this constant is kept only as a named reference instant.
+export const LAUNCH_ET_UTC = "2026-11-19T05:00:00Z";
 export const PLATFORMS = [
   {
     id: "ps5",
@@ -148,6 +153,9 @@ function adjustedAxes(channel, platform, region, edition) {
 }
 const clamp = (n) => Math.max(0, Math.min(10, Math.round(n * 10) / 10));
 function timeline(platform, region) {
+  // The US and Canada behaved as one store region unlocking at midnight
+  // Eastern; every other region unlocked at midnight local time.
+  const usStoreRegion = region.id === "us" || region.id === "ca";
   return [
     {
       id: "preload",
@@ -168,9 +176,11 @@ function timeline(platform, region) {
     {
       id: "launch",
       label: "Sortie",
-      when: "19 novembre 2026, minuit ET",
+      when: usStoreRegion
+        ? "19 novembre 2026, minuit de l'Est"
+        : "19 novembre 2026, minuit heure locale",
       iso: "2026-11-19",
-      detail: "Le déblocage est simultané dans le monde entier à 00:00 ET.",
+      detail: "GTA 6 s'est débloqué le 19 nov. 2026 à minuit heure locale dans chaque région ; les É.-U. se sont débloqués comme une seule région à minuit de l'Est.",
       confidence: "confirmed"
     }
   ];

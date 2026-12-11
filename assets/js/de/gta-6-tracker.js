@@ -1,11 +1,11 @@
 // gta-6-tracker.js — GTA 6 Launch Tracker page logic.
-// The launch instant (Nov 19, 2026 05:00 UTC) has passed, so the countdown
+// The launch instant (Nov 19, 2026 midnight local time) has passed, so the countdown
 // renders once in its launched state; there is no ticking timer anymore. The timezone picker (?tz=) shows the launch
 // moment in local time; the choice is stored in the URL so a shared link opens
 // with the same timezone. There is no live feed behind this page: the status
 // card tracks the confirmed milestones listed in the page, and every
 // unconfirmed date on the page is labelled expected.
-import { LAUNCH_UTC, REGIONS, computeCountdown, formatInTz as formatInTzEn } from "../engines/de/calendar-engine.js";
+import { launchInstantIsoForTz, REGIONS, computeCountdown, formatInTz as formatInTzEn } from "../engines/de/calendar-engine.js";
 
 var CITY = { "America/Los_Angeles": "Los Angeles", "America/New_York": "New York", "America/Sao_Paulo": "São Paulo", "Europe/London": "London", "Europe/Berlin": "Berlin", "Europe/Istanbul": "Istanbul", "Asia/Dubai": "Dubai", "Asia/Karachi": "Karachi", "Asia/Kolkata": "Neu-Delhi", "Asia/Jakarta": "Jakarta", "Asia/Singapore": "Singapur", "Asia/Tokyo": "Tokio", "Australia/Sydney": "Sydney", "Pacific/Auckland": "Auckland" };
 var COUNTRY = { "America/Los_Angeles": "USA", "America/New_York": "USA", "America/Sao_Paulo": "Brasilien", "Europe/London": "UK", "Europe/Berlin": "Deutschland", "Europe/Istanbul": "Türkei", "Asia/Dubai": "VAE", "Asia/Karachi": "Pakistan", "Asia/Kolkata": "Indien", "Asia/Jakarta": "Indonesien", "Asia/Singapore": "Singapur", "Asia/Tokyo": "Japan", "Australia/Sydney": "Australien", "Pacific/Auckland": "Neuseeland" };
@@ -71,20 +71,18 @@ function regionLabel(value) {
 function renderLaunchLocal() {
   var el = $("[data-launch-local]");
   if (!el) return;
-  var local = tz === "UTC"
-    ? "19. Nov. 2026, 05:00 Uhr UTC"
-    : formatInTz(LAUNCH_UTC, tz);
-  if (local === "19. Nov. 2026, 05:00 Uhr UTC") {
-    el.textContent = "Launch: 19. Nov. 2026, 05:00 Uhr UTC.";
+  var local = formatInTz(launchInstantIsoForTz(tz), tz);
+  if (tz === "UTC") {
+    el.textContent = "Launch: " + local + ".";
     return;
   }
-  el.textContent = "Launch: 19. Nov. 2026, 05:00 Uhr UTC, " + local + " in " + regionLabel(tz) + ".";
+  el.textContent = "Launch: " + local + " in " + regionLabel(tz) + ".";
 }
 
 var lastAnnouncedMinute = null;
 
 function renderCountdown() {
-  var c = computeCountdown(new Date(), LAUNCH_UTC);
+  var c = computeCountdown(new Date(), launchInstantIsoForTz(tz));
   var daysEl = $("[data-cd-days]");
   var hoursEl = $("[data-cd-hours]");
   var minsEl = $("[data-cd-minutes]");
@@ -101,13 +99,13 @@ function renderCountdown() {
   if (lastAnnouncedMinute !== c.minutes || c.passed) {
     lastAnnouncedMinute = c.minutes;
     var sentence = c.passed
-      ? "GTA 6 ist gestartet. 19. Nov. 2026 um 05:00 Uhr UTC ist vorbei."
+      ? "GTA 6 ist gestartet. Der 19. Nov. 2026 um Mitternacht Ortszeit ist vorbei."
       : "GTA 6 startet in " + c.days + " Tagen, " + c.hours + " Stunden, " + c.minutes + " Minuten.";
     var live = $("[data-live-region]");
     if (live) live.textContent = sentence;
     var tldrText = $("[data-tldr-text]");
     if (tldrText && !c.passed) {
-      tldrText.textContent = "GTA 6 startete am 19. Nov. 2026 um 05:00 Uhr UTC. Der Preload lief 48–72 Stunden vor Launch.";
+      tldrText.textContent = "GTA 6 startete am 19. Nov. 2026 um Mitternacht Ortszeit. Der Preload lief 48–72 Stunden vor Launch.";
     }
     var tldrLabel = $("[data-tldr-label]");
     if (tldrLabel) {
@@ -152,7 +150,7 @@ function refreshShareLinks() {
   var xLink = $("[data-share-x]");
   if (xLink) {
     xLink.href = "https://twitter.com/intent/tweet?text=" +
-      encodeURIComponent("GTA 6 startete am 19. Nov. 2026 um 05:00 Uhr UTC. Launch-Meilensteine und abgeschlossene Preload-Fenster auf ToolWools.") +
+      encodeURIComponent("GTA 6 ist am 19. November 2026 um Mitternacht Ortszeit erschienen. Launch-Meilensteine und abgeschlossene Preload-Fenster auf ToolWools.") +
       "&url=" + encodeURIComponent(url);
   }
   var redditLink = $("[data-share-reddit]");

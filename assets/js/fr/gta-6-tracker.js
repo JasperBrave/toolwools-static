@@ -1,11 +1,11 @@
 // gta-6-tracker.js — GTA 6 Launch Tracker page logic.
-// The launch instant (Nov 19, 2026 05:00 UTC) has passed, so the countdown
+// The launch instant (Nov 19, 2026 midnight local time) has passed, so the countdown
 // renders once in its launched state; there is no ticking timer anymore. The timezone picker (?tz=) shows the launch
 // moment in local time; the choice is stored in the URL so a shared link opens
 // with the same timezone. There is no live feed behind this page: the status
 // card tracks the confirmed milestones listed in the page, and every
 // unconfirmed date on the page is labelled expected.
-import { LAUNCH_UTC, REGIONS, computeCountdown, formatInTz as formatInTzEn } from "../engines/fr/calendar-engine.js";
+import { launchInstantIsoForTz, REGIONS, computeCountdown, formatInTz as formatInTzEn } from "../engines/fr/calendar-engine.js";
 
 var CITY = { "America/Los_Angeles": "Los Angeles", "America/New_York": "New York", "America/Sao_Paulo": "São Paulo", "Europe/London": "Londres", "Europe/Berlin": "Berlin", "Europe/Istanbul": "Istanbul", "Asia/Dubai": "Dubaï", "Asia/Karachi": "Karachi", "Asia/Kolkata": "New Delhi", "Asia/Jakarta": "Jakarta", "Asia/Singapore": "Singapour", "Asia/Tokyo": "Tokyo", "Australia/Sydney": "Sydney", "Pacific/Auckland": "Auckland" };
 var COUNTRY = { "America/Los_Angeles": "États-Unis", "America/New_York": "États-Unis", "America/Sao_Paulo": "Brésil", "Europe/London": "Royaume-Uni", "Europe/Berlin": "Allemagne", "Europe/Istanbul": "Turquie", "Asia/Dubai": "ÉAU", "Asia/Karachi": "Pakistan", "Asia/Kolkata": "Inde", "Asia/Jakarta": "Indonésie", "Asia/Singapore": "Singapour", "Asia/Tokyo": "Japon", "Australia/Sydney": "Australie", "Pacific/Auckland": "Nouvelle-Zélande" };
@@ -71,20 +71,18 @@ function regionLabel(value) {
 function renderLaunchLocal() {
   var el = $("[data-launch-local]");
   if (!el) return;
-  var local = tz === "UTC"
-    ? "19 nov. 2026, 05 h 00 UTC"
-    : formatInTz(LAUNCH_UTC, tz);
-  if (local === "19 nov. 2026, 05 h 00 UTC") {
-    el.textContent = "Lancement: 19 nov. 2026, 05 h 00 UTC.";
+  var local = formatInTz(launchInstantIsoForTz(tz), tz);
+  if (tz === "UTC") {
+    el.textContent = "Lancement: " + local + ".";
     return;
   }
-  el.textContent = "Lancement: 19 nov. 2026, 05 h 00 UTC, " + local + " dans " + regionLabel(tz) + ".";
+  el.textContent = "Lancement: " + local + " dans " + regionLabel(tz) + ".";
 }
 
 var lastAnnouncedMinute = null;
 
 function renderCountdown() {
-  var c = computeCountdown(new Date(), LAUNCH_UTC);
+  var c = computeCountdown(new Date(), launchInstantIsoForTz(tz));
   var daysEl = $("[data-cd-days]");
   var hoursEl = $("[data-cd-hours]");
   var minsEl = $("[data-cd-minutes]");
@@ -101,13 +99,13 @@ function renderCountdown() {
   if (lastAnnouncedMinute !== c.minutes || c.passed) {
     lastAnnouncedMinute = c.minutes;
     var sentence = c.passed
-      ? "GTA 6 est sorti. Le 19 nov. 2026 à 05 h 00 UTC est passé."
+      ? "GTA 6 est sorti. Le 19 nov. 2026 à minuit heure locale est passé."
       : "GTA 6 sort dans " + c.days + " jours, " + c.hours + " heures, " + c.minutes + " minutes.";
     var live = $("[data-live-region]");
     if (live) live.textContent = sentence;
     var tldrText = $("[data-tldr-text]");
     if (tldrText && !c.passed) {
-      tldrText.textContent = "GTA 6 est sorti le 19 nov. 2026 à 05 h 00 UTC. Le préchargement a eu lieu 48 à 72 heures avant le lancement.";
+      tldrText.textContent = "GTA 6 est sorti le 19 nov. 2026 à minuit heure locale. Le préchargement a eu lieu 48 à 72 heures avant le lancement.";
     }
     var tldrLabel = $("[data-tldr-label]");
     if (tldrLabel) {
@@ -152,7 +150,7 @@ function refreshShareLinks() {
   var xLink = $("[data-share-x]");
   if (xLink) {
     xLink.href = "https://twitter.com/intent/tweet?text=" +
-      encodeURIComponent("GTA 6 est sorti le 19 nov. 2026 à 05 h 00 UTC. Jalons de lancement et fenêtres de préchargement terminées sur ToolWools.") +
+      encodeURIComponent("GTA 6 est sorti le 19 novembre 2026 à minuit heure locale. Jalons de lancement et fenêtres de préchargement terminées sur ToolWools.") +
       "&url=" + encodeURIComponent(url);
   }
   var redditLink = $("[data-share-reddit]");

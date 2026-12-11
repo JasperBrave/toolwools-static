@@ -1,19 +1,20 @@
 // add-to-calendar.js — GTA 6 Release Date Reminder page logic.
 // Uses the ported calendar engine (assets/js/engines/calendar-engine.js).
-// Launch instant comes from the shared constant (window.TOOLWOOLS_LAUNCH_UTC,
-// set by assets/js/launch.js); the engine default is the same instant (M10).
+// Launch instant is per-timezone (midnight local 19 Nov 2026; US/Canada
+// store region: midnight Eastern) via launchInstantIsoForTz(tz) from the
+// engine. Calendar links are regenerated whenever the timezone changes.
 // Static HTML ships precomputed countdown numbers so the first paint never
 // shows "--" (AUDIT FIX H6); this script then ticks the timer live.
-import { LAUNCH_UTC, REGIONS, buildIcs as buildIcsEn, computeCountdown, formatInTz as formatInTzEn, googleCalendarUrl as googleCalendarUrlEn, localClock, offsetLabel, outlookUrl as outlookUrlEn, yahooUrl as yahooUrlEn, computeRange, toGCalStamp } from "../engines/tr/calendar-engine.js";
+import { launchInstantIsoForTz, REGIONS, buildIcs as buildIcsEn, computeCountdown, formatInTz as formatInTzEn, googleCalendarUrl as googleCalendarUrlEn, localClock, offsetLabel, outlookUrl as outlookUrlEn, yahooUrl as yahooUrlEn, computeRange, toGCalStamp } from "../engines/tr/calendar-engine.js";
 
 var CITY = { "America/Los_Angeles": "Los Angeles", "America/New_York": "New York", "America/Sao_Paulo": "São Paulo", "Europe/London": "Londra", "Europe/Berlin": "Berlin", "Europe/Istanbul": "İstanbul", "Asia/Dubai": "Dubai", "Asia/Karachi": "Karaçi", "Asia/Kolkata": "Yeni Delhi", "Asia/Jakarta": "Cakarta", "Asia/Singapore": "Singapur", "Asia/Tokyo": "Tokyo", "Australia/Sydney": "Sidney", "Pacific/Auckland": "Auckland" };
 function formatInTz(isoUtc, tz) { var d = new Date(isoUtc); return new Intl.DateTimeFormat("tr-TR", { timeZone: tz, weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(d); }
 var EVENT_TITLE_TR = "GTA 6 Çıkışı";
 var EVENT_DESC_TR = "Grand Theft Auto VI dünya genelinde açılıyor. ToolWools hatırlatması (https://toolwools.com/tr/tools/add-to-calendar).";
-function googleCalendarUrl() { var r = computeRange(); var p = new URLSearchParams({ action: "TEMPLATE", text: EVENT_TITLE_TR, dates: toGCalStamp(r.start) + "/" + toGCalStamp(r.end), details: EVENT_DESC_TR, location: "Rockstar Games" }); return "https://calendar.google.com/calendar/render?" + p.toString(); }
-function outlookUrl() { var r = computeRange(); var p = new URLSearchParams({ path: "/calendar/action/compose", rru: "addevent", subject: EVENT_TITLE_TR, body: EVENT_DESC_TR, location: "Rockstar Games", startdt: r.start.toISOString(), enddt: r.end.toISOString() }); return "https://outlook.live.com/calendar/0/deeplink/compose?" + p.toString(); }
-function yahooUrl() { var r = computeRange(); var p = new URLSearchParams({ v: "60", title: EVENT_TITLE_TR, st: toGCalStamp(r.start), et: toGCalStamp(r.end), desc: EVENT_DESC_TR, in_loc: "Rockstar Games" }); return "https://calendar.yahoo.com/?" + p.toString(); }
-function buildIcs() { return buildIcsEn().replace("GTA 6 Launch", EVENT_TITLE_TR).replace("Grand Theft Auto VI unlocks worldwide. Reminder from ToolWools (https://toolwools.com/tools/add-to-calendar).", EVENT_DESC_TR).replace("GTA 6 unlocks in 24 hours", "GTA 6, 24 saat içinde açılıyor").replace("GTA 6 unlocks in 1 hour", "GTA 6, 1 saat içinde açılıyor").replace("//GTA 6 Reminder//EN", "//GTA 6 Reminder//TR"); }
+function googleCalendarUrl(iso) { var r = computeRange(iso); var p = new URLSearchParams({ action: "TEMPLATE", text: EVENT_TITLE_TR, dates: toGCalStamp(r.start) + "/" + toGCalStamp(r.end), details: EVENT_DESC_TR, location: "Rockstar Games" }); return "https://calendar.google.com/calendar/render?" + p.toString(); }
+function outlookUrl(iso) { var r = computeRange(iso); var p = new URLSearchParams({ path: "/calendar/action/compose", rru: "addevent", subject: EVENT_TITLE_TR, body: EVENT_DESC_TR, location: "Rockstar Games", startdt: r.start.toISOString(), enddt: r.end.toISOString() }); return "https://outlook.live.com/calendar/0/deeplink/compose?" + p.toString(); }
+function yahooUrl(iso) { var r = computeRange(iso); var p = new URLSearchParams({ v: "60", title: EVENT_TITLE_TR, st: toGCalStamp(r.start), et: toGCalStamp(r.end), desc: EVENT_DESC_TR, in_loc: "Rockstar Games" }); return "https://calendar.yahoo.com/?" + p.toString(); }
+function buildIcs(iso, tz) { return buildIcsEn(iso, undefined, tz).replace("GTA 6 Launch", EVENT_TITLE_TR).replace("Grand Theft Auto VI unlocks worldwide. Reminder from ToolWools (https://toolwools.com/tools/add-to-calendar).", EVENT_DESC_TR).replace("GTA 6 unlocks in 24 hours", "GTA 6, 24 saat içinde açılıyor").replace("GTA 6 unlocks in 1 hour", "GTA 6, 1 saat içinde açılıyor").replace("//GTA 6 Reminder//EN", "//GTA 6 Reminder//TR"); }
 
 function $(sel, root) { return (root || document).querySelector(sel); }
 function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -61,8 +62,8 @@ function syncUrl() {
 function renderLocal() {
   var local = $("[data-local-launch]");
   if (local) {
-    try { local.textContent = formatInTz(LAUNCH_UTC, tz); }
-    catch (e) { local.textContent = formatInTz(LAUNCH_UTC, DEFAULT_TZ); }
+    try { local.textContent = formatInTz(launchInstantIsoForTz(tz), tz); }
+    catch (e) { local.textContent = formatInTz(launchInstantIsoForTz(DEFAULT_TZ), DEFAULT_TZ); }
   }
   $all("[data-tz-row]").forEach(function (row) {
     if (row.dataset.tzRow === tz) { row.classList.add("hl-row"); row.setAttribute("aria-current", "true"); }
@@ -72,16 +73,17 @@ function renderLocal() {
   if (linkInput) linkInput.value = shareUrl();
   var live = $("[data-live-region]");
   if (live) {
-    var cd = computeCountdown(new Date(), LAUNCH_UTC);
+    var cd = computeCountdown(new Date(), launchInstantIsoForTz(tz));
     live.textContent = cd.passed
       ? "GTA 6 yayında. Çıkış penceresi açıldı."
       : "GTA 6 " + cd.days + " gün, " + cd.hours + " saat, " + cd.minutes + " dakika içinde çıkıyor. Sizin saat diliminizde bu, " + (local ? local.textContent : "") + " demek.";
   }
+  syncCalendarLinks();
   syncUrl();
 }
 
 function tick() {
-  var cd = computeCountdown(new Date(), LAUNCH_UTC);
+  var cd = computeCountdown(new Date(), launchInstantIsoForTz(tz));
   var block = $("[data-countdown]");
   if (!block) return;
   var days = $("[data-countdown-days]", block);
@@ -110,13 +112,18 @@ function tick() {
 }
 
 var gcal = $("[data-gcal-link]");
-if (gcal) gcal.href = googleCalendarUrl();
 var outlook = $("[data-outlook-link]");
-if (outlook) outlook.href = outlookUrl();
 var yahoo = $("[data-yahoo-link]");
-if (yahoo) yahoo.href = yahooUrl();
 var apple = $("[data-apple-link]");
-if (apple) apple.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(buildIcs());
+// Calendar links follow the selected timezone: the launch is local
+// midnight 19 Nov 2026 in that timezone (US/Canada: midnight Eastern).
+function syncCalendarLinks() {
+  var iso = launchInstantIsoForTz(tz);
+  if (gcal) gcal.href = googleCalendarUrl(iso);
+  if (outlook) outlook.href = outlookUrl(iso);
+  if (yahoo) yahoo.href = yahooUrl(iso);
+  if (apple) apple.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(buildIcs(iso, tz));
+}
 
 if (tzSel) tzSel.addEventListener("change", function () { tz = tzSel.value; renderLocal(); });
 

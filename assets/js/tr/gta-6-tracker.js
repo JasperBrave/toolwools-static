@@ -1,11 +1,11 @@
 // gta-6-tracker.js — GTA 6 Launch Tracker page logic.
-// The launch instant (Nov 19, 2026 05:00 UTC) has passed, so the countdown
+// The launch instant (Nov 19, 2026 midnight local time) has passed, so the countdown
 // renders once in its launched state; there is no ticking timer anymore. The timezone picker (?tz=) shows the launch
 // moment in local time; the choice is stored in the URL so a shared link opens
 // with the same timezone. There is no live feed behind this page: the status
 // card tracks the confirmed milestones listed in the page, and every
 // unconfirmed date on the page is labelled expected.
-import { LAUNCH_UTC, REGIONS, computeCountdown, formatInTz } from "../engines/tr/calendar-engine.js";
+import { launchInstantIsoForTz, REGIONS, computeCountdown, formatInTz } from "../engines/tr/calendar-engine.js";
 
 function $(sel, root) { return (root || document).querySelector(sel); }
 function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -65,20 +65,18 @@ function regionLabel(value) {
 function renderLaunchLocal() {
   var el = $("[data-launch-local]");
   if (!el) return;
-  var local = tz === "UTC"
-    ? "19 Kas 2026, 05:00 UTC"
-    : formatInTz(LAUNCH_UTC, tz);
-  if (local === "19 Kas 2026, 05:00 UTC") {
-    el.textContent = "Çıkış: 19 Kas 2026, 05:00 UTC.";
+  var local = formatInTz(launchInstantIsoForTz(tz), tz);
+  if (tz === "UTC") {
+    el.textContent = "Çıkış: " + local + ".";
     return;
   }
-  el.textContent = "Çıkış: 19 Kas 2026, 05:00 UTC, " + local + " (" + regionLabel(tz) + " saatine göre).";
+  el.textContent = "Çıkış: " + local + " (" + regionLabel(tz) + " saatine göre).";
 }
 
 var lastAnnouncedMinute = null;
 
 function renderCountdown() {
-  var c = computeCountdown(new Date(), LAUNCH_UTC);
+  var c = computeCountdown(new Date(), launchInstantIsoForTz(tz));
   var daysEl = $("[data-cd-days]");
   var hoursEl = $("[data-cd-hours]");
   var minsEl = $("[data-cd-minutes]");
@@ -95,13 +93,13 @@ function renderCountdown() {
   if (lastAnnouncedMinute !== c.minutes || c.passed) {
     lastAnnouncedMinute = c.minutes;
     var sentence = c.passed
-      ? "GTA 6 çıktı. 19 Kas 2026, 05:00 UTC geçti."
+      ? "GTA 6 çıktı. 19 Kas 2026, yerel saatle gece yarısı geçti."
       : "GTA 6 " + c.days + " gün, " + c.hours + " saat, " + c.minutes + " dakika içinde çıkıyor.";
     var live = $("[data-live-region]");
     if (live) live.textContent = sentence;
     var tldrText = $("[data-tldr-text]");
     if (tldrText && !c.passed) {
-      tldrText.textContent = "GTA 6, 19 Kas 2026, 05.00 UTC'de çıktı. Ön yükleme lansmandan 48-72 saat önce gerçekleşti.";
+      tldrText.textContent = "GTA 6, 19 Kas 2026, yerel saatle gece yarısında çıktı. Ön yükleme lansmandan 48-72 saat önce gerçekleşti.";
     }
     var tldrLabel = $("[data-tldr-label]");
     if (tldrLabel) {
@@ -146,7 +144,7 @@ function refreshShareLinks() {
   var xLink = $("[data-share-x]");
   if (xLink) {
     xLink.href = "https://twitter.com/intent/tweet?text=" +
-      encodeURIComponent("GTA 6, 19 Kas 2026 saat 05:00 UTC'de çıktı. Lansman kilometre taşları ve tamamlanan ön yükleme pencereleri ToolWools'ta.") +
+      encodeURIComponent("GTA 6, 19 Kasım 2026'da yerel saatle gece yarısında çıktı. Lansman kilometre taşları ve tamamlanan ön yükleme pencereleri ToolWools'ta.") +
       "&url=" + encodeURIComponent(url);
   }
   var redditLink = $("[data-share-reddit]");

@@ -8,7 +8,7 @@
 // carries an "open" milestone; the timeline below shows the download window,
 // the cancellation cutoff and the launch. Pre-order framing removed.
 // The launch countdown is rendered by the shared countdown.js from
-// window.TOOLWOOLS_LAUNCH_UTC (Nov 19, 2026 05:00 UTC); this file does not
+// window.TOOLWOOLS_LAUNCH (Nov 19, 2026, midnight local time; US/Canada: midnight Eastern); this file does not
 // own the timer.
 import { PLATFORMS, REGIONS, EDITIONS, CHANNELS, AXIS_LABELS, AXIS_DETAIL, CONFIDENCE_LABEL, rankChannels, platformById, regionById, editionById } from "../engines/ar/preorder-engine.js";
 

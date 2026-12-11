@@ -11,7 +11,12 @@
 // (Standard only; Ultimate digital-only). Disc channels removed, a
 // "Retailer code-in-a-box" channel added, resale preference removed.
 
-export const LAUNCH_UTC = "2026-11-19T05:00:00Z";
+// The US store-region launch instant (midnight Eastern, 19 Nov 2026).
+// NOT a global instant: GTA 6 unlocked at midnight LOCAL time in each
+// region; the US and Canada unlocked as one store region at midnight
+// Eastern (verified 11 Dec 2026). The JS timeline below is region-aware,
+// so this constant is kept only as a named reference instant.
+export const LAUNCH_ET_UTC = "2026-11-19T05:00:00Z";
 export const PLATFORMS = [
   {
     id: "ps5",
@@ -148,6 +153,9 @@ function adjustedAxes(channel, platform, region, edition) {
 }
 const clamp = (n) => Math.max(0, Math.min(10, Math.round(n * 10) / 10));
 function timeline(platform, region) {
+  // The US and Canada behaved as one store region unlocking at midnight
+  // Eastern; every other region unlocked at midnight local time.
+  const usStoreRegion = region.id === "us" || region.id === "ca";
   return [
     {
       id: "preload",
@@ -168,9 +176,11 @@ function timeline(platform, region) {
     {
       id: "launch",
       label: "Çıkış",
-      when: "19 Kasım 2026, gece yarısı ET",
+      when: usStoreRegion
+        ? "19 Kasım 2026, Doğu gece yarısı"
+        : "19 Kasım 2026, yerel saatle gece yarısı",
       iso: "2026-11-19",
-      detail: "Kilit açma dünya genelinde 00:00 ET'de eş zamanlıdır.",
+      detail: "GTA 6, 19 Kas 2026'da her bölgede yerel saatle gece yarısı açıldı; ABD tek bir bölge olarak Doğu gece yarısı açıldı.",
       confidence: "confirmed"
     }
   ];

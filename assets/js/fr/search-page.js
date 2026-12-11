@@ -1,4 +1,4 @@
-// /search: client-side search over the static index (24 tools, 2 guides,
+// /search: client-side search over the static index (44 tool entries, 2 guides,
 // 7 reference pages). Same scoring shape as the source search lib: title
 // hits weigh most, then description, then tags. Combobox with listbox,
 // options, and an aria-live status region, as the source has.
@@ -56,7 +56,7 @@
     var kindLabel = { tool: "Outils", guide: "Guides", resource: "Pages de référence" };
     var LIVE_WORD = " live";
     if (summaryEl) {
-      if (!trimmed) summaryEl.textContent = "La recherche couvre 24 outils, 24 en direct et 0 bientôt disponible, ainsi que 2 guides écrits et 7 pages de référence. Choisissez un point de départ ci-dessous ou tapez ce que votre PC doit savoir.";
+      if (!trimmed) summaryEl.textContent = "La recherche couvre 25 outils, 25 en direct et 0 bientôt disponible, ainsi que 19 pages de codes de triche, 2 guides écrits et 7 pages de référence. Choisissez un point de départ ci-dessous ou tapez ce que votre PC doit savoir.";
       else if (!results.length) summaryEl.textContent = "Rien sur le site ne correspond à \"" + trimmed + "\" pour le moment. Des termes matériels comme \"rtx 4070\", \"vram\" ou \"download time\" trouvent le plus.";
       else {
         var best = results[0];
