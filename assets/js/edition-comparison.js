@@ -3,7 +3,7 @@
 // AUDIT FIX H3: Ultimate uplift is 25.0% (99.99 / 79.99), never 42%.
 // State lives in the URL (?platform=&profile=&uplift=&p=&view=) so results
 // are shareable. Defaults match the source route loaderDeps:
-// PlayStation 5, story plus casual online, 30% uplift ceiling.
+// PlayStation 5, story plus extras, 30% uplift ceiling.
 import { EDITIONS, BONUSES, PROFILES, CATEGORY_LABEL, CONFIDENCE_LABEL, PLATFORM_LABEL, evaluateEditions, profileById, platformById } from "/assets/js/engines/edition-engine.js";
 
 var DEFAULTS = { platform: "ps5", profile: "online-casual", uplift: 30, p: [], view: "verdict" };
@@ -173,7 +173,7 @@ function render() {
 
   var shortEl = $("[data-short-answer-text]");
   if (shortEl) {
-    shortEl.innerHTML = "Every GTA 6 edition includes the full story campaign and the full online mode and no tier sells extra story. On " + esc(result.platformLabel) + ", for a " + esc(buyerPhrase(result.profile)) + " with a " + result.upliftTolerance + "% ceiling over Standard, the best value is <strong>" + esc(result.best.edition.label) + "</strong>.";
+    shortEl.innerHTML = "Every GTA 6 edition includes the full story campaign and no edition includes an online mode, because GTA 6 has no online mode. It launched 19 November 2026 at midnight local time in each region (midnight ET in the US), and no tier sells extra story. On " + esc(result.platformLabel) + ", for a " + esc(buyerPhrase(result.profile)) + " with a " + result.upliftTolerance + "% ceiling over Standard, the best value is <strong>" + esc(result.best.edition.label) + "</strong>.";
   }
 
   var out = $("[data-output-panel]");

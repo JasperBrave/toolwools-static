@@ -34,7 +34,7 @@ export const EDITIONS = [
     availability: "nur digital",
     platforms: ["ps5", "xbox"],
     confidence: "confirmed",
-    note: "Das ganze Spiel: volle Story-Kampagne und voller Zugang zum Online-Modus. Jede höhere Stufe sind Boni obendrauf, nie extra Story."
+    note: "Das ganze Spiel: die volle Story-Kampagne, und kein Online-Modus in irgendeiner Edition. Jede höhere Stufe sind Boni obendrauf, nie extra Story."
   },
   {
     id: "ultimate",
@@ -59,21 +59,21 @@ export const BONUSES = [
   },
   {
     id: "full-online",
-    label: "Voller Online-Zugang",
+    label: "Online-Modus",
     category: "storyExtras",
-    editions: ["standard", "ultimate"],
-    value: 10,
+    editions: [],
+    value: 0,
     confidence: "confirmed",
-    detail: "Der Online-Modus ist im Basis-Spiel auf jeder Plattform enthalten. Höhere Stufen beschleunigen deinen Start; sie schalten keine Inhalte frei, die Standard-Spieler durch Spielen nicht erreichen können."
+    detail: "GTA 6 hat keinen Online-Modus, nicht in Standard, nicht in Ultimate und auf keiner Plattform. Keine Edition kann einen hinzufügen."
   },
   {
     id: "cash-mid",
-    label: "Online-Geldspritze",
+    label: "Ingame-Währungs-Zuschuss (gemeldet)",
     category: "cash",
     editions: ["ultimate"],
     value: 6,
     confidence: "reported",
-    detail: "Eine einmalige Ingame-Währungs-Grant für den Online-Charakter. Echt am ersten Tag, irrelevant innerhalb von Wochen für jeden, der regelmäßig spielt, und im Story-Modus gar nichts wert."
+    detail: "Ein einmaliger Ingame-Währungs-Zuschuss, gemeldet. GTA 6 hat keinen Online-Modus, behandle ihn also als unbestätigt: Er würde nur zählen, wenn Rockstar einen Modus hinzufügt, der ihn nutzt, und im Story-Modus ist er nichts wert."
   },
   {
     id: "cash-large",
@@ -82,7 +82,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 8,
     confidence: "reported",
-    detail: "Die Währungs-Grant der obersten Stufe ist der Hauptgrund, warum Grinder hochkaufen. Vergleiche sie mit dem, was derselbe Aufpreis später als Währungs-Pack kauft, denn die Ingame-Economy ist der Ort, wo sie ausgegeben wird."
+    detail: "Der Währungs-Zuschuss der Top-Stufe ist der Hauptgrund, warum Extras-Käufer hochkaufen, falls es ihn gibt. Vergleiche ihn damit, was der gleiche Aufpreis später kauft, und prüfe zuerst, ob die Währung überhaupt genutzt werden kann, weil GTA 6 keinen Online-Modus hat."
   },
   {
     id: "starter-vehicle",
@@ -91,7 +91,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 6,
     confidence: "precedent",
-    detail: "Ein Auto oder zwei, die beim ersten Login in die Online-Garage gegeben werden. GTA V und RDR2 machten beide das. Ehrlich nützlich für die ersten zehn Stunden Online-Spiel, danach kosmetisch."
+    detail: "Ein Auto oder zwei für deine Garage, nach dem Vorbild von GTA V und RDR2. GTA 6 hat keinen Online-Modus, also ist unbestätigt, ob es das gibt und wo die Autos genutzt werden können."
   },
   {
     id: "property-unlock",
@@ -100,7 +100,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 7,
     confidence: "precedent",
-    detail: "Top-Stufen enthielten historisch eine Immobilie oder ein Business, das sonst mehrere Sessions zum Leisten brauchen würde. Das ist der Bonus mit der längsten Nutzungsdauer für Online-Spieler."
+    detail: "Top-Stufen umfassten historisch eine Immobilie oder ein Business, das sonst mehrere Sessions kosten würde, um es sich zu leisten. Das ist der Bonus mit der längsten nützlichen Lebensdauer, falls es ihn gibt; GTA 6 hat keinen Online-Modus, behandle ihn also als Präzedenz, nicht als Versprechen."
   },
   {
     id: "cosmetic-pack",
@@ -136,26 +136,26 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 4,
     confidence: "precedent",
-    detail: "Ein temporärer Boost für Online-Einnahmen oder Belohnungen in den ersten Wochen. Zeitlich begrenzt per Design, also zahlt es sich nur aus, wenn du zum Launch viel spielst."
+    detail: "Ein temporärer Boost für Ingame-Verdienst oder Belohnungen in den ersten Wochen, nach Präzedenz. GTA 6 hat keinen Online-Modus, also ist das unbestätigt und würde sich nur auszahlen, wenn Rockstar einen Modus hinzufügt, der ihn nutzt."
   },
 ];
 export const PROFILES = [
   {
     id: "story-only",
     label: "Nur Story-Modus",
-    note: "Du willst die Kampagne und wirst Online wahrscheinlich nie anfassen.",
+    note: "Du willst die Kampagne und sonst nichts.",
     weights: { cash: 0.05, vehicles: 0.1, cosmetics: 0.1, earlyAccess: 0.6, storyExtras: 2 }
   },
   {
     id: "online-casual",
-    label: "Story plus Casual-Online",
-    note: "Kampagne zuerst, dann etwas Online mit Freunden in deinem Tempo.",
+    label: "Story plus Extras",
+    note: "Kampagne zuerst, dann ein paar Extras, wenn sie sich lohnen.",
     weights: { cash: 0.8, vehicles: 0.9, cosmetics: 0.5, earlyAccess: 0.6, storyExtras: 1.4 }
   },
   {
     id: "online-grinder",
-    label: "Online ab Tag eins",
-    note: "Du wirst in der Launch-Woche die Online-Economy grinden.",
+    label: "Extras ab Tag eins",
+    note: "Du willst alle Extras und Vorsprünge von Anfang an.",
     weights: { cash: 1.8, vehicles: 1.6, cosmetics: 0.6, earlyAccess: 1.5, storyExtras: 1 }
   },
   {
@@ -258,7 +258,7 @@ export function evaluateEditions(input) {
 }
 function buildReason(best, profile, tolerance, platform) {
   if (best.edition.id === "standard") {
-    return `Für ein ${profile.label.toLowerCase()}-Profil fügt nichts über Standard genug nutzbaren Wert hinzu, um den Aufpreis bei deiner ${tolerance}%-Obergrenze zu rechtfertigen, und Standard enthält bereits die gesamte Story und den ganzen Online-Modus.`;
+    return `Für ein ${profile.label.toLowerCase()}-Profil fügt nichts über Standard genug nutzbaren Wert hinzu, um den Aufpreis bei deiner ${tolerance}%-Obergrenze zu rechtfertigen, und Standard enthält bereits die gesamte Story, und keine Edition fügt einen Online-Modus hinzu.`;
   }
   return `Sie fügt etwa ${best.utilityDelta} Punkte gewichteten Nutzens über Standard hinzu für einen ${best.edition.upliftPercent}%-Aufpreis, etwa ${best.utilityPerUpliftPoint} Punkte pro 10 %, die du ausgibst, was die beste Rendite aller Stufen ist, die auf ${PLATFORM_LABEL[platform]} innerhalb deiner ${tolerance}%-Obergrenze verfügbar sind.`;
 }
@@ -278,7 +278,7 @@ function buildUpgradeMath(all, tolerance) {
     },
     {
       title: "Währung kaufen statt einer Stufe",
-      body: "Der ehrliche Vergleich für einen Grinder ist nicht ein Stufen-Aufpreis versus Standard, es ist ein Stufen-Aufpreis versus der Kauf derselben Menge Ingame-Währung nach dem Launch, sobald du die tatsächlichen Ingame-Preise kennst. Wenn Währung der einzige Grund für dein Upgrade ist, warte."
+      body: "Der ehrliche Vergleich für einen Extras-Käufer ist nicht ein Stufen-Aufpreis versus Standard, es ist ein Aufpreis versus der Kauf derselben Menge Ingame-Währung später, falls Rockstar sie je verkauft. Wenn Währung der einzige Grund für dein Upgrade ist, warte, weil GTA 6 keinen Online-Modus hat."
     },
     {
       title: "Deine genannte Obergrenze",
@@ -289,7 +289,7 @@ function buildUpgradeMath(all, tolerance) {
 export const UNKNOWNS = [
   {
     title: "Die genauen Währungsbeträge",
-    body: "Stufen-Währungsbeträge wurden für GTA 6 nicht im Detail genannt. Wir bewerten sie nach ihrer Rolle, Vorsprung am ersten Tag, nicht nach Zahlen, und wir zitieren keine Beträge, die wir nicht belegen können.",
+    body: "Währungs-Zuschüsse pro Stufe sind für GTA 6 nicht aufgeschlüsselt, und GTA 6 hat keinen Online-Modus. Wir bewerten sie nach Rolle, nicht nach Zahl, und zitieren keine Beträge, die wir nicht belegen können.",
     confidence: "reported"
   },
   {

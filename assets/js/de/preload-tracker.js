@@ -21,9 +21,9 @@ var DATA = {
     "note": "Midnight local time in each region (Rockstar Support); first unlock New Zealand 11:00 UTC 18 Nov"
   },
   "postLaunchPatch": {
-    "asOf": "2026-11-30",
+    "asOf": "2026-12-08",
     "source": "https://www.pushsquare.com/guides/gta-6-patch-notes",
-    "status": "01.003.000 released 2026-11-30"
+    "status": "01.003.001 released 2026-12-08"
   },
   "preload": {
     "announced": "2026-11-03",

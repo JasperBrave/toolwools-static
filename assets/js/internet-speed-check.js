@@ -173,7 +173,7 @@ function render() {
 
   var shortAnswer = $("[data-short-answer]");
   if (shortAnswer) {
-    shortAnswer.innerHTML = "GTA 6 online play needs about <strong>25 Mbps down and 5 Mbps up</strong> to be comfortable, and it will run on <strong>10 Mbps down</strong>.";
+    shortAnswer.innerHTML = "GTA 6 has no online mode, so for downloads and patches your speed sets the wait for the 212 GB install; as a GTA Online / future-online projection, about <strong>25 Mbps down and 5 Mbps up</strong> is comfortable, and <strong>10 Mbps down</strong> is the floor.";
   }
 
   var checkPanel = $("[data-tab-panel=\"check\"]");

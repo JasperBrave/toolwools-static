@@ -34,7 +34,7 @@ export const EDITIONS = [
     availability: "yalnızca dijital",
     platforms: ["ps5", "xbox"],
     confidence: "confirmed",
-    note: "Oyunun tamamı: tam hikâye modu ve çevrimiçi moda tam erişim. Daha yüksek her kademe bunun üzerine eklenen bonuslardır, asla ekstra hikâye değildir."
+    note: "Tüm oyun: tam hikâye kampanyası ve hiçbir sürümde çevrimiçi mod yok. Her üst kademe bunun üzerine bonuslardır, asla ekstra hikâye değil."
   },
   {
     id: "ultimate",
@@ -59,21 +59,21 @@ export const BONUSES = [
   },
   {
     id: "full-online",
-    label: "Tam çevrimiçi erişim",
+    label: "Çevrimiçi mod",
     category: "storyExtras",
-    editions: ["standard", "ultimate"],
-    value: 10,
+    editions: [],
+    value: 0,
     confidence: "confirmed",
-    detail: "Çevrimiçi mod, her platformda temel oyuna dahildir. Daha yüksek kademeler başlangıcını hızlandırır; Standard oyuncularının oynayarak ulaşamayacağı içerikleri açmaz."
+    detail: "GTA 6'nın çevrimiçi modu yok; Standard'da da yok, Ultimate'da da yok, hiçbir platformda yok. Hiçbir sürüm ekleyemez."
   },
   {
     id: "cash-mid",
-    label: "Çevrimiçi para enjeksiyonu",
+    label: "Oyun içi para birimi hibesi (bildirildi)",
     category: "cash",
     editions: ["ultimate"],
     value: 6,
     confidence: "reported",
-    detail: "Çevrimiçi karaktere tek seferlik oyun içi para hibesi. İlk gün gerçek, düzenli oynayanlar için haftalar içinde önemsiz ve hikâye modunda tamamen değersiz."
+    detail: "Tek seferlik oyun içi para birimi hibesi, bildirildi. GTA 6'nın çevrimiçi modu yok, bu yüzden onaylanmamış sayın: yalnızca Rockstar onu kullanan bir mod eklerse önemli olur ve hikâye modunda hiç değeri yok."
   },
   {
     id: "cash-large",
@@ -82,7 +82,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 8,
     confidence: "reported",
-    detail: "En üst kademenin para hibesi, oyuncuların yükseltme yapmasının başlıca nedenidir. Bunu, aynı artışın daha sonra para paketi olarak alacağı miktarla karşılaştır, çünkü oyun içi ekonomi paranın harcandığı yerdir."
+    detail: "Üst katmanın para birimi hibesi, varsa, ekstralar alıcılarının yükseltmesinin ana nedenidir. Onu aynı artışın daha sonra ne aldığıyla karşılaştırın ve önce para biriminin kullanılıp kullanılamayacağını kontrol edin, çünkü GTA 6'nın çevrimiçi modu yok."
   },
   {
     id: "starter-vehicle",
@@ -91,7 +91,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 6,
     confidence: "precedent",
-    detail: "İlk girişte çevrimiçi garaja verilen bir veya iki araba. GTA V ve RDR2 ikisi de bunu yaptı. Çevrimiçi oyunun ilk on saati için gerçekten faydalı, sonrası kozmetik."
+    detail: "Garajınız için bir veya iki araba, GTA V ve RDR2 emsaline göre. GTA 6'nın çevrimiçi modu yok, bu yüzden bunun var olup olmadığı ve arabaların nerede kullanılabileceği onaylanmadı."
   },
   {
     id: "property-unlock",
@@ -100,7 +100,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 7,
     confidence: "precedent",
-    detail: "En üst kademeler tarihsel olarak, aksi halde birkaç oturumda alınabilecek bir mülk veya iş içeriyordu. Bu, çevrimiçi oyuncular için en uzun ömürlü bonustur."
+    detail: "Üst katmanlar tarihsel olarak, aksi halde birkaç oturum sürecek bir mülk veya iş içermiştir. Varsa en uzun faydalı ömre sahip bonus budur; GTA 6'nın çevrimiçi modu yok, bu yüzden emsal sayın, söz değil."
   },
   {
     id: "cosmetic-pack",
@@ -136,26 +136,26 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 4,
     confidence: "precedent",
-    detail: "İlk haftalarda çevrimiçi kazançlara veya ödüllere geçici artış. Tasarım gereği süre sınırlıdır, bu yüzden yalnızca çıkışta yoğun oynarsan karşılığını verir."
+    detail: "İlk haftalar için oyun içi kazanç veya ödüllere geçici bir artış, emsale göre. GTA 6'nın çevrimiçi modu yok, bu yüzden onaylanmadı ve yalnızca Rockstar onu kullanan bir mod eklerse işe yarar."
   },
 ];
 export const PROFILES = [
   {
     id: "story-only",
     label: "Yalnızca hikâye modu",
-    note: "Hikâyeyi istiyorsun ve muhtemelen çevrimiçi moda hiç dokunmayacaksın.",
+    note: "Hikâyeyi istiyorsun ve başka bir şey değil.",
     weights: { cash: 0.05, vehicles: 0.1, cosmetics: 0.1, earlyAccess: 0.6, storyExtras: 2 }
   },
   {
     id: "online-casual",
-    label: "Hikâye artı rahat çevrimiçi",
-    note: "Önce hikâye, sonra arkadaşlarla kendi hızında biraz çevrimiçi.",
+    label: "Hikâye artı ekstralar",
+    note: "Önce hikâye, sonra değerse birkaç ekstra.",
     weights: { cash: 0.8, vehicles: 0.9, cosmetics: 0.5, earlyAccess: 0.6, storyExtras: 1.4 }
   },
   {
     id: "online-grinder",
-    label: "İlk günden çevrimiçi",
-    note: "Çıkış haftasında çevrimiçi ekonomiyi sonuna kadar kullanacaksın.",
+    label: "İlk günden ekstralar",
+    note: "Tüm ekstraları ve avantajları baştan istiyorsun.",
     weights: { cash: 1.8, vehicles: 1.6, cosmetics: 0.6, earlyAccess: 1.5, storyExtras: 1 }
   },
   {
@@ -258,7 +258,7 @@ export function evaluateEditions(input) {
 }
 function buildReason(best, profile, tolerance, platform) {
   if (best.edition.id === "standard") {
-    return `${profile.label.toLowerCase()} profiliyle, Standard'ın üzerinde hiçbir şey, ${tolerance}% tavanınla artışı haklı çıkaracak kadar kullanılabilir değer katmıyor ve Standard zaten tüm hikâyeyi ve tüm çevrimiçi modu içeriyor.`;
+    return `${profile.label.toLowerCase()} profiliyle, Standard'ın üzerinde hiçbir şey, ve Standard zaten tüm hikâyeyi içeriyor ve hiçbir sürüm çevrimiçi mod eklemez.`;
   }
   return `Standard'a göre yaklaşık ${best.utilityDelta} puan ağırlıklı fayda katıyor, ${best.edition.upliftPercent}% artış karşılığında, harcadığın her %10 için yaklaşık ${best.utilityPerUpliftPoint} puan; bu, ${PLATFORM_LABEL[platform]} üzerinde ${tolerance}% tavanın içinde mevcut kademeler arasında en iyi getiri.`;
 }
@@ -278,7 +278,7 @@ function buildUpgradeMath(all, tolerance) {
     },
     {
       title: "Kademe yerine para almak",
-      body: "Bir oyuncu için dürüst karşılaştırma kademe artışı ile Standard değil, kademe artışı ile çıkıştan sonra aynı miktarda oyun içi parayı almak, gerçek oyun içi fiyatları öğrendikten sonra. Para, yükseltmenin tek nedeni ise bekle."
+      body: "Ekstralar alıcısı için dürüst karşılaştırma, kademe artışı ile Standard değildir; Rockstar bir gün satarsa, aynı miktarda oyun içi para birimini daha sonra satın almakla artıştır. Para birimi yükseltmek için tek nedeninizse bekleyin, çünkü GTA 6'nın çevrimiçi modu yok."
     },
     {
       title: "Belirttiğin tavan",
@@ -289,7 +289,7 @@ function buildUpgradeMath(all, tolerance) {
 export const UNKNOWNS = [
   {
     title: "Tam para miktarları",
-    body: "GTA 6 için kademe para hibeleri kalem kalem açıklanmadı. Bunları rakama göre değil role göre puanlıyoruz, ilk gün başlangıç avantajı, ve kaynak gösteremediğimiz miktarları aktarmıyoruz.",
+    body: "Kademe para birimi hibeleri GTA 6 için ayrıntılı belirtilmedi ve GTA 6'nın çevrimiçi modu yok. Onları rakama göre değil role göre puanlıyoruz ve alıntılayamayacağımız miktarları belirtmiyoruz.",
     confidence: "reported"
   },
   {

@@ -3,7 +3,7 @@
 // AUDIT FIX H3: Ultimate uplift is 25.0% (99.99 / 79.99), never 42%.
 // State lives in the URL (?platform=&profile=&uplift=&p=&view=) so results
 // are shareable. Defaults match the source route loaderDeps:
-// PlayStation 5, story plus casual online, 30% uplift ceiling.
+// PlayStation 5, story plus extras, 30% uplift ceiling.
 import { EDITIONS, BONUSES, PROFILES, CATEGORY_LABEL, CONFIDENCE_LABEL, PLATFORM_LABEL, evaluateEditions, profileById, platformById } from "../engines/tr/edition-engine.js";
 
 var DEFAULTS = { platform: "ps5", profile: "online-casual", uplift: 30, p: [], view: "verdict" };
@@ -178,7 +178,7 @@ function render() {
 
   var shortEl = $("[data-short-answer-text]");
   if (shortEl) {
-    shortEl.innerHTML = "Her GTA 6 sürümü tam hikâye modunu ve tam çevrimiçi modu içerir ve hiçbir kademe ekstra hikâye satmaz. " + esc(result.platformLabel) + " üzerinde, Standard'a göre %" + result.upliftTolerance + " tavanı olan bir " + esc(buyerPhrase(result.profile)) + " için en iyi değer <strong>" + esc(result.best.edition.label) + "</strong>.";
+    shortEl.innerHTML = "Her GTA 6 sürümü tam hikâye modunu içerir ve hiçbir sürüm çevrimiçi mod içermez, çünkü GTA 6'nın çevrimiçi modu yok. 19 Kasım 2026'da her bölgede yerel saatle gece yarısı çıktı (ABD'de gece yarısı ET) ve hiçbir kademe ekstra hikâye satmaz. " + esc(result.platformLabel) + " üzerinde, Standard'a göre %" + result.upliftTolerance + " tavanı olan bir " + esc(buyerPhrase(result.profile)) + " için en iyi değer <strong>" + esc(result.best.edition.label) + "</strong>.";
   }
 
   var out = $("[data-output-panel]");

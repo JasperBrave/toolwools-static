@@ -119,3 +119,23 @@
    this pins it. (0,2,0) beats the (0,1,0) .site-header rules in phase3 /
    tool CSS regardless of load order. */
 .site-header.menu-open { position: fixed; top: 0; left: 0; right: 0; }
+
+/* SEO/GEO audit 18 Dec 2026: newsletter text sat flush against the card
+   edge on mobile (bundle override zeroes .nl-inner side padding and
+   re-insets only the form) and at 8px on desktop. ID specificity beats
+   the bundle rules regardless of load order. Text and form now share
+   one inset at every width. */
+#sec-newsletter .newsletter-band .nl-inner { padding-left: 32px; padding-right: 32px; }
+@media (max-width: 768px) {
+  #sec-newsletter .newsletter-band .nl-inner { padding-left: 16px; padding-right: 16px; }
+  #sec-newsletter .newsletter-band .nl-form { margin-left: 0; margin-right: 0; }
+}
+
+/* SEO/GEO audit 18 Dec 2026: generators related-tools block reuses
+   tool-card markup but the generators bundle has no card CSS; mirror
+   the shared card pattern here (tokens load sitewide). */
+.gen-batch-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+@media (min-width: 768px) { .gen-batch-grid { grid-template-columns: 1fr 1fr; } }
+.gen-batch-grid .tool-card { position: relative; display: grid; grid-template-columns: 48px 1fr; column-gap: var(--space-4); align-content: start; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-sm); text-decoration: none; color: inherit; }
+.gen-batch-grid .tool-card h3 { grid-column: 2; grid-row: 1; font-size: 1.25rem; line-height: 1.25; margin-bottom: var(--space-1); }
+.gen-batch-grid .tool-card p { grid-column: 2; grid-row: 2; font-size: .9375rem; color: var(--color-text-secondary); margin-bottom: 0; }

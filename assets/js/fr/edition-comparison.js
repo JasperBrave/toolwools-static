@@ -3,7 +3,7 @@
 // AUDIT FIX H3: Ultimate uplift is 25.0% (99.99 / 79.99), never 42%.
 // State lives in the URL (?platform=&profile=&uplift=&p=&view=) so results
 // are shareable. Defaults match the source route loaderDeps:
-// PlayStation 5, story plus casual online, 30% uplift ceiling.
+// PlayStation 5, story plus extras, 30% uplift ceiling.
 import { EDITIONS, BONUSES, PROFILES, CATEGORY_LABEL as CATEGORY_LABEL_EN, CONFIDENCE_LABEL as CONFIDENCE_LABEL_EN, PLATFORM_LABEL, evaluateEditions as evaluateEditionsEn, profileById, platformById } from "../engines/fr/edition-engine.js";
 
 var CATEGORY_LABEL = { cash: "Monnaie du jeu", vehicles: "Véhicules et biens immobiliers", cosmetics: "Cosmétiques et personnalisation", earlyAccess: "Accès anticipé et avance", storyExtras: "Extras du mode Histoire" };
@@ -191,7 +191,7 @@ function render() {
 
   var shortEl = $("[data-short-answer-text]");
   if (shortEl) {
-    shortEl.innerHTML = "Chaque édition de GTA 6 inclut la campagne d'histoire complète et le mode en ligne complet et aucun niveau ne vend d'histoire supplémentaire. Sur " + esc(result.platformLabel) + ", pour un " + esc(buyerPhrase(result.profile)) + " avec un plafond de " + result.upliftTolerance + " % au-dessus de Standard, le meilleur rapport est <strong>" + esc(result.best.edition.label) + "</strong>.";
+    shortEl.innerHTML = "Chaque édition de GTA 6 inclut la campagne d'histoire complète et aucune édition n'inclut de mode en ligne, parce que GTA 6 n'a pas de mode en ligne. Il est sorti le 19 novembre 2026 à minuit heure locale dans chaque région (minuit ET aux États-Unis), et aucun niveau ne vend d'histoire supplémentaire. Sur " + esc(result.platformLabel) + ", pour un " + esc(buyerPhrase(result.profile)) + " avec un plafond de " + result.upliftTolerance + " % au-dessus de Standard, le meilleur rapport est <strong>" + esc(result.best.edition.label) + "</strong>.";
   }
 
   var out = $("[data-output-panel]");

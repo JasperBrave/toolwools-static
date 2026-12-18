@@ -3,7 +3,7 @@
 // AUDIT FIX H3: Ultimate uplift is 25.0% (99.99 / 79.99), never 42%.
 // State lives in the URL (?platform=&profile=&uplift=&p=&view=) so results
 // are shareable. Defaults match the source route loaderDeps:
-// PlayStation 5, story plus casual online, 30% uplift ceiling.
+// PlayStation 5, story plus extras, 30% uplift ceiling.
 import { EDITIONS, BONUSES, PROFILES, CATEGORY_LABEL, CONFIDENCE_LABEL, PLATFORM_LABEL, evaluateEditions, profileById, platformById } from "/assets/js/engines/es/edition-engine.js";
 import { L } from "./l10n.js";
 
@@ -179,7 +179,7 @@ function render() {
 
   var shortEl = $("[data-short-answer-text]");
   if (shortEl) {
-    shortEl.innerHTML = "Cada edición de GTA 6 incluye la campaña completa y el modo online completo y ningún nivel vende historia extra. En " + esc(result.platformLabel) + ", para un " + esc(buyerPhrase(result.profile)) + " con un " + result.upliftTolerance + "% de techo sobre Estándar, la mejor opción es <strong>" + esc(result.best.edition.label) + "</strong>.";
+    shortEl.innerHTML = "Cada edición de GTA 6 incluye la campaña completa y ninguna edición incluye un modo online, porque GTA 6 no tiene modo online. Se lanzó el 19 de noviembre de 2026 a medianoche hora local en cada región (medianoche ET en EE. UU.), y ningún nivel vende historia extra. En " + esc(result.platformLabel) + ", para un " + esc(buyerPhrase(result.profile)) + " con un " + result.upliftTolerance + "% de techo sobre Estándar, la mejor opción es <strong>" + esc(result.best.edition.label) + "</strong>.";
   }
 
   var out = $("[data-output-panel]");

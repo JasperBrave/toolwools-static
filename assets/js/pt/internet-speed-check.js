@@ -173,7 +173,7 @@ function render() {
 
   var shortAnswer = $("[data-short-answer]");
   if (shortAnswer) {
-    shortAnswer.innerHTML = "O jogo online do GTA 6 precisa de cerca de <strong>25 Mbps de download e 5 Mbps de upload</strong> para ser confortável, e rodará com <strong>10 Mbps de download</strong>.";
+    shortAnswer.innerHTML = "GTA 6 não tem modo online, então para downloads e patches sua velocidade marca a espera da instalação de 212 GB; como projeção de GTA Online / futuro online, cerca de <strong>25 Mbps de download e 5 Mbps de upload</strong> é confortável, e <strong>10 Mbps de download</strong> é o piso.";
   }
 
   var checkPanel = $("[data-tab-panel=\"check\"]");

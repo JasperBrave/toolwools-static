@@ -173,7 +173,7 @@ function render() {
 
   var shortAnswer = $("[data-short-answer]");
   if (shortAnswer) {
-    shortAnswer.innerHTML = "GTA 6 çevrimiçi oyunu rahat oynamak için yaklaşık <strong>25 Mbps indirme ve 5 Mbps yükleme</strong> ister ve <strong>10 Mbps indirme</strong> ile çalışır.";
+    shortAnswer.innerHTML = "GTA 6'nın çevrimiçi modu yok, bu yüzden indirmeler ve yamalar için hızınız 212 GB kurulum beklemesini belirler; GTA Online / gelecek çevrimiçi projeksiyonu olarak yaklaşık <strong>25 Mbps indirme ve 5 Mbps yükleme</strong> rahattır ve <strong>10 Mbps indirme</strong> tabandır.";
   }
 
   var checkPanel = $("[data-tab-panel=\"check\"]");

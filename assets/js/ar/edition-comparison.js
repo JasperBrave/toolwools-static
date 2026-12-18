@@ -3,7 +3,7 @@
 // AUDIT FIX H3: Ultimate uplift is 25.0% (99.99 / 79.99), never 42%.
 // State lives in the URL (?platform=&profile=&uplift=&p=&view=) so results
 // are shareable. Defaults match the source route loaderDeps:
-// PlayStation 5, story plus casual online, 30% uplift ceiling.
+// PlayStation 5, story plus extras, 30% uplift ceiling.
 import { EDITIONS, BONUSES, PROFILES, CATEGORY_LABEL, CONFIDENCE_LABEL, PLATFORM_LABEL, evaluateEditions, profileById, platformById } from "../engines/ar/edition-engine.js";
 
 var DEFAULTS = { platform: "ps5", profile: "online-casual", uplift: 30, p: [], view: "verdict" };
@@ -178,7 +178,7 @@ function render() {
 
   var shortEl = $("[data-short-answer-text]");
   if (shortEl) {
-    shortEl.innerHTML = "كل إصدار من GTA 6 يشمل حملة القصة الكاملة والوضع الأونلاين الكامل ولا يبيع أي مستوى قصة إضافية. على " + esc(result.platformLabel) + "، للاعب " + esc(buyerPhrase(result.profile)) + " بسقف " + result.upliftTolerance + "% فوق Standard، أفضل قيمة هي <strong>" + esc(result.best.edition.label) + "</strong>.";
+    shortEl.innerHTML = "كل إصدار من GTA 6 يشمل حملة القصة الكاملة ولا يشمل أي إصدار وضعا عبر الإنترنت، لأن GTA 6 ليس فيها وضع عبر الإنترنت. صدرت في 19 نوفمبر 2026 في منتصف الليل بالتوقيت المحلي في كل منطقة (منتصف الليل ET في الولايات المتحدة)، ولا يبيع أي مستوى قصة إضافية. على " + esc(result.platformLabel) + "، للاعب " + esc(buyerPhrase(result.profile)) + " بسقف " + result.upliftTolerance + "% فوق Standard، أفضل قيمة هي <strong>" + esc(result.best.edition.label) + "</strong>.";
   }
 
   var out = $("[data-output-panel]");

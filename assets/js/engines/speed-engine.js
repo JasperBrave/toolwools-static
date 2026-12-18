@@ -247,7 +247,7 @@ export function gradeConnection(input) {
       unit: "Mbps",
       target: REQUIREMENTS.down.recommended,
       status: down >= REQUIREMENTS.down.recommended ? "pass" : down >= REQUIREMENTS.down.min ? "marginal" : "fail",
-      detail: down >= REQUIREMENTS.down.recommended ? "Comfortable for online play plus background patching." : down >= REQUIREMENTS.down.min ? `Enough to play, tight for patch day. ${REQUIREMENTS.down.recommended} Mbps is the comfortable line.` : `Below the ${REQUIREMENTS.down.min} Mbps floor, so asset streaming into a full session will stutter.`
+      detail: down >= REQUIREMENTS.down.recommended ? "Comfortable for downloads and patching, and for the GTA Online projection on this page (GTA 6 has no online mode)." : down >= REQUIREMENTS.down.min ? `Enough for the GTA Online projection, tight for patch day (GTA 6 has no online mode). ${REQUIREMENTS.down.recommended} Mbps is the comfortable line.` : `Below the ${REQUIREMENTS.down.min} Mbps floor, so downloads and patches will be slow and it is under the GTA Online projection floor (GTA 6 has no online mode).`
     },
     {
       id: "up",
@@ -256,7 +256,7 @@ export function gradeConnection(input) {
       unit: "Mbps",
       target: REQUIREMENTS.up.recommended,
       status: up >= REQUIREMENTS.up.recommended ? "pass" : up >= REQUIREMENTS.up.min ? "marginal" : "fail",
-      detail: up >= REQUIREMENTS.up.recommended ? "Plenty of headroom to host a session and voice chat at the same time." : up >= REQUIREMENTS.up.min ? "Fine as a client, thin if matchmaking makes you the session host." : "Too low to host, and voice chat will collide with game traffic."
+      detail: up >= REQUIREMENTS.up.recommended ? "Plenty of headroom to host a GTA Online session and voice chat at the same time (GTA 6 has no online mode)." : up >= REQUIREMENTS.up.min ? "Fine as a client, thin if matchmaking makes you the session host." : "Too low to host, and voice chat will collide with game traffic."
     }
   ];
   const totalWeight = Object.values(WEIGHTS).reduce((a, b) => a + b, 0);
@@ -264,8 +264,8 @@ export function gradeConnection(input) {
   const blocking = axes.some((a) => a.status === "fail");
   const grade = gradeFor(score, blocking);
   const worst = axes.find((a) => a.status === "fail") ?? axes.find((a) => a.status === "marginal") ?? null;
-  const verdict = !worst ? `Your connection clears every target for ${region.label}. Nothing here will hold GTA 6 back.` : blocking ? `${worst.label} is the blocker. Fix that first. The other numbers barely matter until it clears.` : `Playable everywhere, with ${worst.label.toLowerCase()} sitting just outside the comfortable band.`;
-  const headline = !worst ? "Ready for GTA 6 and GTA Online" : blocking ? "Needs work before launch" : "Good enough, with one weak axis";
+  const verdict = !worst ? `Your connection clears every target for ${region.label}. Nothing here will hold back GTA 6 downloads or GTA Online.` : blocking ? `${worst.label} is the blocker. Fix that first. The other numbers barely matter until it clears.` : `Playable everywhere, with ${worst.label.toLowerCase()} sitting just outside the comfortable band.`;
+  const headline = !worst ? "Ready for GTA 6 downloads and GTA Online" : blocking ? "Needs work for downloads and GTA Online" : "Good enough, with one weak axis";
   return {
     region,
     connection,

@@ -248,7 +248,7 @@ export function gradeConnection(input) {
       unit: "Mbps",
       target: REQUIREMENTS.down.recommended,
       status: down >= REQUIREMENTS.down.recommended ? "pass" : down >= REQUIREMENTS.down.min ? "marginal" : "fail",
-      detail: down >= REQUIREMENTS.down.recommended ? "Çevrimiçi oyun ve arka plan yama için rahat." : down >= REQUIREMENTS.down.min ? `Oynamak için yeterli, yama günü için dar. ${REQUIREMENTS.down.recommended} Mbps rahat çizgidir.` : `${REQUIREMENTS.down.min} Mbps tabanının altında, dolu bir oturumda varlık akışı takılır.`
+      detail: down >= REQUIREMENTS.down.recommended ? "İndirmeler ve yama için ve bu sayfadaki GTA Online projeksiyonu için rahat (GTA 6'nın çevrimiçi modu yok)." : down >= REQUIREMENTS.down.min ? `GTA Online projeksiyonu için yeterli, yama günü için dar (GTA 6'nın çevrimiçi modu yok). ${REQUIREMENTS.down.recommended} Mbps rahat çizgidir.` : `${REQUIREMENTS.down.min} Mbps tabanının altında, bu yüzden indirmeler ve yamalar yavaş olacak ve GTA Online projeksiyonu tabanının altında (GTA 6'nın çevrimiçi modu yok).`
     },
     {
       id: "up",
@@ -257,7 +257,7 @@ export function gradeConnection(input) {
       unit: "Mbps",
       target: REQUIREMENTS.up.recommended,
       status: up >= REQUIREMENTS.up.recommended ? "pass" : up >= REQUIREMENTS.up.min ? "marginal" : "fail",
-      detail: up >= REQUIREMENTS.up.recommended ? "Oturum barındırmak ve aynı anda sesli sohbet için bol alan." : up >= REQUIREMENTS.up.min ? "İstemci olarak iyi, eşleştirme seni oturum barındırıcısı yaparsa ince." : "Barındırmak için çok düşük ve sesli sohbet oyun trafiğiyle çarpışır."
+      detail: up >= REQUIREMENTS.up.recommended ? "GTA Online oturumu barındırmak ve aynı anda sesli sohbet için bol alan (GTA 6'nın çevrimiçi modu yok)." : up >= REQUIREMENTS.up.min ? "İstemci olarak iyi, eşleştirme seni oturum barındırıcısı yaparsa ince." : "Barındırmak için çok düşük ve sesli sohbet oyun trafiğiyle çarpışır."
     }
   ];
   const totalWeight = Object.values(WEIGHTS).reduce((a, b) => a + b, 0);
@@ -265,8 +265,8 @@ export function gradeConnection(input) {
   const blocking = axes.some((a) => a.status === "fail");
   const grade = gradeFor(score, blocking);
   const worst = axes.find((a) => a.status === "fail") ?? axes.find((a) => a.status === "marginal") ?? null;
-  const verdict = !worst ? `Bağlantın ${region.label} için tüm hedefleri karşılıyor. Burada hiçbir şey GTA 6'yı geri tutmayacak.` : blocking ? `${worst.label} engeldir. Önce bunu düzelt, temizlenene kadar diğer sayılar pek önemli değil.` : `Her yerde oynanabilir, ${worst.label.toLowerCase()} rahat bandın hemen dışında.`;
-  const headline = !worst ? "GTA 6 ve GTA Online için hazır" : blocking ? "Çıkıştan önce çalışmak gerek" : "Yeterince iyi, bir zayıf eksenle";
+  const verdict = !worst ? `Bağlantın ${region.label} için tüm hedefleri karşılıyor. Burada hiçbir şey GTA 6 indirmelerini veya GTA Online'ı geri tutmayacak.` : blocking ? `${worst.label} engeldir. Önce bunu düzelt, temizlenene kadar diğer sayılar pek önemli değil.` : `Her yerde oynanabilir, ${worst.label.toLowerCase()} rahat bandın hemen dışında.`;
+  const headline = !worst ? "GTA 6 indirmeleri ve GTA Online için hazır" : blocking ? "İndirmeler ve GTA Online için çalışmak gerek" : "Yeterince iyi, bir zayıf eksenle";
   return {
     region,
     connection,

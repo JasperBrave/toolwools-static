@@ -33,7 +33,7 @@ export const EDITIONS = [
     availability: "digital-only",
     platforms: ["ps5", "xbox"],
     confidence: "confirmed",
-    note: "The whole game: full story campaign and full access to the online mode. Every higher tier is bonuses layered on top of this, never extra story."
+    note: "The whole game: the full story campaign, and no online mode in any edition. Every higher tier is bonuses layered on top of this, never extra story."
   },
   {
     id: "ultimate",
@@ -58,21 +58,21 @@ export const BONUSES = [
   },
   {
     id: "full-online",
-    label: "Full online access",
+    label: "Online mode",
     category: "storyExtras",
-    editions: ["standard", "ultimate"],
-    value: 10,
+    editions: [],
+    value: 0,
     confidence: "confirmed",
-    detail: "The online mode is included in the base game on every platform. Higher tiers accelerate your start; they do not unlock content that Standard players cannot reach by playing."
+    detail: "GTA 6 has no online mode, in Standard, in Ultimate or on any platform. No edition can add one."
   },
   {
     id: "cash-mid",
-    label: "Online cash injection",
+    label: "In-game currency grant (reported)",
     category: "cash",
     editions: ["ultimate"],
     value: 6,
     confidence: "reported",
-    detail: "A one-off in-game currency grant to the online character. Real on day one, irrelevant within weeks for anyone who plays regularly, and worth nothing at all in story mode."
+    detail: "A reported one-off in-game currency grant. GTA 6 has no online mode, so treat this as unconfirmed: it would only matter if Rockstar adds a mode that uses it, and it is worth nothing in story mode."
   },
   {
     id: "cash-large",
@@ -81,7 +81,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 8,
     confidence: "reported",
-    detail: "The top tier's currency grant is the main reason grinders buy up. Compare it against what the same uplift buys as a currency pack later, because the in-game economy is where it is spent."
+    detail: "The top tier's currency grant is the main reason extras-first buyers buy up, if it exists. Compare it against what the same uplift buys later, and check first whether the currency can be used at all, since GTA 6 has no online mode."
   },
   {
     id: "starter-vehicle",
@@ -90,7 +90,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 6,
     confidence: "precedent",
-    detail: "A car or two granted to the online garage at first login. GTA V and RDR2 both did this. Genuinely useful for the first ten hours of online play, cosmetic thereafter."
+    detail: "A car or two for your garage, based on GTA V and RDR2 precedent. GTA 6 has no online mode, so whether this exists, and where the cars can be used, is unconfirmed."
   },
   {
     id: "property-unlock",
@@ -99,7 +99,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 7,
     confidence: "precedent",
-    detail: "Top tiers have historically included a property or business that would otherwise take several sessions to afford. This is the bonus with the longest useful life for online players."
+    detail: "Top tiers have historically included a property or business that would otherwise take several sessions to afford. This is the bonus with the longest useful life if it exists; GTA 6 has no online mode, so treat it as precedent, not a promise."
   },
   {
     id: "cosmetic-pack",
@@ -135,26 +135,26 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 4,
     confidence: "precedent",
-    detail: "A temporary boost to online earnings or rewards for the first weeks. Time-limited by design, so it only pays off if you play heavily at launch."
+    detail: "A temporary boost to in-game earnings or rewards for the first weeks, based on precedent. GTA 6 has no online mode, so this is unconfirmed and would only pay off if Rockstar adds a mode that uses it."
   },
 ];
 export const PROFILES = [
   {
     id: "story-only",
     label: "Story mode only",
-    note: "You want the campaign and you will probably never touch online.",
+    note: "You want the campaign and nothing else.",
     weights: { cash: 0.05, vehicles: 0.1, cosmetics: 0.1, earlyAccess: 0.6, storyExtras: 2 }
   },
   {
     id: "online-casual",
-    label: "Story plus casual online",
-    note: "Campaign first, then some online with friends at your own pace.",
+    label: "Story plus extras",
+    note: "Campaign first, then a few bonus items if they are worth it.",
     weights: { cash: 0.8, vehicles: 0.9, cosmetics: 0.5, earlyAccess: 0.6, storyExtras: 1.4 }
   },
   {
     id: "online-grinder",
-    label: "Online from day one",
-    note: "You will be grinding the online economy in launch week.",
+    label: "Extras from day one",
+    note: "You want every bonus item and head start from the start.",
     weights: { cash: 1.8, vehicles: 1.6, cosmetics: 0.6, earlyAccess: 1.5, storyExtras: 1 }
   },
   {
@@ -257,7 +257,7 @@ export function evaluateEditions(input) {
 }
 function buildReason(best, profile, tolerance, platform) {
   if (best.edition.id === "standard") {
-    return `For a ${profile.label.toLowerCase()} buyer, nothing above Standard adds enough usable value to justify the uplift at your ${tolerance}% ceiling, and Standard already contains the entire story and the whole online mode.`;
+    return `For a ${profile.label.toLowerCase()} buyer, nothing above Standard adds enough usable value to justify the uplift at your ${tolerance}% ceiling, and Standard already contains the entire story, and no edition adds an online mode.`;
   }
   return `It adds about ${best.utilityDelta} points of weighted usefulness over Standard for a ${best.edition.upliftPercent}% uplift, roughly ${best.utilityPerUpliftPoint} points per 10% you spend, which is the best return of any tier available on ${PLATFORM_LABEL[platform]} within your ${tolerance}% ceiling.`;
 }
@@ -277,7 +277,7 @@ function buildUpgradeMath(all, tolerance) {
     },
     {
       title: "Buying currency instead of a tier",
-      body: "The honest comparison for a grinder is not a tier uplift versus Standard, it is a tier uplift versus buying the same amount of in-game currency after launch, once you know the actual in-game prices. If currency is the only reason you are upgrading, wait."
+      body: "The honest comparison for an extras-first buyer is not a tier uplift versus Standard, it is a tier uplift versus buying the same amount of in-game currency later, if Rockstar ever sells it. If currency is the only reason you are upgrading, wait, because GTA 6 has no online mode."
     },
     {
       title: "Your stated ceiling",
@@ -288,7 +288,7 @@ function buildUpgradeMath(all, tolerance) {
 export const UNKNOWNS = [
   {
     title: "The exact currency amounts",
-    body: "Tier currency grants have not been itemised for GTA 6. We score them by role, day-one head start, not by figure, and we do not quote amounts we cannot cite.",
+    body: "Tier currency grants have not been itemised for GTA 6, and GTA 6 has no online mode. We score them by role, not by figure, and we do not quote amounts we cannot cite.",
     confidence: "reported"
   },
   {

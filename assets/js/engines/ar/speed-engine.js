@@ -248,7 +248,7 @@ export function gradeConnection(input) {
       unit: "Mbps",
       target: REQUIREMENTS.down.recommended,
       status: down >= REQUIREMENTS.down.recommended ? "pass" : down >= REQUIREMENTS.down.min ? "marginal" : "fail",
-      detail: down >= REQUIREMENTS.down.recommended ? "مريح للعب عبر الإنترنت بالإضافة إلى الترقيع في الخلفية." : down >= REQUIREMENTS.down.min ? `كاف للعب، وضيق في يوم الترقيع. ${REQUIREMENTS.down.recommended} Mbps هو الخط المريح.` : `دون الحد الأدنى البالغ ${REQUIREMENTS.down.min} Mbps، سيتقطع بث الأصول في جلسة ممتلئة.`
+      detail: down >= REQUIREMENTS.down.recommended ? "مريح للتنزيلات والترقيع، ولإسقاط GTA Online في هذه الصفحة (ليس في GTA 6 وضع عبر الإنترنت)." : down >= REQUIREMENTS.down.min ? `كاف لإسقاط GTA Online، وضيق في يوم الترقيع (ليس في GTA 6 وضع عبر الإنترنت). ${REQUIREMENTS.down.recommended} Mbps هو الخط المريح.` : `دون الحد الأدنى البالغ ${REQUIREMENTS.down.min} Mbps، لذا ستكون التنزيلات والترقيعات بطيئة وهو دون حد إسقاط GTA Online (ليس في GTA 6 وضع عبر الإنترنت).`
     },
     {
       id: "up",
@@ -257,7 +257,7 @@ export function gradeConnection(input) {
       unit: "Mbps",
       target: REQUIREMENTS.up.recommended,
       status: up >= REQUIREMENTS.up.recommended ? "pass" : up >= REQUIREMENTS.up.min ? "marginal" : "fail",
-      detail: up >= REQUIREMENTS.up.recommended ? "مساحة واسعة لاستضافة جلسة والدردشة الصوتية في الوقت نفسه." : up >= REQUIREMENTS.up.min ? "جيد كعميل، وضيق إذا جعلك التوفيق مضيف الجلسة." : "منخفض جدا للاستضافة، وستتصادم الدردشة الصوتية مع حركة اللعبة."
+      detail: up >= REQUIREMENTS.up.recommended ? "مساحة واسعة لاستضافة جلسة GTA Online والدردشة الصوتية في الوقت نفسه (ليس في GTA 6 وضع عبر الإنترنت)." : up >= REQUIREMENTS.up.min ? "جيد كعميل، وضيق إذا جعلك التوفيق مضيف الجلسة." : "منخفض جدا للاستضافة، وستتصادم الدردشة الصوتية مع حركة اللعبة."
     }
   ];
   const totalWeight = Object.values(WEIGHTS).reduce((a, b) => a + b, 0);
@@ -265,8 +265,8 @@ export function gradeConnection(input) {
   const blocking = axes.some((a) => a.status === "fail");
   const grade = gradeFor(score, blocking);
   const worst = axes.find((a) => a.status === "fail") ?? axes.find((a) => a.status === "marginal") ?? null;
-  const verdict = !worst ? `اتصالك يتجاوز كل هدف لـ ${region.label}. لا شيء هنا سيعيق GTA 6.` : blocking ? `${worst.label} هو العائق. أصلحه أولا، فالأرقام الأخرى لا تكاد تهم حتى يتم حله.` : `قابل للعب في كل مكان، مع ${worst.label.toLowerCase()} خارج النطاق المريح بقليل.`;
-  const headline = !worst ? "جاهز للعبة GTA 6 و GTA Online" : blocking ? "يحتاج إلى عمل قبل الإطلاق" : "جيد بما يكفي، مع محور ضعيف واحد";
+  const verdict = !worst ? `اتصالك يتجاوز كل هدف لـ ${region.label}. لا شيء هنا سيعيق تنزيلات GTA 6 أو GTA Online.` : blocking ? `${worst.label} هو العائق. أصلحه أولا، فالأرقام الأخرى لا تكاد تهم حتى يتم حله.` : `قابل للعب في كل مكان، مع ${worst.label.toLowerCase()} خارج النطاق المريح بقليل.`;
+  const headline = !worst ? "جاهز لتنزيلات GTA 6 وGTA Online" : blocking ? "يحتاج إلى عمل للتنزيلات وGTA Online" : "جيد بما يكفي، مع محور ضعيف واحد";
   return {
     region,
     connection,

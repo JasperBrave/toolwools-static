@@ -173,7 +173,7 @@ function render() {
 
   var shortAnswer = $("[data-short-answer]");
   if (shortAnswer) {
-    shortAnswer.innerHTML = "يحتاج اللعب الأونلاين في GTA 6 إلى نحو <strong>25 ميغابت/ث تنزيل و5 ميغابت/ث رفع</strong> ليكون مريحًا، ويعمل على <strong>10 ميغابت/ث تنزيل</strong>.";
+    shortAnswer.innerHTML = "ليس في GTA 6 وضع عبر الإنترنت، لذا للتنزيلات والترقيعات تحدد سرعتك انتظار تثبيت 212 GB؛ وكإسقاط GTA Online / مستقبل عبر الإنترنت، نحو <strong>25 ميغابت/ث تنزيل و5 ميغابت/ث رفع</strong> مريح، و<strong>10 ميغابت/ث تنزيل</strong> هو الحد الأدنى.";
   }
 
   var checkPanel = $("[data-tab-panel=\"check\"]");

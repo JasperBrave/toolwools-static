@@ -34,7 +34,7 @@ export const EDITIONS = [
     availability: "en numérique uniquement",
     platforms: ["ps5", "xbox"],
     confidence: "confirmed",
-    note: "Le jeu complet : campagne d'histoire complète et accès complet au mode en ligne. Chaque niveau supérieur ajoute des bonus, jamais d'histoire supplémentaire."
+    note: "Tout le jeu : la campagne d'histoire complète, et aucun mode en ligne dans aucune édition. Chaque niveau supérieur, ce sont des bonus par-dessus, jamais d'histoire supplémentaire."
   },
   {
     id: "ultimate",
@@ -59,21 +59,21 @@ export const BONUSES = [
   },
   {
     id: "full-online",
-    label: "Accès complet en ligne",
+    label: "Mode en ligne",
     category: "storyExtras",
-    editions: ["standard", "ultimate"],
-    value: 10,
+    editions: [],
+    value: 0,
     confidence: "confirmed",
-    detail: "Le mode en ligne est inclus dans le jeu de base sur chaque plateforme. Les niveaux supérieurs accélèrent votre démarrage ; ils ne débloquent aucun contenu que les joueurs Standard ne peuvent pas atteindre en jouant."
+    detail: "GTA 6 n'a pas de mode en ligne, ni dans Standard, ni dans Ultimate, ni sur aucune plateforme. Aucune édition ne peut en ajouter un."
   },
   {
     id: "cash-mid",
-    label: "Injection d'argent en ligne",
+    label: "Attribution de monnaie en jeu (signalée)",
     category: "cash",
     editions: ["ultimate"],
     value: 6,
     confidence: "reported",
-    detail: "Une subvention unique de monnaie du jeu pour le personnage en ligne. Réelle le premier jour, sans importance en quelques semaines pour quiconque joue régulièrement, et sans valeur dans le mode Histoire."
+    detail: "Une attribution unique de monnaie en jeu, signalée. GTA 6 n'a pas de mode en ligne, traitez-la donc comme non confirmée : elle ne compterait que si Rockstar ajoute un mode qui l'utilise, et elle ne vaut rien en mode histoire."
   },
   {
     id: "cash-large",
@@ -82,7 +82,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 8,
     confidence: "reported",
-    detail: "La subvention monétaire du niveau supérieur est la raison principale pour laquelle les farmeurs passent au niveau supérieur. Comparez-la à ce que le même supplément achèterait plus tard comme pack de monnaie, car l'économie du jeu est l'endroit où elle sera dépensée."
+    detail: "L'attribution de monnaie du niveau supérieur est la principale raison pour laquelle les acheteurs d'extras montent en gamme, si elle existe. Comparez-la à ce que le même supplément achète plus tard, et vérifiez d'abord si la monnaie peut être utilisée, parce que GTA 6 n'a pas de mode en ligne."
   },
   {
     id: "starter-vehicle",
@@ -91,7 +91,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 6,
     confidence: "precedent",
-    detail: "Une voiture ou deux, données au garage en ligne à la première connexion. GTA V et RDR2 faisaient tous les deux cela. Honnêtement utile pour les dix premières heures de jeu en ligne, puis cosmétique."
+    detail: "Une ou deux voitures pour votre garage, selon le précédent de GTA V et RDR2. GTA 6 n'a pas de mode en ligne, donc si cela existe, et où les voitures peuvent être utilisées, ce n'est pas confirmé."
   },
   {
     id: "property-unlock",
@@ -100,7 +100,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 7,
     confidence: "precedent",
-    detail: "Les niveaux supérieurs incluaient historiquement un bien immobilier ou une entreprise qui demanderait sinon plusieurs sessions à se payer. C'est le bonus avec la plus longue durée d'utilisation pour les joueurs en ligne."
+    detail: "Les niveaux supérieurs ont toujours inclus une propriété ou une entreprise qui prendrait sinon plusieurs sessions à s'offrir. C'est le bonus avec la plus longue durée de vie utile s'il existe ; GTA 6 n'a pas de mode en ligne, traitez-le donc comme un précédent, pas comme une promesse."
   },
   {
     id: "cosmetic-pack",
@@ -136,26 +136,26 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 4,
     confidence: "precedent",
-    detail: "Un boost temporaire des revenus ou des récompenses en ligne pendant les premières semaines. Limité dans le temps par conception, donc il ne vaut le coup que si vous jouez beaucoup au lancement."
+    detail: "Un boost temporaire des gains ou récompenses en jeu pour les premières semaines, selon le précédent. GTA 6 n'a pas de mode en ligne, donc ce n'est pas confirmé et cela ne rapporterait que si Rockstar ajoute un mode qui l'utilise."
   },
 ];
 export const PROFILES = [
   {
     id: "story-only",
     label: "Mode Histoire uniquement",
-    note: "Vous voulez la campagne et vous ne toucherez probablement jamais au mode en ligne.",
+    note: "Vous voulez la campagne et rien d'autre.",
     weights: { cash: 0.05, vehicles: 0.1, cosmetics: 0.1, earlyAccess: 0.6, storyExtras: 2 }
   },
   {
     id: "online-casual",
-    label: "Histoire plus en ligne occasionnel",
-    note: "La campagne d'abord, puis un peu de jeu en ligne avec des amis à votre rythme.",
+    label: "Histoire plus extras",
+    note: "La campagne d'abord, puis quelques extras s'ils valent le coup.",
     weights: { cash: 0.8, vehicles: 0.9, cosmetics: 0.5, earlyAccess: 0.6, storyExtras: 1.4 }
   },
   {
     id: "online-grinder",
-    label: "En ligne dès le premier jour",
-    note: "Vous allez farmer l'économie en ligne pendant la semaine de lancement.",
+    label: "Extras dès le premier jour",
+    note: "Vous voulez tous les extras et avantages dès le début.",
     weights: { cash: 1.8, vehicles: 1.6, cosmetics: 0.6, earlyAccess: 1.5, storyExtras: 1 }
   },
   {
@@ -258,7 +258,7 @@ export function evaluateEditions(input) {
 }
 function buildReason(best, profile, tolerance, platform) {
   if (best.edition.id === "standard") {
-    return `Avec le profil ${profile.label.toLowerCase()}, rien au-dessus de Standard n'apporte assez de valeur utile pour justifier l'augmentation avec ton plafond de ${tolerance} %, et Standard contient déjà toute l'histoire et tout le mode en ligne.`;
+    return `Avec le profil ${profile.label.toLowerCase()}, rien au-dessus de Standard n'apporte assez de valeur utile pour justifier l'augmentation avec ton plafond de ${tolerance} %, et Standard contient déjà toute l'histoire, et aucune édition n'ajoute de mode en ligne.`;
   }
   return `Cela ajoute environ ${best.utilityDelta} points d'utilité pondérée par rapport à Standard pour une augmentation de ${best.edition.upliftPercent} %, soit environ ${best.utilityPerUpliftPoint} points par tranche de 10 % dépensée, ce qui est le meilleur retour de tous les niveaux disponibles sur ${PLATFORM_LABEL[platform]} dans ton plafond de ${tolerance} %.`;
 }
@@ -278,7 +278,7 @@ function buildUpgradeMath(all, tolerance) {
     },
     {
       title: "Acheter de la monnaie plutôt qu'un niveau",
-      body: "La comparaison honnête pour un grinder n'est pas une augmentation de niveau contre Standard, c'est une augmentation de niveau contre l'achat de la même quantité de monnaie du jeu après le lancement, une fois que tu connais les prix réels en jeu. Si la monnaie est la seule raison de ta mise à niveau, attends."
+      body: "La comparaison honnête pour un acheteur d'extras n'est pas une augmentation de niveau contre Standard, c'est une augmentation contre l'achat de la même quantité de monnaie du jeu plus tard, si Rockstar la vend un jour. Si la monnaie est la seule raison de ta mise à niveau, attends, parce que GTA 6 n'a pas de mode en ligne."
     },
     {
       title: "Ton plafond déclaré",
@@ -289,7 +289,7 @@ function buildUpgradeMath(all, tolerance) {
 export const UNKNOWNS = [
   {
     title: "Les montants exacts de monnaie",
-    body: "Les montants de monnaie par niveau n'ont pas été détaillés pour GTA 6. Nous les notons selon leur rôle, un avantage le premier jour, pas selon le chiffre, et nous ne citons pas de montants que nous ne pouvons pas sourcer.",
+    body: "Les attributions de monnaie par niveau n'ont pas été détaillées pour GTA 6, et GTA 6 n'a pas de mode en ligne. Nous les notons par rôle, pas par chiffre, et nous ne citons pas de montants que nous ne pouvons pas citer.",
     confidence: "reported"
   },
   {

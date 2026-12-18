@@ -34,7 +34,7 @@ export const EDITIONS = [
     availability: "apenas digital",
     platforms: ["ps5", "xbox"],
     confidence: "confirmed",
-    note: "O jogo completo: campanha completa e acesso total ao modo online. Cada nível acima são bônus sobre esta base, nunca história extra."
+    note: "Todo o jogo: a campanha completa de história, e nenhum modo online em nenhuma edição. Cada nível superior são bônus sobre isso, nunca história extra."
   },
   {
     id: "ultimate",
@@ -59,21 +59,21 @@ export const BONUSES = [
   },
   {
     id: "full-online",
-    label: "Acesso online completo",
+    label: "Modo online",
     category: "storyExtras",
-    editions: ["standard", "ultimate"],
-    value: 10,
+    editions: [],
+    value: 0,
     confidence: "confirmed",
-    detail: "O modo online está incluído no jogo base em todas as plataformas. Os níveis superiores aceleram seu início, mas não desbloqueiam conteúdo que jogadores do Standard não possam alcançar jogando."
+    detail: "GTA 6 não tem modo online, nem no Standard, nem no Ultimate, nem em nenhuma plataforma. Nenhuma edição pode adicionar um."
   },
   {
     id: "cash-mid",
-    label: "Injeção de dinheiro online",
+    label: "Concessão de moeda do jogo (reportada)",
     category: "cash",
     editions: ["ultimate"],
     value: 6,
     confidence: "reported",
-    detail: "Uma concessão única de moeda do jogo para o personagem online. Real no primeiro dia, irrelevante em poucas semanas para quem joga com regularidade, e sem valor algum no modo história."
+    detail: "Uma concessão única de moeda do jogo, reportada. GTA 6 não tem modo online, então trate como não confirmada: só importaria se a Rockstar adicionar um modo que a use, e não vale nada no modo história."
   },
   {
     id: "cash-large",
@@ -82,7 +82,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 8,
     confidence: "reported",
-    detail: "A concessão de moeda do nível superior é o principal motivo para os grinders subirem de nível. Compare com o que o mesmo aumento compra como pacote de moeda depois, porque a economia do jogo é onde ela é gasta."
+    detail: "A concessão de moeda do nível superior é a principal razão pela qual compradores de extras sobem de nível, se ela existir. Compare com o que o mesmo acréscimo compra depois, e confira primeiro se a moeda pode ser usada, porque GTA 6 não tem modo online."
   },
   {
     id: "starter-vehicle",
@@ -91,7 +91,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 6,
     confidence: "precedent",
-    detail: "Um ou dois carros para a garagem online no primeiro login. GTA V e RDR2 fizeram o mesmo. Realmente útil nas primeiras dez horas online, cosmético depois."
+    detail: "Um ou dois carros para sua garagem, com base no precedente de GTA V e RDR2. GTA 6 não tem modo online, então se isso existe, e onde os carros podem ser usados, não está confirmado."
   },
   {
     id: "property-unlock",
@@ -100,7 +100,7 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 7,
     confidence: "precedent",
-    detail: "Os níveis superiores incluíram historicamente um imóvel ou negócio que levaria várias sessões para poder pagar. É o bônus com a vida útil mais longa para jogadores online."
+    detail: "Os níveis superiores historicamente incluíram uma propriedade ou negócio que de outra forma levaria várias sessões para pagar. É o bônus com a vida útil mais longa se existir; GTA 6 não tem modo online, então trate como precedente, não como promessa."
   },
   {
     id: "cosmetic-pack",
@@ -136,26 +136,26 @@ export const BONUSES = [
     editions: ["ultimate"],
     value: 4,
     confidence: "precedent",
-    detail: "Um impulso temporário nos ganhos ou recompensas online nas primeiras semanas. Limitado no tempo por design, então só compensa se você jogar muito no lançamento."
+    detail: "Um impulso temporário aos ganhos ou recompensas do jogo nas primeiras semanas, com base em precedente. GTA 6 não tem modo online, então não está confirmado e só compensaria se a Rockstar adicionar um modo que o use."
   },
 ];
 export const PROFILES = [
   {
     id: "story-only",
     label: "Só modo história",
-    note: "Você quer a campanha e provavelmente nunca vai tocar no online.",
+    note: "Você quer a campanha e nada mais.",
     weights: { cash: 0.05, vehicles: 0.1, cosmetics: 0.1, earlyAccess: 0.6, storyExtras: 2 }
   },
   {
     id: "online-casual",
-    label: "História mais online casual",
-    note: "Primeiro a campanha, depois um pouco de online com amigos no seu ritmo.",
+    label: "História mais extras",
+    note: "Primeiro a campanha, depois alguns extras se valerem a pena.",
     weights: { cash: 0.8, vehicles: 0.9, cosmetics: 0.5, earlyAccess: 0.6, storyExtras: 1.4 }
   },
   {
     id: "online-grinder",
-    label: "Online desde o primeiro dia",
-    note: "Você vai explorar a economia online na semana de lançamento.",
+    label: "Extras desde o primeiro dia",
+    note: "Você quer todos os extras e vantagens desde o início.",
     weights: { cash: 1.8, vehicles: 1.6, cosmetics: 0.6, earlyAccess: 1.5, storyExtras: 1 }
   },
   {
@@ -258,7 +258,7 @@ export function evaluateEditions(input) {
 }
 function buildReason(best, profile, tolerance, platform) {
   if (best.edition.id === "standard") {
-    return `Com o perfil ${profile.label.toLowerCase()}, nada acima do Standard traz valor útil suficiente para justificar o aumento com o seu teto de ${tolerance} %, e o Standard já contém toda a história e todo o modo online.`;
+    return `Com o perfil ${profile.label.toLowerCase()}, nada acima do Standard traz valor útil suficiente para justificar o aumento com o seu teto de ${tolerance} %, e Standard já contém toda a história, e nenhuma edição adiciona um modo online.`;
   }
   return `Adiciona cerca de ${best.utilityDelta} pontos de utilidade ponderada sobre o Standard por um aumento de ${best.edition.upliftPercent} %, cerca de ${best.utilityPerUpliftPoint} pontos por cada 10 % que você gasta, que é o melhor retorno de qualquer nível disponível em ${PLATFORM_LABEL[platform]} dentro do seu teto de ${tolerance} %.`;
 }
@@ -278,7 +278,7 @@ function buildUpgradeMath(all, tolerance) {
     },
     {
       title: "Comprar moeda em vez de um nível",
-      body: "A comparação honesta para um grinder não é um aumento de nível contra Standard, é um aumento de nível contra comprar a mesma quantidade de moeda do jogo depois do lançamento, quando você souber os preços reais dentro do jogo. Se a moeda é o único motivo para o upgrade, espere."
+      body: "A comparação honesta para um comprador de extras não é um acréscimo de nível contra Standard, é um acréscimo contra comprar a mesma quantidade de moeda do jogo depois, se a Rockstar um dia vender. Se a moeda é o único motivo para o upgrade, espere, porque GTA 6 não tem modo online."
     },
     {
       title: "Seu teto declarado",
@@ -289,7 +289,7 @@ function buildUpgradeMath(all, tolerance) {
 export const UNKNOWNS = [
   {
     title: "Os valores exatos de moeda",
-    body: "As concessões de moeda por nível não foram detalhadas para GTA 6. Nós as pontuamos pelo papel, vantagem inicial no primeiro dia, não pelo valor, e não citamos valores que não podemos verificar.",
+    body: "As concessões de moeda por nível não foram detalhadas para GTA 6, e GTA 6 não tem modo online. Pontuamos pelo papel, não por valor, e não citamos quantidades que não podemos citar.",
     confidence: "reported"
   },
   {

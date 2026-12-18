@@ -248,7 +248,7 @@ export function gradeConnection(input) {
       unit: "Mbps",
       target: REQUIREMENTS.down.recommended,
       status: down >= REQUIREMENTS.down.recommended ? "pass" : down >= REQUIREMENTS.down.min ? "marginal" : "fail",
-      detail: down >= REQUIREMENTS.down.recommended ? "Komfortabel für Online-Play plus Hintergrund-Patching." : down >= REQUIREMENTS.down.min ? `Reicht zum Spielen, knapp am Patch-Day. ${REQUIREMENTS.down.recommended} Mbps ist die komfortable Linie.` : `Unter dem ${REQUIREMENTS.down.min}-Mbps-Floor, Asset-Streaming in eine volle Session wird stottern.`
+      detail: down >= REQUIREMENTS.down.recommended ? "Komfortabel für Downloads und Patching, und für die GTA-Online-Projektion auf dieser Seite (GTA 6 hat keinen Online-Modus)." : down >= REQUIREMENTS.down.min ? `Reicht für die GTA-Online-Projektion, knapp am Patch-Day (GTA 6 hat keinen Online-Modus). ${REQUIREMENTS.down.recommended} Mbps ist die komfortable Linie.` : `Unter dem ${REQUIREMENTS.down.min}-Mbps-Floor, Downloads und Patches werden also langsam sein und es liegt unter dem Floor der GTA-Online-Projektion (GTA 6 hat keinen Online-Modus).`
     },
     {
       id: "up",
@@ -257,7 +257,7 @@ export function gradeConnection(input) {
       unit: "Mbps",
       target: REQUIREMENTS.up.recommended,
       status: up >= REQUIREMENTS.up.recommended ? "pass" : up >= REQUIREMENTS.up.min ? "marginal" : "fail",
-      detail: up >= REQUIREMENTS.up.recommended ? "Genug Headroom, um eine Session zu hosten und gleichzeitig Voice-Chat zu nutzen." : up >= REQUIREMENTS.up.min ? "Als Client in Ordnung, dünn, wenn Matchmaking dich zum Session-Host macht." : "Zu niedrig zum Hosten, und Voice-Chat kollidiert mit dem Game-Traffic."
+      detail: up >= REQUIREMENTS.up.recommended ? "Genug Headroom, um eine GTA-Online-Session zu hosten und gleichzeitig Voice-Chat zu nutzen (GTA 6 hat keinen Online-Modus)." : up >= REQUIREMENTS.up.min ? "Als Client in Ordnung, dünn, wenn Matchmaking dich zum Session-Host macht." : "Zu niedrig zum Hosten, und Voice-Chat kollidiert mit dem Game-Traffic."
     }
   ];
   const totalWeight = Object.values(WEIGHTS).reduce((a, b) => a + b, 0);
@@ -265,8 +265,8 @@ export function gradeConnection(input) {
   const blocking = axes.some((a) => a.status === "fail");
   const grade = gradeFor(score, blocking);
   const worst = axes.find((a) => a.status === "fail") ?? axes.find((a) => a.status === "marginal") ?? null;
-  const verdict = !worst ? `Deine Verbindung erfüllt jedes Ziel für ${region.label}. Nichts hier wird GTA 6 bremsen.` : blocking ? `${worst.label} ist der Blocker. Fixe das zuerst, die anderen Zahlen zählen kaum, bis es frei ist.` : `Überall spielbar, mit ${worst.label.toLowerCase()} knapp außerhalb des komfortablen Bands.`;
-  const headline = !worst ? "Bereit für GTA 6 und GTA Online" : blocking ? "Braucht Arbeit vor dem Launch" : "Gut genug, mit einer schwachen Achse";
+  const verdict = !worst ? `Deine Verbindung erfüllt jedes Ziel für ${region.label}. Nichts hier wird GTA-6-Downloads oder GTA Online bremsen.` : blocking ? `${worst.label} ist der Blocker. Fixe das zuerst, die anderen Zahlen zählen kaum, bis es frei ist.` : `Überall spielbar, mit ${worst.label.toLowerCase()} knapp außerhalb des komfortablen Bands.`;
+  const headline = !worst ? "Bereit für GTA-6-Downloads und GTA Online" : blocking ? "Braucht Arbeit für Downloads und GTA Online" : "Gut genug, mit einer schwachen Achse";
   return {
     region,
     connection,

@@ -248,7 +248,7 @@ export function gradeConnection(input) {
       unit: "Mbps",
       target: REQUIREMENTS.down.recommended,
       status: down >= REQUIREMENTS.down.recommended ? "pass" : down >= REQUIREMENTS.down.min ? "marginal" : "fail",
-      detail: down >= REQUIREMENTS.down.recommended ? "Cómodo para jugar en línea y además parchear en segundo plano." : down >= REQUIREMENTS.down.min ? `Suficiente para jugar, justo para el día de parche. ${REQUIREMENTS.down.recommended} Mbps es la línea cómoda.` : `Por debajo del mínimo de ${REQUIREMENTS.down.min} Mbps, el streaming de recursos en una sesión llena se entrecortará.`
+      detail: down >= REQUIREMENTS.down.recommended ? "Cómodo para descargas y parches, y para la proyección de GTA Online de esta página (GTA 6 no tiene modo online)." : down >= REQUIREMENTS.down.min ? `Suficiente para la proyección de GTA Online, justo para el día de parche (GTA 6 no tiene modo online). ${REQUIREMENTS.down.recommended} Mbps es la línea cómoda.` : `Por debajo del mínimo de ${REQUIREMENTS.down.min} Mbps, así que las descargas y parches serán lentos y está bajo el piso de la proyección de GTA Online (GTA 6 no tiene modo online).`
     },
     {
       id: "up",
@@ -257,7 +257,7 @@ export function gradeConnection(input) {
       unit: "Mbps",
       target: REQUIREMENTS.up.recommended,
       status: up >= REQUIREMENTS.up.recommended ? "pass" : up >= REQUIREMENTS.up.min ? "marginal" : "fail",
-      detail: up >= REQUIREMENTS.up.recommended ? "Mucho margen para alojar una sesión y hablar por voz al mismo tiempo." : up >= REQUIREMENTS.up.min ? "Bien como cliente, justo si el emparejamiento te convierte en anfitrión de la sesión." : "Demasiado bajo para alojar, y el chat de voz chocará con el tráfico del juego."
+      detail: up >= REQUIREMENTS.up.recommended ? "Mucho margen para alojar una sesión de GTA Online y hablar por voz al mismo tiempo (GTA 6 no tiene modo online)." : up >= REQUIREMENTS.up.min ? "Bien como cliente, justo si el emparejamiento te convierte en anfitrión de la sesión." : "Demasiado bajo para alojar, y el chat de voz chocará con el tráfico del juego."
     }
   ];
   const totalWeight = Object.values(WEIGHTS).reduce((a, b) => a + b, 0);
@@ -265,8 +265,8 @@ export function gradeConnection(input) {
   const blocking = axes.some((a) => a.status === "fail");
   const grade = gradeFor(score, blocking);
   const worst = axes.find((a) => a.status === "fail") ?? axes.find((a) => a.status === "marginal") ?? null;
-  const verdict = !worst ? `Tu conexión supera todos los objetivos para ${region.label}. Nada de esto frenará a GTA 6.` : blocking ? `${worst.label} es el obstáculo. Arréglalo primero, los demás números apenas importan hasta que se resuelva.` : `Jugable en todas partes, con ${worst.label.toLowerCase()} justo fuera de la banda cómoda.`;
-  const headline = !worst ? "Listo para GTA 6 y GTA Online" : blocking ? "Necesita trabajo antes del lanzamiento" : "Suficientemente bueno, con un eje débil";
+  const verdict = !worst ? `Tu conexión supera todos los objetivos para ${region.label}. Nada de esto frenará las descargas de GTA 6 ni GTA Online.` : blocking ? `${worst.label} es el obstáculo. Arréglalo primero, los demás números apenas importan hasta que se resuelva.` : `Jugable en todas partes, con ${worst.label.toLowerCase()} justo fuera de la banda cómoda.`;
+  const headline = !worst ? "Listo para descargas de GTA 6 y GTA Online" : blocking ? "Necesita trabajo para descargas y GTA Online" : "Suficientemente bueno, con un eje débil";
   return {
     region,
     connection,

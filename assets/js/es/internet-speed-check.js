@@ -173,7 +173,7 @@ function render() {
 
   var shortAnswer = $("[data-short-answer]");
   if (shortAnswer) {
-    shortAnswer.innerHTML = "El juego en línea de GTA 6 necesita aproximadamente <strong>25 Mbps de bajada y 5 Mbps de subida</strong> para ser cómodo, y funcionará con <strong>10 Mbps de bajada</strong>.";
+    shortAnswer.innerHTML = "GTA 6 no tiene modo online, así que para descargas y parches tu velocidad marca la espera de la instalación de 212 GB; como proyección de GTA Online / futuro online, unos <strong>25 Mbps de bajada y 5 Mbps de subida</strong> es cómodo, y <strong>10 Mbps de bajada</strong> es el piso.";
   }
 
   var checkPanel = $("[data-tab-panel=\"check\"]");
