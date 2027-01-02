@@ -459,7 +459,7 @@ const TIER_MIN = {
   D: 25,
   F: 0
 };
-const REFERENCE_YEAR = 2026;
+const REFERENCE_YEAR = 2027;
 export function scoreGpu(g) {
   const perfPart = g.score;
   const vramPart = g.vramGB * 0.8;
